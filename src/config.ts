@@ -16,6 +16,14 @@ export const DECK_ANCHORS: Readonly<Record<DeckId, readonly string[]>> = {
   world: ['tsmc', 'hsbc'],
 };
 
+/** Size bar and comparison on the card back (D-18). */
+export const SIZE_BAR = {
+  /** Scale when the app starts; the sheet switches between log and linear. */
+  defaultScale: 'log' as 'log' | 'linear',
+  /** Within ±5 % the card says «≈ so gross wie UBS» instead of a factor. */
+  sameSizeTolerance: 0.05,
+};
+
 /** Settings of `npm run data:update` (D-10). */
 export const DATA_UPDATE: UpdateConfig = {
   columns: {
