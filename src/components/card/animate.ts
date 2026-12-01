@@ -7,6 +7,21 @@ import { POSE_EPS, springSettled, springStep, type Pose, type SpringState } from
 
 const FIELDS = ['x', 'y', 'rot', 'scale'] as const;
 
+/**
+ * Runs `fn` once the current state has been painted (two frames), so a CSS transition starts from
+ * it. Returns a function that cancels it.
+ */
+export function afterFirstPaint(fn: () => void): () => void {
+  let inner = 0;
+  const outer = requestAnimationFrame(() => {
+    inner = requestAnimationFrame(fn);
+  });
+  return () => {
+    cancelAnimationFrame(outer);
+    cancelAnimationFrame(inner);
+  };
+}
+
 export function prefersReducedMotion(): boolean {
   return (
     typeof window !== 'undefined' &&
