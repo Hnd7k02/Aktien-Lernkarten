@@ -7,6 +7,7 @@ import { fmtDate, fmtFactor, fmtNumber, fmtPct, fmtUsdBn, parseIsoDate } from '.
 import { parseCsv } from './csv';
 import { errorsOf, formatIssue, warningsOf, type Issue } from './issues';
 import { checkShape } from './schema';
+import { normalizeText, normalizeTexts, textChanges, type TextChange } from './text';
 import { DECK_IDS, type Company, type DeckId, type GroupId, type Meta } from './types';
 import { validateData, type ValidateOptions } from './validate';
 
@@ -102,7 +103,7 @@ export function readMarketRows(text: string, file: string, config: UpdateConfig)
   const problems: string[] = [];
   table.slice(1).forEach((cells, k) => {
     const line = k + 2;
-    const name = (cells[iName] ?? '').trim();
+    const name = normalizeText((cells[iName] ?? '').trim());
     const symbol = (cells[iSymbol] ?? '').trim();
     if (name === '' && symbol === '') return;
     const cap = parseMoney(cells[iCap] ?? '');
@@ -381,6 +382,8 @@ export interface UpdatePlan {
   changes: ValueChange[];
   rankChanges: RankChange[];
   candidates: Candidate[];
+  /** Text fields whose typography the update aligned (D-15). */
+  typography: TextChange[];
   /** checkShape and validateData of the result. */
   issues: Issue[];
   /** Reasons not to write anything; empty if the update may be written. */
@@ -435,7 +438,7 @@ export function planUpdate(
   // An impossible date stays in meta.asOf, so checkShape reports it and the update is blocked;
   // the notes keep their old text because they cannot format that date.
   const dateOk = isIsoDate(options.asOf);
-  const nextMeta: Meta = {
+  const rawMeta: Meta = {
     ...meta,
     asOf: options.asOf,
     asOfNote: dateOk ? config.asOfNote(options.asOf) : meta.asOfNote,
@@ -447,11 +450,15 @@ export function planUpdate(
             note: dateOk ? config.fxNote(options.usdChf, options.asOf) : meta.fx.note,
           },
   };
+  // Everything that gets written has the typography of `npm run data:normalize` (D-15).
+  const typography = textChanges(reranked, rawMeta);
+  const nextCompanies = normalizeTexts(reranked);
+  const nextMeta = normalizeTexts(rawMeta);
   const issues = [
-    ...checkShape(reranked, nextMeta),
-    ...validateData(reranked, nextMeta, validateOptions),
+    ...checkShape(nextCompanies, nextMeta),
+    ...validateData(nextCompanies, nextMeta, validateOptions),
   ];
-  const candidates = findCandidates(reranked, rows, match, config);
+  const candidates = findCandidates(nextCompanies, rows, match, config);
 
   const blocking: string[] = [];
   const jumps = changes.filter((c) => c.jump);
@@ -475,12 +482,13 @@ export function planUpdate(
     blocking.push(`Stand ${options.asOf} liegt vor dem bisherigen Stand ${meta.asOf}`);
   }
   return {
-    companies: reranked,
+    companies: nextCompanies,
     meta: nextMeta,
     match,
     changes,
     rankChanges,
     candidates,
+    typography,
     issues,
     blocking,
   };
@@ -608,6 +616,12 @@ export function renderReport(plan: UpdatePlan, info: ReportInfo): string {
           (r) => `  ${DECK_LABEL[r.company.deck]}: ${r.company.name} #${r.from} → #${r.to}`,
         ),
       ),
+    );
+  }
+  if (plan.typography.length > 0) {
+    out.push(
+      '',
+      `Typografie: ${plan.typography.length} Texte angeglichen (’ zwischen Ziffern, geschütztes Leerzeichen vor %).`,
     );
   }
   if (info.verbose) {

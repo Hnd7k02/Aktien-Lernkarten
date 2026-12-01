@@ -22,7 +22,7 @@ import {
   type ReportInfo,
   type UpdateConfig,
 } from '@/lib/data/update';
-import { fmtPct, fmtUsdBn } from '@/lib/format';
+import { fmtPct, fmtUsdBn, NBSP } from '@/lib/format';
 import { syntheticCsv } from './helpers/market';
 
 const config: UpdateConfig = DATA_UPDATE;
@@ -409,5 +409,38 @@ describe('files', () => {
     const next = setReadmeAsOf(readme, '2027-03-01');
     expect(readmeAsOfDates(next)).toEqual(['01.03.2027', '01.03.2027']);
     expect(() => setReadmeAsOf('kein Marker', '2027-03-01')).toThrow(/Marker/);
+  });
+});
+
+describe('typography on import (D-15)', () => {
+  it('writes every text with ’ between digits and a no-break space before %', () => {
+    const companies = COMPANIES.map((c) =>
+      c.id === 'roche' ? { ...c, facts: ['Rund 20% Marge.', "Über 100'000 Leute."] } : c,
+    );
+    const meta = { ...META, fx: { ...META.fx, note: 'Kurs plus 2%' } };
+    const plan = planUpdate(
+      companies,
+      meta,
+      rowsOf(syntheticCsv(COMPANIES)),
+      { asOf: '2027-03-01' },
+      config,
+    );
+    expect(byId(plan.companies, 'roche').facts).toEqual([
+      `Rund 20${NBSP}% Marge.`,
+      'Über 100’000 Leute.',
+    ]);
+    expect(plan.meta.fx.note).toBe(`Kurs plus 2${NBSP}%`);
+    expect(plan.typography.map((t) => t.path)).toEqual(
+      expect.arrayContaining(['roche.facts[0]', 'roche.facts[1]', 'meta.fx.note']),
+    );
+    expect(renderReport(plan, info)).toContain(
+      `Typografie: ${plan.typography.length} Texte angeglichen`,
+    );
+    expect(plan.blocking).toEqual([]);
+  });
+
+  it('normalises company names read from the CSV', () => {
+    const csv = 'Name,Symbol,marketcap\n"Firma 100\'000",F1,5000000000\n';
+    expect(rowsOf(csv)[0]?.name).toBe('Firma 100’000');
   });
 });
