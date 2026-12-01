@@ -1,0 +1,58 @@
+# CLAUDE.md – Börsen-Atlas
+
+Lies zuerst diese Datei, dann `PROGRESS.md` (wo wir stehen) und `DECISIONS.md` (warum etwas so ist). Der ganze Auftrag steht in `docs/MASTER_PROMPT.md`. Vorbild für Stack, Tooling und Design ist das öffentliche Repo «Forward First» (`Hnd7k02/FX-and-ETD-Learning-File`).
+
+## Produkt in einem Satz
+
+Eine Lern-Web-App fürs iPhone, mit der man ein Gefühl für die grössten Firmen der Schweiz, der USA und der Welt bekommt: was sie machen, wie gross sie sind und wo sie in der KI-Kette sitzen. 225 Karten, Wischen ist die Hauptbedienung.
+
+**Auslieferung:** statische Astro-Seite auf GitHub Pages (`https://hnd7k02.github.io/Aktien-Lernkarten/`), ab Phase 5 als PWA auf dem Homescreen installierbar und offline nutzbar (D-01, D-05).
+
+## Regeln, die immer gelten
+
+- **Öffentliches Repo (D-02).** Keine Logos, Farben oder Schriften von Banken, keine internen Infos, keine persönlichen Daten: keine Namen von Personen in Code, Doku, Commits oder Screenshots. UBS kommt nur als eine der Schweizer Firmen und als Vergleichsanker vor.
+- **Lernhilfe, keine Anlageberatung.** Footer und README: «Lernhilfe, keine Anlageberatung. Börsenwerte Stand …». Das Datum kommt immer aus `data/meta.json` (`asOf`), nie von Hand (D-06).
+- **Daten sind Eingabe (D-08).** `data/companies.json` und `data/meta.json` sind die einzige Quelle. Texte nicht umformulieren. Fehler oder Veraltetes in `PROGRESS.md` melden, mit Quelle, nicht still ändern. Neue Firmen nur als Vorschlag mit Quelle in `PROGRESS.md`. Börsenwerte, Ränge und `asOf` ändert nur `npm run data:update` (D-10).
+- **Zahlen de-CH:** ’ als Tausendertrennzeichen, Punkt als Dezimalzeichen, typografisches Minus, «USD 391 Mrd.», «USD 5.14 Bio.», «8 %». Immer über `src/lib/format.ts`, nie von Hand.
+- **Sprache:** Deutsch, Schweizer Schreibweise (ss statt ß), Du-Form, kurze Sätze.
+- **Design:** Tokens von Forward First 1:1 (`src/styles/tokens.css`): hell (Fläche `#f4f5f7`), weisse Karten, feine Linien, Radius 24 px, schwarze Pill-Buttons, Plus Jakarta Sans für Text, JetBrains Mono für Zahlen und Ticker, Farben nur zum Hervorheben. Akzente: Schweiz teal, USA blau, Welt violett, KI-Kette orange; gewusst grün, nochmal amber. Einen Tick futuristischer als Forward First (Ticker-Zahlen, Federn statt linearer Übergänge, leichte Glasflächen für Kopf- und Tab-Leiste), aber kein Neon und keine Effekte ohne Zweck. Kein Dark Mode in V1.
+- **iPhone zuerst** (390 × 844): Safe Areas, Modi als Tab-Leiste unten, Deck-Wahl oben als Segmented Control, Filter in einem Sheet. Karte und Bewertungs-Buttons im ersten Screen. iPad und Desktop sauber mit.
+- **Barrierefreiheit:** WCAG 2.2 AA, echte `<button>`/`<a>`/`<input>` mit Labels, sichtbarer Fokus, Touch-Ziele ≥ 44 px, `prefers-reduced-motion` respektieren, kein horizontaler Scroll ab 390 px. Jede Grafik mit `aria-label` und Textalternative.
+- **Keine schweren Libraries (D-03).** Gesten mit Pointer Events und eigener Feder-Animation, Grafiken als handgeschriebenes SVG. Keine Netzaufrufe zur Laufzeit, im Build oder in CI.
+- **Lernstand** in `localStorage`, mit Fallback ohne Speicher: Ist der Speicher gesperrt, läuft die App weiter, nur ohne Gedächtnis.
+
+## Stack und Befehle
+
+Astro 7 (static) · TypeScript strict · Preact-Islands · Vitest · Playwright + axe · ESLint · Prettier · Node 24 (`.nvmrc`). Versionen in D-04.
+
+- `npm run check` = `astro check` + ESLint + Prettier-Check + Vitest mit Coverage (≥ 90 % Zeilen in `src/lib`). Der Exit-Code entscheidet.
+- `npm run build` = Astro-Build nach `dist/`, mit Basis-Pfad `/Aktien-Lernkarten/` (D-05).
+- `npm run e2e` = Playwright gegen `astro preview` (braucht vorher `npm run build`): WebKit iPhone 390 × 844, WebKit iPad 820 × 1180, Chromium 1440 × 900 und Chromium 390 × 844 mit Touch, jeweils mit axe. Die Sandbox hat kein WebKit: lokal `npm run e2e -- --project=chromium-390 --project=chromium-1440`; WebKit läuft in CI.
+- `npm run data:update -- <export.csv> [weitere.csv] [--as-of=JJJJ-MM-TT] [--usd-chf=0.84] [--dry-run]` liest CSV-Exporte von companiesmarketcap.com, aktualisiert `marketCapUsdBn`, Ränge, `asOf` und das Datum im README und meldet, was nicht passt (D-10). Kein Netz.
+- CI: `.github/workflows/ci.yml` auf `ubuntu-24.04` bei jedem Push auf `main` und `claude/**`.
+
+Sandbox-Hinweis: Node 24 liegt in `/opt/node24/bin`; vor den vorinstallierten Node 22 in den `PATH` stellen (`export PATH=/opt/node24/bin:$PATH`). `@playwright/test` 1.63.0 passt zum vorinstallierten Chromium in `/opt/pw-browsers`.
+
+## Wo was liegt
+
+- `data/` Eingabedaten (JSON, kanonisch formatiert, Prettier ignoriert sie) und ihre Beschreibung `data/README.md`.
+- `docs/MASTER_PROMPT.md` Auftrag · `docs/prototype/` Prototyp v1 (nur Logik-Referenz, Design nicht übernehmen) · `docs/feedback/` Screenshots zum Wiederholungs-Bug von v1.
+- `src/config.ts` alle änderbaren Entscheidungen an einem Ort (Anker pro Deck, Skalen, `data:update`).
+- `src/lib/format.ts` Zahlen und Daten de-CH · `src/lib/data/` Typen (`types.ts`), Zugriff (`index.ts`), Schema- und Konsistenzprüfung (`schema.ts`, `validate.ts`), CSV-Update (`csv.ts`, `update.ts`).
+- `src/styles/` Tokens und Basis-CSS · `src/layouts/` · `src/components/` · `src/pages/`.
+- `scripts/data-update.ts` Kommandozeile für `npm run data:update`.
+- `tests/unit` Vitest · `tests/e2e` Playwright + axe · `tests/fixtures` Test-CSV.
+
+## Phasen und Modelle
+
+Stand und nächster Schritt in `PROGRESS.md`. Zu Beginn jeder Phase sagen, welches Modell und welcher Effort zu wählen ist. Braucht die nächste Phase ein anderes Modell: stoppen und es sagen.
+
+- Design, Karten-Gefühl, Animationen, Grafiken: Claude Fable 5.2, Effort high.
+- Daten, Lernlogik, Tests, Deployment: Claude Opus 5.5, Effort high (Schlussprüfung xhigh).
+
+## Arbeitsweise
+
+- Kleine Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `data:`, `chore:`, `ci:`), Commit-Texte auf Englisch wie in Forward First (D-07).
+- Jede Entscheidung in `DECISIONS.md`: `D-xx · Datum · Herkunft`, dann Frage, Entscheid, Grund. Herkunft ist «Auftrag» (aus `docs/MASTER_PROMPT.md`), «Claude» oder «Claude, bestätigt» (vom Auftraggeber bestätigt). `PROGRESS.md` aktuell halten.
+- Exit-Codes prüfen, nicht Zusammenfassungen.
+- Unsicher? Entscheiden, die Wahl in `src/config.ts` änderbar halten und in `DECISIONS.md` notieren.

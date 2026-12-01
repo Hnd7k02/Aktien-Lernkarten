@@ -1,0 +1,81 @@
+# Entscheidungen
+
+Format: `D-xx · Datum · Herkunft`, dann Frage, Entscheid und Grund. Herkunft ist «Auftrag» (aus `docs/MASTER_PROMPT.md`), «Claude» oder «Claude, bestätigt» (vom Auftraggeber bestätigt). Was änderbar sein soll, steht in `src/config.ts`.
+
+## D-01 · 2026-12-01 · Auftrag
+
+**Frage:** Was wird gebaut, und wie kommt es aufs iPhone?
+**Entscheid:** Der «Börsen-Atlas» wird neu gebaut: eine Lern-Web-App zu 225 Firmen der Schweiz, der USA und der Welt, iPhone zuerst, iPad und Desktop sauber mit. Auslieferung als statische Seite über GitHub Pages, installierbar auf dem Homescreen (PWA) und offline nutzbar. Daten (`data/`) und Prototyp v1 (`docs/prototype/`) sind Vorarbeit: Logik und Modi aus v1 dienen als Referenz, das Design wird neu gemacht.
+**Grund:** v1 funktioniert, aber Wiederholungslogik, Kopfbereich, Grössenbalken und Kartenhöhe brauchen eine neue Grundlage (Feedback im Auftrag, Punkte 1–4).
+
+## D-02 · 2026-12-01 · Auftrag
+
+**Frage:** Was heisst «öffentliches Repo» konkret?
+**Entscheid:** Keine Logos, Farben oder Schriften von Banken, keine internen Infos, keine persönlichen Daten. UBS kommt nur als eine der Schweizer Firmen und als Vergleichsanker vor. Umsetzung (Claude): keine Personennamen in Code, Doku und Commits; die Herkunft in diesem Dokument heisst «Auftrag», «Claude» oder «Claude, bestätigt». Die Kopie des Auftrags in `docs/MASTER_PROMPT.md` ist um eine persönliche Bemerkung gekürzt. Die Feedback-Screenshots liegen ohne EXIF- und XMP-Metadaten im Repo (Pixel unverändert).
+**Grund:** Das Repo ist schon öffentlich; jeder Push ist sofort sichtbar.
+
+## D-03 · 2026-12-01 · Auftrag
+
+**Frage:** Welcher Stack?
+**Entscheid:** Wie Forward First: Astro (static), TypeScript strict, Preact-Islands, Vitest, Playwright + axe, ESLint, Prettier, Node 24. Übernommen werden die Configs, `format.ts` (de-CH), die selbst gehosteten Fonts über `@fontsource`, das Test-Setup und der CI-Aufbau. Keine schweren Libraries: Gesten mit Pointer Events und eigener Feder-Animation, Grafiken als handgeschriebenes SVG.
+**Grund:** Bewährt im Schwesterprojekt; statischer Output passt zu GitHub Pages; Islands nur dort, wo Interaktion nötig ist.
+
+## D-04 · 2026-12-01 · Claude
+
+**Frage:** Welche Versionen?
+**Entscheid:** Exakt die Versionen von Forward First: Astro 7.4.2, @astrojs/preact 6.1.1, Preact 10.29.8, TypeScript 6.0.3, Vitest 5.0.5, ESLint 10.13.0, Prettier 3.9.10, @fontsource 5.3.0 (Plus Jakarta Sans 400–800, JetBrains Mono 500–600). Zwei Abweichungen: `@playwright/test` 1.63.0 statt 1.56.1, weil das zum vorinstallierten Chromium der Build-Sandbox passt (CI installiert eigene Browser); und ohne MDX, STIX Two Text, fflate, acorn und esbuild, weil der Börsen-Atlas keine Artikel, Formeln oder Offline-Einzeldatei hat.
+**Grund:** Gleiche Versionen heisst gleiche, bekannte Eigenheiten. Updates (z.B. Preact 11, TypeScript 7) später gezielt und einzeln.
+
+## D-05 · 2026-12-01 · Claude
+
+**Frage:** Unter welcher Adresse läuft die App?
+**Entscheid:** `https://hnd7k02.github.io/Aktien-Lernkarten/`. `astro.config.mjs` setzt `site` und `base`; beide sind über die Umgebungsvariablen `SITE` und `BASE_PATH` änderbar (eigene Domain: `BASE_PATH=/`). Interne Links und Dateien nur über `import.meta.env.BASE_URL`. Die Tests laufen mit demselben Basis-Pfad wie die Live-Seite. Der Deploy-Workflow kommt in Phase 5; dann in den Repo-Einstellungen unter Pages die Quelle «GitHub Actions» wählen.
+**Grund:** Projektseiten liegen auf GitHub Pages unter dem Repo-Namen. Wer den Pfad von Anfang an mittestet, findet kaputte Links vor dem Deploy.
+
+## D-06 · 2026-12-01 · Auftrag
+
+**Frage:** Lizenz und Hinweis?
+**Entscheid:** Code unter MIT (`LICENSE`), Texte und Daten unter CC BY 4.0 (`LICENSE-DATA.md`) mit den Quellen aus `data/meta.json`. Footer und README: «Lernhilfe, keine Anlageberatung. Börsenwerte Stand 30.11.2026». Das Datum kommt aus `meta.asOf` (Format `TT.MM.JJJJ`, Claude). Im README steht es zwischen den Markern `<!-- asof -->` und `<!-- /asof -->`; `data:update` schreibt es nach, und ein Test prüft, dass es zu `meta.asOf` passt.
+**Grund:** Auftrag. Der Test verhindert ein veraltetes Datum im README.
+
+## D-07 · 2026-12-01 · Claude
+
+**Frage:** In welcher Sprache sind Projektdateien, Code und Commits?
+**Entscheid:** CLAUDE.md, PROGRESS.md, DECISIONS.md und README auf Deutsch (Schweizer Schreibweise), weil der Auftraggeber sie liest. Code-Kommentare und Commit-Texte auf Englisch wie in Forward First. Alles, was die App zeigt, auf Deutsch in Du-Form.
+**Grund:** Lesbar für den Auftraggeber, im Code der Stil des Schwesterprojekts.
+
+## D-08 · 2026-12-01 · Claude
+
+**Frage:** Wie werden die Daten eingebunden und geprüft?
+**Entscheid:** `data/companies.json` und `data/meta.json` bleiben die einzige Quelle und werden zur Build-Zeit importiert, ohne Fetch. Die TypeScript-Typen in `src/lib/data/types.ts` folgen `data/README.md`. Zwei reine Prüfungen: `checkShape` (Struktur: Felder, Typen, keine unbekannten Felder) und `validateData` (Konsistenz, D-09). Beide laufen in Vitest und in `data:update` vor dem Schreiben; der Browser bekommt die Daten ohne Laufzeitprüfung. Das kanonische Dateiformat ist `JSON.stringify(daten, null, 2)` plus Zeilenumbruch, genau wie geliefert. Prettier ignoriert `data/`, ein Test prüft das Format.
+**Grund:** Fehler fallen bei `npm run check` auf, nicht beim Lernen. Das feste Format hält die Diffs von `data:update` klein.
+
+## D-09 · 2026-12-01 · Claude
+
+**Frage:** Welche Regeln muss der Datensatz erfüllen?
+**Entscheid:** Fehler (Test rot): IDs eindeutig und als Slug; pro Deck Ränge 1 bis n lückenlos mit n = `meta.decks.<deck>.ranked`; Börsenwerte nach Rang nicht steigend, Gleichstände erlaubt (heute 7, z.B. Allwyn, PSP und Barry Callebaut mit je 8.1 Mrd. USD); nur `ranked` hat einen Rang; `ranked` und `aiBonus` haben einen Börsenwert, `private` keinen; jede private Bewertung hat eine Notiz und mindestens eine Quelle; private Firmen ohne Bewertung haben einen Umsatzhinweis und eine Quelle; KI-Stationen, Quellen, Branchen und Länder sind gültig und ohne Doppel; `aiBonus` hat eine KI-Rolle; das Deck passt zum Land (ch = CH, us = US, world = weder CH noch US); 2–3 Fakten; kein ß; die Anker aus `src/config.ts` gibt es im richtigen Deck mit Börsenwert. Warnung (im Bericht, Test bleibt grün): eine KI-Bonus-Firma ist grösser als die kleinste Firma der Rangliste ihres Decks und gehört dann vielleicht in die Rangliste.
+**Grund:** Gerundete Werte können gleich sein, darum «nicht steigend» statt «fallend». Die Warnung ist eine inhaltliche Frage, kein Datenfehler.
+
+## D-10 · 2026-12-01 · Claude
+
+**Frage:** Wie werden die Börsenwerte aktualisiert?
+**Entscheid:** `npm run data:update -- <export.csv> [weitere.csv]` liest CSV-Exporte von companiesmarketcap.com. Die Spalten erkennt das Skript an der Kopfzeile (Gross- und Kleinschreibung egal): `Name`, `Symbol`, `marketcap`, optional `country`; Werte in USD, auch in der Schreibweise «$3.9 T». Zuordnung pro Firma: (1) fester Eintrag in `DATA_UPDATE.symbols` in `src/config.ts`, (2) Symbol aus dem Ticker (z.B. «ROG · SIX» → `ROG.SW`), (3) Name oder Alias. Danach: `marketCapUsdBn` in Mrd. USD mit einer Nachkommastelle, Ränge pro Deck neu (bei Gleichstand bleibt die bisherige Reihenfolge), `asOf` (`--as-of`, sonst heute), `asOfNote` aus einer Vorlage, Datum im README, mit `--usd-chf` optional der Kurs. Geschrieben wird nur, wenn jede kotierte Firma gefunden wurde, kein Wert um mehr als Faktor 3 springt (sonst `--accept-jumps`) und `validateData` keine Fehler meldet; `--dry-run` schreibt nie. Der Bericht listet nicht gefundene Firmen, Sprünge, Warnungen und Kandidaten: Firmen aus der CSV, die nicht im Datensatz sind, aber grösser als die kleinste Firma der Rangliste ihres Decks. Kandidaten werden nie eingebaut, sondern als Vorschlag mit Quelle in `PROGRESS.md` übernommen. Bekannte Ausschlüsse (TE Connectivity: Sitz seit 2024 Irland, laut `meta.decks.ch.definition`) stehen in `DATA_UPDATE.excluded`.
+**Grund:** Auftrag: CSV statt Netz, keine Netzaufrufe im Build oder in CI. Die Build-Sandbox erreicht companiesmarketcap.com nicht; das CSV-Format (Rank, Name, Symbol, marketcap, price (USD), country) ist aus öffentlichen Ableitungen bekannt, aber nicht an einer echten Datei geprüft. Der erste echte Lauf ist darum ein `--dry-run`, und der Bericht zeigt jede Zuordnung.
+
+## D-11 · 2026-12-01 · Auftrag
+
+**Frage:** Woran misst man die Grösse einer Firma?
+**Entscheid:** Anker pro Deck in `src/config.ts` (`DECK_ANCHORS`): Schweiz UBS und Nestlé, USA Apple und JPMorgan, Welt TSMC und HSBC. Im Deck «Alle» gelten die Anker des Decks der jeweiligen Karte (Claude, änderbar).
+**Grund:** Auftrag. Für «Alle» nennt der Auftrag keine Anker; eine Schweizer Karte bleibt am besten mit UBS und Nestlé vergleichbar.
+
+## D-12 · 2026-12-01 · Claude
+
+**Frage:** Wie und auf welchen Geräten wird getestet?
+**Entscheid:** Vitest für reine Logik in `src/lib` (Coverage ≥ 90 % Zeilen) und für die Daten. Playwright gegen den gebauten Stand (`astro preview`, mit Basis-Pfad) in vier Projekten: `webkit-iphone` (390 × 844, iPhone-Profil mit Touch), `webkit-ipad` (820 × 1180), `chromium-1440` (1440 × 900) und `chromium-390` (390 × 844 mit Touch; läuft auch in der Sandbox, die kein WebKit hat). Jede Seite wird mit axe (WCAG 2.2 AA) und auf horizontalen Scroll geprüft. Traces nur in CI und nur bei Fehlern.
+**Grund:** Auftrag Phase 6 (390 WebKit, 820, 1440). Die Sandbox hat nur Chromium; WebKit läuft in CI.
+
+## D-13 · 2026-12-01 · Claude
+
+**Frage:** Was prüft die CI?
+**Entscheid:** `.github/workflows/ci.yml` auf `ubuntu-24.04`: Node aus `.nvmrc`, `npm ci`, `npm run check`, `npm run build`, Playwright mit Chromium und WebKit, Testergebnisse als Artefakt bei Fehlern. Läuft bei jedem Push auf `main` und `claude/**`, bei Pull Requests und von Hand. Netz nur für `npm ci` und den Browser-Download von Playwright.
+**Grund:** Wie Forward First. Ubuntu 24.04, weil die Playwright-Browser dort sicher verfügbar sind.
