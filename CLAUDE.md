@@ -49,14 +49,16 @@ Sandbox-Hinweis: Node 24 liegt in `/opt/node24/bin`; vor den vorinstallierten No
 
 ## Phasen und Modelle
 
-Stand und nächster Schritt in `PROGRESS.md`. Zu Beginn jeder Phase sagen, welches Modell und welcher Effort zu wählen ist. Braucht die nächste Phase ein anderes Modell: stoppen und es sagen.
+Stand und nächster Schritt in `PROGRESS.md`. Ab Phase 1 gilt D-17: Phase 1 (Design-System und 2–3 Kernscreens) endet mit dem einzigen Stopp, iPhone-Screenshots bei 390 × 844. Nach dem OK laufen die Phasen 2–5 am Stück, ohne Zwischenstopp und ohne Modellwechsel. Die Daten sind bis dahin eingefroren: keine Datenrunden, bis die App läuft.
 
-- Design, Karten-Gefühl, Animationen, Grafiken: Claude Fable 5.2, Effort high.
-- Daten, Lernlogik, Tests, Deployment: Claude Opus 5.5, Effort high (Schlussprüfung xhigh).
+Ursprüngliche Zuordnung (Auftrag): Design, Karten-Gefühl, Animationen, Grafiken mit Claude Fable 5.2; Daten, Lernlogik, Tests, Deployment mit Claude Opus 5.5 (Effort high, Schlussprüfung xhigh).
 
 ## Arbeitsweise
 
 - Kleine Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `data:`, `chore:`, `ci:`), Commit-Texte auf Englisch wie in Forward First (D-07).
 - Jede Entscheidung in `DECISIONS.md`: `D-xx · Datum · Herkunft`, dann Frage, Entscheid, Grund. Herkunft ist «Auftrag» (aus `docs/MASTER_PROMPT.md`), «Auftraggeber» (spätere Anweisung), «Claude» oder «Claude, bestätigt» (vom Auftraggeber bestätigt). `PROGRESS.md` aktuell halten.
 - Exit-Codes prüfen, nicht Zusammenfassungen.
+- Nichts bauen, was nicht im Auftrag steht, ausser es macht das Lernerlebnis deutlich besser. Ideen als eine Zeile in `PROGRESS.md` (D-17).
+- Tests: Lernlogik und Datenprüfung behalten; für die Oberfläche ein Smoke-Test pro Modus. 100 % Coverage ist kein Ziel; die Schwelle bleibt 90 % Zeilen in `src/lib`.
+- Berichte an den Auftraggeber: höchstens fünf Zeilen, nämlich was fertig ist, was offen ist und was gebraucht wird.
 - Unsicher? Entscheiden, die Wahl in `src/config.ts` änderbar halten und in `DECISIONS.md` notieren.

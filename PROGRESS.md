@@ -1,24 +1,26 @@
 # Fortschritt
 
-Arbeitsbranch: `claude/boersen-atlas-redesign-5411kd`. Auftrag: `docs/MASTER_PROMPT.md`. Arbeitsweise: Phasen; vor jedem Modellwechsel stoppen; nach Phase 1 Stopp für Screenshots und OK.
+Arbeitsbranch: `claude/boersen-atlas-redesign-5411kd`. Auftrag: `docs/MASTER_PROMPT.md`. Arbeitsweise ab Phase 1 (D-17): Daten eingefroren; einziger Stopp nach Phase 1 mit iPhone-Screenshots; danach Phasen 2–5 am Stück ohne Modellwechsel; Berichte höchstens fünf Zeilen.
 
-| Phase | Inhalt                                                                                                                                                         | Modell · Effort  | Status   |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | -------- |
-| 0     | Setup: Gerüst und Tooling aus Forward First, CLAUDE/PROGRESS/DECISIONS, Daten-Typen und Tests, CI                                                              | Opus 5.5 · high  | erledigt |
-| 1     | Design-System: Tokens, Karte (Vorder- und Rückseite), Grössenbalken, Fortschritt, Navigation, Styleguide-Seite. **Stopp:** Screenshots bei 390 px, OK abwarten | Fable 5.2 · high | offen    |
-| 2     | Lernlogik: Runden, Leitner-Boxen, Undo, Filter, Speicher; Unit-Tests                                                                                           | Opus 5.5 · high  | offen    |
-| 3     | Karten-Stapel mit Wischen, Flip, Ticker-Zahlen, Marker-Animation                                                                                               | Fable 5.2 · high | offen    |
-| 4     | Übrige Modi, Übersicht mit Treemap, KI-Kette                                                                                                                   | Fable 5.2 · high | offen    |
-| 5     | PWA, GitHub-Pages-Workflow, README mit Screenshots, Lizenzen                                                                                                   | Opus 5.5 · high  | offen    |
-| 6     | Prüfung: `npm run check`, Playwright 390 (WebKit), 820 und 1440 inkl. axe und Wisch-Test, Daten-Konsistenz, Screenshots                                        | Opus 5.5 · xhigh | offen    |
+| Phase | Inhalt                                                                                                                                                         | Modell · Effort  | Status    |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | --------- |
+| 0     | Setup: Gerüst und Tooling aus Forward First, CLAUDE/PROGRESS/DECISIONS, Daten-Typen und Tests, CI                                                              | Opus 5.5 · high  | erledigt  |
+| 1     | Design-System: Tokens, Karte (Vorder- und Rückseite), Grössenbalken, Fortschritt, Navigation, Styleguide-Seite. **Stopp:** Screenshots bei 390 px, OK abwarten | Fable 5.2 · high | in Arbeit |
+| 2     | Lernlogik: Runden, Leitner-Boxen, Undo, Filter, Speicher; Unit-Tests                                                                                           | Opus 5.5 · high  | offen     |
+| 3     | Karten-Stapel mit Wischen, Flip, Ticker-Zahlen, Marker-Animation                                                                                               | Fable 5.2 · high | offen     |
+| 4     | Übrige Modi, Übersicht mit Treemap, KI-Kette                                                                                                                   | Fable 5.2 · high | offen     |
+| 5     | PWA, GitHub-Pages-Workflow, README mit Screenshots, Lizenzen                                                                                                   | Opus 5.5 · high  | offen     |
+| 6     | Prüfung: `npm run check`, Playwright 390 (WebKit), 820 und 1440 inkl. axe und Wisch-Test, Daten-Konsistenz, Screenshots                                        | Opus 5.5 · xhigh | offen     |
 
 ## Nächster Schritt
 
-Phase 1 (Design-System) mit **Claude Fable 5.2, Effort high**. Vor dem Start das Modell wechseln. Am Ende von Phase 1: Screenshots bei 390 px, dann Stopp bis zum OK.
+Phase 1 (in Arbeit): Design-System und 2–3 Kernscreens, dann Stopp mit iPhone-Screenshots (390 × 844). Nach dem OK die Phasen 2–5 am Stück.
 
-Grundlage für Phase 1: Tokens in `src/styles/tokens.css` (1:1 Forward First), Basis in `src/styles/base.css`, Layout `src/layouts/BaseLayout.astro`, Zahlenformate in `src/lib/format.ts` (`fmtBn`, `fmtUsdBn`, `fmtChfBn`, `fmtFactor`), Daten über `src/lib/data` (`COMPANIES`, `META`, `sizeUsdBn`), Anker in `src/config.ts`. Die Startseite ist nur ein Platzhalter.
+Später, wenn die App läuft: A+H-Zahlen mit den HKEX-Monatsmeldungen für November 2026 gegenprüfen; die übrigen A+H-Titel im Welt-Deck bleiben eine Notiz (siehe «Offene Punkte»).
 
-Kleine offene Punkte für eine spätere Opus-Phase: A+H-Zahlen mit den HKEX-Monatsmeldungen für November 2026 gegenprüfen; die übrigen A+H-Titel im Welt-Deck (siehe «Offene Punkte»).
+## Ideen (je eine Zeile, nicht gebaut)
+
+Noch keine.
 
 ## Stand Phase 0 (01.12.2026)
 
