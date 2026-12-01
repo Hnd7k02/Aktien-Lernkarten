@@ -130,3 +130,19 @@ Format: `D-xx · Datum · Herkunft`, dann Frage, Entscheid und Grund. Herkunft i
 - **«Nur blättern»:** vor und zurück ohne Bewertung; Boxen und Ergebnisse bleiben unberührt (Auftrag).
 - **Speicher:** `localStorage`, Schlüssel `boersen-atlas`, Version 1: Deck, Filter, Einstellungen, Boxen mit Zählern pro Firma, die laufende Runde und der Rekord von «Grösser?». Beim Laden wird alles geprüft; Unbekanntes und Kaputtes fällt weg. Eine gespeicherte Runde gilt nur für dieselben Deck- und Filterwerte. Ist der Speicher gesperrt, läuft alles im Arbeitsspeicher weiter, und das Filter-Sheet sagt es. «Lernstand zurücksetzen» braucht zwei Tipps (Claude).
   **Grund:** Auftrag (Feedback 1, Filter, Lernstand). Box 1 zuerst, weil dort die Lücken liegen; neue Karten vor Box 2 und 3, damit jede Firma bald einmal kommt. Reine Funktionen in `src/lib/learn/` mit Unit-Tests: Zähler wächst nie, jede Nochmal-Karte kommt genau einmal zurück, Boxen, Undo, Blättern, Filter, Speicher mit Fallback.
+
+## D-21 · 2026-12-01 · Claude
+
+**Frage:** Wie fühlt sich der Karten-Stapel an (Phase 3)?
+**Entscheid:**
+
+- **Ziehen:** Pointer Events; ein Zug beginnt nach 8 px, mehr senkrecht als waagrecht heisst Scrollen (`touch-action: pan-y`). Die Karte hängt am Finger (Drehpunkt auf Fingerhöhe) und kippt mit dem Weg (16° pro Kartenbreite, höchstens 12°). Das Label erscheint mit dem Fortschritt zur Schwelle, grün «Gewusst» oder amber «Nochmal», beim Blättern «Weiter» oder «Zurück»; auf langen Rückseiten bleibt es unter dem Kopf im Blick. Die nächste Karte liegt dahinter (12 px tiefer, 94 %) und kommt beim Ziehen hoch.
+- **Schwelle:** 30 % der Kartenbreite oder ein Wisch mit mindestens 550 px/s über mindestens 24 px (Tempo der letzten 100 ms; das Loslassen zählt mit, Stillhalten ist kein Wisch). Sonst federt die Karte mit dem Tempo des Loslassens zurück: eigene gedämpfte Feder (Steifigkeit 420, Dämpfung 32, Dämpfungsgrad 0.78).
+- **Wegfliegen:** Die App geht sofort zur nächsten Karte; eine Kopie fliegt auf einer eigenen Ebene hinaus (mindestens 1’600 px/s, beschleunigt). Schnelle Bewertungen warten so nie auf eine Animation. Buttons und Tasten nehmen denselben Weg.
+- **Rückgängig:** Die Karte kommt von der Seite zurück, auf die sie ging; die Karte davor sinkt nach hinten.
+- **Tasten wie in v1:** → gewusst, ← nochmal, Leertaste oder Enter dreht, Z oder ⌫ macht rückgängig. Das Sheet nennt sie, nur bei Maus und Tastatur.
+- **Ticker und Marker:** Beim ersten Umdrehen rollen die Ziffern des Werts (und des Frankenwerts) von 0 hoch, um 45 ms versetzt; Screenreader lesen den Wert als Text. Der Marker gleitet vom linken Ende an seinen Platz, die Füllung folgt; log ↔ linear gleitet ebenso.
+- **Danach:** Die Seite springt nach oben, damit die nächste Karte ganz sichtbar ist; Screenreader hören «Gewusst. Nächste Karte: …».
+- **Reduzierte Bewegung:** Die Karte folgt dem Finger, aber ohne Federn, Flug und Rollen.
+  Alle Zahlen stehen in `SWIPE` (`src/config.ts`).
+  **Grund:** Auftrag (Feedback 1, Design: Federn statt linearer Übergänge, Ticker, Marker). Die fliegende Kopie trennt Zustand und Animation: kein verschluckter Doppeltipp, keine verlorene Bewertung.
