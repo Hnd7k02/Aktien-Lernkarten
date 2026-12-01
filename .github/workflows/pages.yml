@@ -1,0 +1,55 @@
+# Deploys the app to GitHub Pages: https://hnd7k02.github.io/Aktien-Lernkarten/ (DECISIONS D-23).
+# Runs on every push to main and by hand. It checks and builds like CI (no network besides npm ci;
+# Astro telemetry off, D-14) and publishes dist/. The end-to-end tests run in ci.yml on the same
+# push. One-time repo setting: Settings → Pages → Build and deployment → Source «GitHub Actions».
+# The github-pages environment only deploys from the default branch (main).
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check (types, ESLint, Prettier, unit tests with coverage)
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

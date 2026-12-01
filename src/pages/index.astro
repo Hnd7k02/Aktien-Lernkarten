@@ -1,0 +1,9 @@
+---
+// The app: one Preact island, rendered at build time and hydrated on load.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import App from '@/components/App';
+---
+
+<BaseLayout title="Börsen-Atlas" shell="app">
+  <App client:load />
+</BaseLayout>

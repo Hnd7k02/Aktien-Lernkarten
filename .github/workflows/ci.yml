@@ -1,0 +1,53 @@
+# Checks every push: types, lint, format, unit tests with coverage, the build, and the end-to-end
+# tests in WebKit (iPhone 390 × 844, iPad 820 × 1180) and Chromium (1440 × 900, 390 × 844), each
+# with axe (DECISIONS D-12, D-13), plus the offline test of the home screen app (D-23). No network
+# besides npm ci and the Playwright browser download; Astro telemetry is off (D-14). Deployment to
+# GitHub Pages: pages.yml.
+# Runner pinned to Ubuntu 24.04, where the Playwright browsers are known to be available.
+name: CI
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  check:
+    name: Check, build and end-to-end tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check (types, ESLint, Prettier, unit tests with coverage)
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Install Playwright Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: End-to-end tests (WebKit iPhone and iPad, Chromium 1440 and 390, axe)
+        run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore

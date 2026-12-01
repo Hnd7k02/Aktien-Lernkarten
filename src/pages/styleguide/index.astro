@@ -1,0 +1,243 @@
+---
+// Styleguide (phase 1): tokens and components of the design system with real data, static.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CardBack, CardFront, DeckBadge } from '@/components/card/CardFace';
+import SizeBar from '@/components/card/SizeBar';
+import { DeckSwitch, ProgressBar } from '@/components/shell';
+import { companyById } from '@/lib/data';
+import { anchorsFor, deckScale } from '@/lib/size';
+
+const c = (id: string) => companyById(id)!;
+const colors = [
+  ['Fläche', '--ff-plane'],
+  ['Karte', '--ff-surface'],
+  ['Linie', '--ff-line'],
+  ['Text', '--ff-ink'],
+  ['Text 2', '--ff-ink-2'],
+  ['Gedämpft', '--ff-muted'],
+  ['Schweiz', '--deck-ch'],
+  ['USA', '--deck-us'],
+  ['Welt', '--deck-world'],
+  ['KI-Kette', '--ai'],
+  ['Gewusst', '--known'],
+  ['Nochmal', '--again'],
+];
+const bars = [
+  {
+    id: 'chubb',
+    deck: 'ch' as const,
+    kind: 'log' as const,
+    title: 'Schweiz, log: Chubb neben den Ankern UBS und Nestlé',
+  },
+  {
+    id: 'openai',
+    deck: 'us' as const,
+    kind: 'log' as const,
+    title: 'USA, log: private Bewertung (gestrichelt, mit Datum)',
+  },
+  {
+    id: 'nvidia',
+    deck: 'us' as const,
+    kind: 'linear' as const,
+    title: 'USA, linear: echte Proportionen',
+  },
+  { id: 'samsung', deck: 'all' as const, kind: 'log' as const, title: 'Alle, globale Skala' },
+];
+---
+
+<BaseLayout title="Styleguide · Börsen-Atlas">
+  <div class="container sg">
+    <header class="sg-head">
+      <p class="block-label">Phase 1</p>
+      <h1>Styleguide</h1>
+      <p class="sg-lead">
+        Tokens von Forward First, Bausteine des Börsen-Atlas mit echten Daten. Farben nur zum
+        Hervorheben.
+      </p>
+    </header>
+
+    <section class="sg-section" aria-labelledby="sg-colors">
+      <h2 id="sg-colors">Farben</h2>
+      <ul class="sg-swatches">
+        {colors.map(([name, token]) => (
+          <li>
+            <span class="sg-swatch" style={`background: var(${token})`} />
+            <span>
+              {name}
+              <code>{token}</code>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-type">
+      <h2 id="sg-type">Schrift</h2>
+      <p class="card-name">Nestlé</p>
+      <p class="value-main">USD 266 Mrd.</p>
+      <p class="what">
+        Plus Jakarta Sans für Text, JetBrains Mono für Zahlen und Ticker: NESN · SIX.
+      </p>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-controls">
+      <h2 id="sg-controls">Deck-Wahl und Fortschritt</h2>
+      <div class="sg-stack" data-deck="ch">
+        <DeckSwitch deck="ch" onChange={() => {}} />
+        <ProgressBar known={18} again={7} total={54} done={25} label={null} />
+      </div>
+      <div class="sg-row">
+        <DeckBadge company={c('chubb')} />
+        <DeckBadge company={c('openai')} />
+        <DeckBadge company={c('tel')} />
+        <span class="chip">Finanzen</span>
+        <span class="chip chip-ai">KI</span>
+        <span class="chip chip-neutral">IPO November 2026</span>
+        <span class="chip chip-neutral chip-mono">#5 von 50</span>
+      </div>
+      <div class="sg-row">
+        <button type="button" class="rate rate-again">
+          Nochmal
+        </button>
+        <button type="button" class="rate rate-known">
+          Gewusst
+        </button>
+        <button type="button" class="btn btn-dark">
+          Weiter
+        </button>
+        <button type="button" class="btn btn-light">
+          Abbrechen
+        </button>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-bars">
+      <h2 id="sg-bars">Grössenbalken</h2>
+      {bars.map((b) => (
+        <div class="sg-bar" data-deck={c(b.id).deck}>
+          <p class="sg-caption">{b.title}</p>
+          <SizeBar
+            company={c(b.id)}
+            scale={deckScale(b.deck, b.kind)}
+            anchors={anchorsFor(c(b.id))}
+          />
+        </div>
+      ))}
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-cards">
+      <h2 id="sg-cards">Karten</h2>
+      <div class="sg-cards">
+        <div data-deck="ch">
+          <CardFront company={c('chubb')} />
+        </div>
+        <div data-deck="us">
+          <CardFront company={c('anthropic')} />
+        </div>
+        <div data-deck="ch">
+          <CardBack company={c('ubs')} deck="ch" scaleKind="log" />
+        </div>
+        <div data-deck="us">
+          <CardBack company={c('openai')} deck="us" scaleKind="log" />
+        </div>
+        <div data-deck="ch">
+          <CardBack company={c('rolex')} deck="ch" scaleKind="log" />
+        </div>
+        <div data-deck="world">
+          <CardBack company={c('tsmc')} deck="world" scaleKind="log" />
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .sg {
+    padding-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sg-head h1 {
+    font-size: clamp(32px, 7vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .sg-lead {
+    color: var(--ff-ink-2);
+    max-width: var(--ff-measure);
+  }
+  .sg-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border-radius: var(--ff-r-card);
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-line);
+  }
+  .sg-section h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sg-swatches {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .sg-swatches li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .sg-swatches code {
+    display: block;
+    font-family: var(--ff-font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ff-muted);
+  }
+  .sg-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 1px solid var(--ff-line);
+    flex: 0 0 auto;
+  }
+  .sg-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 420px;
+  }
+  .sg-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .sg-bar {
+    max-width: 420px;
+  }
+  .sg-caption {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ff-ink-2);
+    margin-bottom: 4px;
+  }
+  .sg-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .sg-cards .card-front {
+    min-height: 360px;
+  }
+</style>

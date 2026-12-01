@@ -1,0 +1,356 @@
+{
+  "asOf": "2026-11-30",
+  "asOfNote": "Börsenwerte von companiesmarketcap.com, Snapshots zwischen ca. 20. und 30. November 2026, in Mrd. USD. Ranglisten schwanken täglich.",
+  "fx": {
+    "usdChf": 0.84,
+    "note": "USD/CHF Mitte bis Ende November 2026 (Franken bei rund 0.84)"
+  },
+  "decks": {
+    "ch": {
+      "label": "Schweiz",
+      "ranked": 50,
+      "definition": "Firmen mit Sitz in der Schweiz, auch wenn im Ausland kotiert (z.B. Chubb, Glencore, On). TE Connectivity bewusst weggelassen (Sitz seit 2024 Irland)."
+    },
+    "us": {
+      "label": "USA",
+      "ranked": 100,
+      "definition": "Firmen mit Sitz in den USA."
+    },
+    "world": {
+      "label": "Welt",
+      "ranked": 50,
+      "definition": "Rest der Welt: ohne USA und Schweiz."
+    }
+  },
+  "groups": {
+    "ranked": "Rangliste nach Börsenwert",
+    "private": "Private Schwergewichte (letzte Bewertung oder Umsatz)",
+    "aiBonus": "KI-Bonus: wichtige KI-Firmen ausserhalb der Rangliste"
+  },
+  "sectors": {
+    "tech": "Tech & Software",
+    "semi": "Halbleiter",
+    "fin": "Finanzen",
+    "health": "Pharma & Gesundheit",
+    "cons": "Konsum & Luxus",
+    "ind": "Industrie & Transport",
+    "energy": "Energie & Rohstoffe",
+    "telco": "Telekom & Medien",
+    "re": "Immobilien & Versorger",
+    "auto": "Auto & Mobilität"
+  },
+  "countries": {
+    "CH": "Schweiz",
+    "US": "USA",
+    "TW": "Taiwan",
+    "SA": "Saudi-Arabien",
+    "KR": "Südkorea",
+    "NL": "Niederlande",
+    "CN": "China",
+    "GB": "Grossbritannien",
+    "CA": "Kanada",
+    "FR": "Frankreich",
+    "JP": "Japan",
+    "DE": "Deutschland",
+    "IN": "Indien",
+    "ES": "Spanien",
+    "AE": "VAE",
+    "AU": "Australien",
+    "DK": "Dänemark",
+    "BE": "Belgien"
+  },
+  "aiChain": [
+    {
+      "id": "eda",
+      "title": "Chipdesign",
+      "description": "Software und Baupläne, mit denen Chips entworfen werden."
+    },
+    {
+      "id": "equip",
+      "title": "Chip-Maschinen",
+      "description": "Belichten, ätzen, beschichten, prüfen: die Werkzeuge der Chipfabriken."
+    },
+    {
+      "id": "foundry",
+      "title": "Chipfabrik (Foundry)",
+      "description": "Fertigt die Chips im Auftrag der Designer."
+    },
+    {
+      "id": "chip",
+      "title": "KI-Chips (GPU, ASIC)",
+      "description": "Die Rechenwerke, die KI-Modelle trainieren und laufen lassen."
+    },
+    {
+      "id": "memory",
+      "title": "Speicher (HBM, DRAM, Flash)",
+      "description": "Hält die Daten blitzschnell neben den Rechenchips bereit."
+    },
+    {
+      "id": "network",
+      "title": "Netzwerk & Kabel",
+      "description": "Verbindet zehntausende GPUs zu einem einzigen Supercomputer."
+    },
+    {
+      "id": "server",
+      "title": "Server-Bau",
+      "description": "Baut Chips, Speicher und Kühlung zu fertigen Server-Racks zusammen."
+    },
+    {
+      "id": "power",
+      "title": "Strom & Kühlung",
+      "description": "Ein grosses KI-Rechenzentrum braucht so viel Strom wie eine Stadt."
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud & Rechenzentren",
+      "description": "Betreiben die Rechenzentren und vermieten Rechenleistung."
+    },
+    {
+      "id": "model",
+      "title": "KI-Modelle (Labs)",
+      "description": "Trainieren die grossen Modelle wie Claude, GPT, Gemini, Grok."
+    },
+    {
+      "id": "app",
+      "title": "KI-Software & Anwendungen",
+      "description": "Bringen KI in Firmenprozesse und Produkte."
+    },
+    {
+      "id": "robot",
+      "title": "Autonomie & Robotik",
+      "description": "KI, die sich in der echten Welt bewegt."
+    },
+    {
+      "id": "invest",
+      "title": "Geldgeber",
+      "description": "Finanzieren KI-Labore und Rechenzentren."
+    }
+  ],
+  "sources": [
+    {
+      "id": "cmc-ch",
+      "title": "Largest companies in Switzerland by market cap",
+      "url": "https://companiesmarketcap.com/switzerland/largest-companies-in-switzerland-by-market-cap/"
+    },
+    {
+      "id": "cmc-us",
+      "title": "Largest companies in the USA by market cap",
+      "url": "https://companiesmarketcap.com/usa/largest-companies-in-the-usa-by-market-cap/"
+    },
+    {
+      "id": "cmc-global",
+      "title": "Companies ranked by market cap (Seiten 1–3)",
+      "url": "https://companiesmarketcap.com/"
+    },
+    {
+      "id": "anthropic-ipo",
+      "title": "AP: Anthropic begins trading as a $1.5 trillion company (19.11.2026)",
+      "url": "https://www.adn.com/business-economy/2026/11/19/anthropic-begins-trading-as-a-15-trillion-company-in-the-biggest-ipo-on-record/"
+    },
+    {
+      "id": "spacex-ipo",
+      "title": "eMarketer: SpaceX's record IPO (Juni 2026)",
+      "url": "https://www.emarketer.com/content/spacex-record-ipo-tests-how-public-markets-value-space-ai-infrastructure"
+    },
+    {
+      "id": "nvidia-ceo",
+      "title": "NVIDIA 8-K: CEO Transition (Nov. 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm"
+    },
+    {
+      "id": "apple-5t",
+      "title": "9to5Mac: Apple hits $5 trillion (28.07.2026)",
+      "url": "https://9to5mac.com/2026/07/28/apple-just-hit-5-trillion-market-cap-for-first-time/"
+    },
+    {
+      "id": "micron-1t",
+      "title": "Micron reaches $1 trillion (26.05.2026)",
+      "url": "https://tbreak.com/micron-trillion-market-cap-ai-demand/"
+    },
+    {
+      "id": "cxmt-ipo",
+      "title": "SCMP: CXMT Star Market debut (27.07.2026)",
+      "url": "https://www.scmp.com/tech/big-tech/article/3361926/chinas-cxmt-shares-rise-472-star-market-debut-valuing-dram-maker-us489-billion"
+    },
+    {
+      "id": "medline-ipo",
+      "title": "Il Sole 24 Ore: Medline raises $6.26 billion, largest IPO of the year (Dez. 2025)",
+      "url": "https://en.ilsole24ore.com/art/medline-raises-626-billion-largest-ipo-of-the-year-AIOoI5R"
+    },
+    {
+      "id": "openai",
+      "title": "OpenAI: Accelerating the next phase of AI (31.03.2026)",
+      "url": "https://openai.com/en-US/index/accelerating-the-next-phase-ai/"
+    },
+    {
+      "id": "openai-1-25t",
+      "title": "SiliconANGLE: OpenAI reportedly raises $11B in new funding at $1.25T valuation (06.11.2026)",
+      "url": "https://siliconangle.com/2026/11/06/openai-reportedly-raises-11b-in-new-funding-at-1-25t-valuation/"
+    },
+    {
+      "id": "openai-verdict",
+      "title": "Verdict: OpenAI secures $11bn funding (Nov. 2026)",
+      "url": "https://www.verdict.co.uk/openai-secures-11bn-funding/"
+    },
+    {
+      "id": "databricks",
+      "title": "CMSWire: Databricks raises $5B at $190B (13.08.2026)",
+      "url": "https://www.cmswire.com/ai-platforms/databricks-hits-7b-run-rate/"
+    },
+    {
+      "id": "stripe",
+      "title": "TechCrunch: Stripe valued at $159B (24.02.2026)",
+      "url": "https://techcrunch.com/2026/02/24/stripes-valuation-soars-74-to-159-billion/"
+    },
+    {
+      "id": "waymo",
+      "title": "Waymo Blog: $16B round at $126B (Feb. 2026)",
+      "url": "https://waymo.com/blog/2026/02/waymo-raises-usd16-billion-investment-round"
+    },
+    {
+      "id": "anduril",
+      "title": "TechCrunch: Anduril raises $5B at $61B (13.05.2026)",
+      "url": "https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/"
+    },
+    {
+      "id": "ssi",
+      "title": "Multiples: Safe Superintelligence valuation",
+      "url": "https://multiples.vc/private-comps/safe-superintelligence"
+    },
+    {
+      "id": "ssi-round-2025",
+      "title": "TechCrunch: Safe Superintelligence reportedly valued at $32B (12.04.2025)",
+      "url": "https://techcrunch.com/2025/04/12/openai-co-founder-ilya-sutskevers-safe-superintelligence-reportedly-valued-at-32b"
+    },
+    {
+      "id": "ssi-nvidia",
+      "title": "AI Magazine: Safe Superintelligence: Ilya, NVIDIA and a US$32bn AI Bet (Juli 2026)",
+      "url": "https://aimagazine.com/news/safe-superintelligence-sutskever-nvidia-and-a-us-32bn-ai-b"
+    },
+    {
+      "id": "bytedance",
+      "title": "Finimize: ByteDance buyback at ~$400B (Nov. 2026)",
+      "url": "https://finimize.com/content/bytedances-new-6-billion-buyback-puts-a-400-billion-tag-on-tiktoks-owner"
+    },
+    {
+      "id": "revolut",
+      "title": "Finance Magnates: Revolut confirms $115B valuation",
+      "url": "https://www.financemagnates.com/fintech/revolut-confirms-115-billion-valuation-after-secondary-share-sale/"
+    },
+    {
+      "id": "ant",
+      "title": "Sacra: Ant Group valuation",
+      "url": "https://sacra.com/c/ant-group"
+    },
+    {
+      "id": "canva",
+      "title": "Value Add VC: Canva $42B last price, $34.9B markdown (Aug. 2026)",
+      "url": "https://valueaddvc.com/blog/how-does-canva-make-money-freemium-subscriptions-enterprise-and-valuation"
+    },
+    {
+      "id": "mistral",
+      "title": "Reuters/The Star: Mistral at ~$24B (08.09.2026)",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/09/08/french-ai-company-mistral-hits-24-billion-valuation-in-funding-round"
+    },
+    {
+      "id": "rolex",
+      "title": "WatchPro: Morgan Stanley estimates Rolex above CHF 11bn (2025)",
+      "url": "https://www.watchpro.com/is-rolex-monopoly-dangerous-to-the-watch-industry/"
+    },
+    {
+      "id": "msc",
+      "title": "MSC: Ownership transfer (4. Quartal 2025, bekanntgegeben am 13.04.2026)",
+      "url": "https://www.msc.com/en/newsroom/press-releases/2026/april/msc-mediterranean-shipping-company-announces-ownership-transfer"
+    },
+    {
+      "id": "vitol",
+      "title": "Reuters via Euronext: Vitol profit 2025",
+      "url": "https://live.euronext.com/en/financial-news/vitol-profit-drops-45-billion-2025-sources-say"
+    },
+    {
+      "id": "trafigura",
+      "title": "Trafigura: Annual Report 2025 / Half Year 2026",
+      "url": "https://www.trafigura.com/financials/"
+    },
+    {
+      "id": "usdchf",
+      "title": "Trading Economics: Swiss franc at 0.84 (13.11.2026)",
+      "url": "https://tradingeconomics.com/switzerland/currency/news/601255"
+    },
+    {
+      "id": "ah-fx-cfets",
+      "title": "Sohu: CFETS-Mittelkurse vom 30.11.2026 (USD/CNY 6.7080, HKD/CNY 0.85656)",
+      "url": "https://www.sohu.com/a/1108161783_120988576"
+    },
+    {
+      "id": "ah-a-icbc",
+      "title": "Xueqiu: ICBC A-Aktie (SH601398), Schlusskurs 30.11.2026",
+      "url": "https://www.xueqiu.com/S/SH601398"
+    },
+    {
+      "id": "ah-a-abc",
+      "title": "Xueqiu: ABC A-Aktie (SH601288), Schlusskurs 30.11.2026; zeigt auch CCB und BOC",
+      "url": "https://www.xueqiu.com/S/SH601288"
+    },
+    {
+      "id": "ah-h-icbc",
+      "title": "Investing.com: ICBC (1398), historische Kurse, Schlusskurs 30.11.2026",
+      "url": "https://uk.investing.com/equities/icbc-historical-data"
+    },
+    {
+      "id": "ah-h-abc",
+      "title": "Investing.com: Agricultural Bank of China (1288), Vortageskurs auf der Seite vom 01.12.2026",
+      "url": "https://ng.investing.com/equities/agricultural-bank-of-china"
+    },
+    {
+      "id": "ah-h-ccb",
+      "title": "Sohu: CCB H-Aktie (0939), Schlusskurs 30.11.2026",
+      "url": "https://www.sohu.com/a/1108463836_122123195"
+    },
+    {
+      "id": "ah-h-boc",
+      "title": "Sohu: BOC H-Aktie (3988), Schlusskurs 30.11.2026",
+      "url": "https://www.sohu.com/a/1108392378_114984"
+    },
+    {
+      "id": "ah-icbc-shares",
+      "title": "ICBC: Mitteilung mit den A- und H-Aktien (Stand 06.09.2026)",
+      "url": "https://v.icbc.com.cn/userfiles/resources/icbcltd/download/2026/Announcement20260910_1.pdf"
+    },
+    {
+      "id": "ah-abc-shares",
+      "title": "ABC: Mitteilung mit den A- und H-Aktien (Sept. 2026)",
+      "url": "https://www.abchina.com/en//investor-relations/corporate-announcements/Announcements/202609/W020260910563186813111.pdf"
+    },
+    {
+      "id": "ah-icbc-abc-placement",
+      "title": "Yicai: Kapitalerhöhung ICBC und ABC, Zustimmung der Börse am 11.11.2026, Registrierung bei der CSRC ausstehend",
+      "url": "https://www.yicai.com/news/103437120.html"
+    },
+    {
+      "id": "ah-ccb-shares-1",
+      "title": "Tiger Brokers: CCB, Aktien nach der Platzierung 2025",
+      "url": "https://www.itiger.com/news/1178478996"
+    },
+    {
+      "id": "ah-ccb-shares-2",
+      "title": "Tiger Brokers: CCB, Aktien 2026",
+      "url": "https://www.itiger.com/news/1106448532"
+    },
+    {
+      "id": "ah-boc-shares-1",
+      "title": "Tiger Brokers: BOC, Aktien nach der Platzierung 2025",
+      "url": "https://www.itiger.com/news/1195640433"
+    },
+    {
+      "id": "ah-boc-shares-2",
+      "title": "HKEXnews: Bank of China, Meldung vom 03.08.2026",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0803/2026080301386.pdf"
+    },
+    {
+      "id": "sp-banks-2026",
+      "title": "S&P Global Market Intelligence: The world's largest banks by assets, 2026 (April 2026)",
+      "url": "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/04/the-worlds-largest-banks-by-assets-2026"
+    }
+  ]
+}

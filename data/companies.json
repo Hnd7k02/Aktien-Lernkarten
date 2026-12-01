@@ -1,0 +1,6482 @@
+[
+  {
+    "id": "roche",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 1,
+    "name": "Roche",
+    "aliases": [],
+    "ticker": "ROG · SIX",
+    "hq": "Basel",
+    "country": "CH",
+    "sector": "health",
+    "marketCapUsdBn": 390.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Pharmakonzern der Schweiz: Krebs-, MS- und Augenmedikamente plus Weltmarktführer in der Labordiagnostik.",
+    "facts": [
+      "Zwei Standbeine: Pharma (inkl. Genentech in den USA) und Diagnostics (Labortests, Analysegeräte).",
+      "Bestseller u.a. Ocrevus (MS), Vabysmo (Augen), Krebsmittel wie Tecentriq und Phesgo.",
+      "Die Gründerfamilien Hoffmann/Oeri halten die Stimmenmehrheit; an der Börse dreht sich alles um den Genussschein."
+    ],
+    "ai": null,
+    "mnemonic": "Roche = Basel, Pharma + Diagnostik, Familienkontrolle",
+    "sources": []
+  },
+  {
+    "id": "novartis",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 2,
+    "name": "Novartis",
+    "aliases": [],
+    "ticker": "NOVN · SIX",
+    "hq": "Basel",
+    "country": "CH",
+    "sector": "health",
+    "marketCapUsdBn": 284.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Reiner Pharmakonzern aus Basel – patentgeschützte Medikamente für Herz, Krebs, Immunologie und Neurologie.",
+    "facts": [
+      "Seit den Abspaltungen von Alcon (2019) und Sandoz (2023) voll auf «Innovative Medicine» fokussiert.",
+      "Wichtige Produkte: Entresto (Herz), Kisqali (Brustkrebs), Cosentyx (Schuppenflechte), Pluvicto (Prostatakrebs).",
+      "Entstand 1996 aus der Fusion von Ciba-Geigy und Sandoz."
+    ],
+    "ai": null,
+    "mnemonic": "Novartis = Basler Pharma ohne Generika und Augen",
+    "sources": []
+  },
+  {
+    "id": "nestle",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 3,
+    "name": "Nestlé",
+    "aliases": [],
+    "ticker": "NESN · SIX",
+    "hq": "Vevey",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": 265.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Nahrungsmittelkonzern der Welt – von Nespresso über KitKat bis Purina-Tierfutter.",
+    "facts": [
+      "Über 2000 Marken: Nescafé, Nespresso, Maggi, Vittel, Gerber, Purina, Nestlé Health Science.",
+      "Umsatz rund CHF 90 Mrd., die Aktie steht aber seit 2022 unter Druck (Wachstumsschwäche, CEO-Wechsel 2024 und 2025).",
+      "Hält rund 20 % an L'Oréal."
+    ],
+    "ai": null,
+    "mnemonic": "Nestlé = Kaffee, Tierfutter, Babynahrung aus Vevey",
+    "sources": []
+  },
+  {
+    "id": "abb",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 4,
+    "name": "ABB",
+    "aliases": [],
+    "ticker": "ABBN · SIX",
+    "hq": "Zürich",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 145,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Elektrotechnik- und Automationskonzern – Stromverteilung, Motoren und Steuerungen für Industrie und Rechenzentren.",
+    "facts": [
+      "Geschäfte: Electrification, Motion (Motoren/Antriebe), Process Automation; die Robotik-Sparte geht an SoftBank (Deal 2025).",
+      "Profitiert stark vom Ausbau der Stromnetze und von KI-Rechenzentren – 2026 erstmals unter den 100 wertvollsten Firmen der Welt.",
+      "Entstand 1988 aus ASEA (Schweden) und BBC Brown Boveri (Baden AG)."
+    ],
+    "ai": {
+      "stations": [
+        "power"
+      ],
+      "role": "Stromverteilung, Schaltanlagen und Antriebe für Rechenzentren"
+    },
+    "mnemonic": "ABB = Elektrifizierung, schwedisch-schweizerisch",
+    "sources": []
+  },
+  {
+    "id": "chubb",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 5,
+    "name": "Chubb",
+    "aliases": [],
+    "ticker": "CB · NYSE",
+    "hq": "Zürich",
+    "country": "CH",
+    "sector": "fin",
+    "marketCapUsdBn": 144.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": "Rechtssitz Zürich, Börse New York",
+    "summary": "Einer der grössten Sach- und Haftpflichtversicherer der Welt – juristisch in Zürich, geführt aus New York.",
+    "facts": [
+      "Versichert Firmen, sehr vermögende Privatpersonen und Konsumenten in über 50 Ländern.",
+      "Berkshire Hathaway ist Grossaktionär.",
+      "Entstand 2016, als ACE die US-Firma Chubb übernahm und deren Namen behielt."
+    ],
+    "ai": null,
+    "mnemonic": "Chubb = Schweizer Pass, amerikanisches Herz",
+    "sources": []
+  },
+  {
+    "id": "ubs",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 6,
+    "name": "UBS",
+    "aliases": [],
+    "ticker": "UBSG · SIX",
+    "hq": "Zürich",
+    "country": "CH",
+    "sector": "fin",
+    "marketCapUsdBn": 138.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Bank der Schweiz und weltgrösster Vermögensverwalter für Reiche (Global Wealth Management).",
+    "facts": [
+      "Übernahm 2023 in einer Notrettung die Credit Suisse – Integration bis Ende 2026.",
+      "Sparten: Global Wealth Management, Personal & Corporate Banking (Schweiz), Asset Management, Investment Bank.",
+      "Politische Debatte über deutlich höhere Eigenkapitalvorgaben für die «too big to fail»-Bank."
+    ],
+    "ai": null,
+    "mnemonic": "UBS = Wealth-Management-Weltmeister",
+    "sources": []
+  },
+  {
+    "id": "richemont",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 7,
+    "name": "Richemont",
+    "aliases": [],
+    "ticker": "CFR · SIX",
+    "hq": "Bellevue GE",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": 122.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Luxusgüterkonzern mit Fokus auf Schmuck und edle Uhren – Cartier ist die Perle.",
+    "facts": [
+      "Marken: Cartier, Van Cleef & Arpels, Buccellati (Schmuck); IWC, Jaeger-LeCoultre, Vacheron Constantin, Panerai (Uhren).",
+      "Schmuck bringt über zwei Drittel des Umsatzes – deutlich krisenfester als Uhren.",
+      "Kontrolliert vom Südafrikaner Johann Rupert."
+    ],
+    "ai": null,
+    "mnemonic": "Richemont = der Cartier-Konzern",
+    "sources": []
+  },
+  {
+    "id": "zurich",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 8,
+    "name": "Zurich Insurance",
+    "aliases": [
+      "Zurich"
+    ],
+    "ticker": "ZURN · SIX",
+    "hq": "Zürich",
+    "country": "CH",
+    "sector": "fin",
+    "marketCapUsdBn": 115.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Versicherer der Schweiz – Sach-, Unfall- und Lebensversicherungen in über 200 Ländern und Gebieten.",
+    "facts": [
+      "Stark im Firmenkundengeschäft und in Nordamerika.",
+      "Bekannt als verlässlicher Dividendenzahler.",
+      "Gegründet 1872 in Zürich."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "glencore",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 9,
+    "name": "Glencore",
+    "aliases": [],
+    "ticker": "GLEN · London",
+    "hq": "Baar ZG",
+    "country": "CH",
+    "sector": "energy",
+    "marketCapUsdBn": 70.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": "Sitz Baar, Börse London",
+    "summary": "Rohstoffriese aus Baar: eigene Minen (Kupfer, Kobalt, Kohle, Zink) plus einer der grössten Rohstoffhändler der Welt.",
+    "facts": [
+      "Doppelmodell: Bergwerke (Industrial) und Handel (Marketing) mit Metallen, Öl und Gas.",
+      "Kotiert in London und Johannesburg, nicht an der SIX.",
+      "Wichtiger Lieferant von Energiewende-Metallen wie Kupfer und Kobalt."
+    ],
+    "ai": null,
+    "mnemonic": "Glencore = Zuger Rohstoff-Drehscheibe",
+    "sources": []
+  },
+  {
+    "id": "lonza",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 10,
+    "name": "Lonza",
+    "aliases": [],
+    "ticker": "LONN · SIX",
+    "hq": "Basel",
+    "country": "CH",
+    "sector": "health",
+    "marketCapUsdBn": 55.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Auftragsproduzent der Pharmaindustrie (CDMO) – stellt Biologika, Zell- und Gentherapien für andere Firmen her.",
+    "facts": [
+      "Grösster Standort in Visp VS; kaufte 2024 das Genentech-Werk in Vacaville (USA).",
+      "Kunden sind Pharma- und Biotechfirmen, die ihre Produktion auslagern.",
+      "Profitiert vom Biotech-Boom und vom Wunsch nach Produktion in den USA."
+    ],
+    "ai": null,
+    "mnemonic": "Lonza = die Fabrik hinter fremden Medikamenten",
+    "sources": []
+  },
+  {
+    "id": "garmin",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 11,
+    "name": "Garmin",
+    "aliases": [],
+    "ticker": "GRMN · NYSE",
+    "hq": "Schaffhausen",
+    "country": "CH",
+    "sector": "tech",
+    "marketCapUsdBn": 55.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": "Rechtssitz Schaffhausen, operativ in Kansas",
+    "summary": "GPS- und Sportuhren-Hersteller – Rechtssitz in Schaffhausen, operatives Zentrum in Kansas (USA).",
+    "facts": [
+      "Segmente: Fitness, Outdoor (Fenix, Forerunner), Luftfahrt-Avionik, Marine, Auto.",
+      "Sehr profitabel dank Premium-Sportuhren.",
+      "Gegründet 1989 von Gary Burrell und Min Kao."
+    ],
+    "ai": null,
+    "mnemonic": "GARMIN = GARy + MIN",
+    "sources": []
+  },
+  {
+    "id": "swissre",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 12,
+    "name": "Swiss Re",
+    "aliases": [],
+    "ticker": "SREN · SIX",
+    "hq": "Zürich",
+    "country": "CH",
+    "sector": "fin",
+    "marketCapUsdBn": 54.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Einer der grössten Rückversicherer der Welt – versichert die Versicherer gegen Grossschäden.",
+    "facts": [
+      "Deckt Naturkatastrophen, Pandemien und Lebensrisiken anderer Versicherer ab.",
+      "Gewinne schwanken mit Hurrikan- und Erdbebenjahren.",
+      "Gegründet 1863 nach dem Stadtbrand von Glarus."
+    ],
+    "ai": null,
+    "mnemonic": "Swiss Re = Versicherung für Versicherungen",
+    "sources": []
+  },
+  {
+    "id": "galderma",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 13,
+    "name": "Galderma",
+    "aliases": [],
+    "ticker": "GALD · SIX",
+    "hq": "Zug",
+    "country": "CH",
+    "sector": "health",
+    "marketCapUsdBn": 51.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Reiner Dermatologie-Konzern – Hautpflege (Cetaphil), Ästhetik (Restylane, Dysport) und Hautmedikamente.",
+    "facts": [
+      "Börsengang an der SIX im März 2024 – einer der grössten in Europa seit Jahren.",
+      "Ehemalige Nestlé-Tochter, 2019 an ein Konsortium um EQT verkauft.",
+      "Wachstumstreiber: Neurotoxin Dysport, Filler und das Neurodermitis-Mittel Nemluvio."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "holcim",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 14,
+    "name": "Holcim",
+    "aliases": [],
+    "ticker": "HOLN · SIX",
+    "hq": "Zug",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 50.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Baustoffkonzern (Zement, Beton, Dämmstoffe) – seit der Abspaltung von Amrize ohne Nordamerika.",
+    "facts": [
+      "Brachte 2025 das Nordamerika-Geschäft als Amrize separat an die Börse.",
+      "Investiert in CO₂-ärmeren Zement und Recycling-Baustoffe.",
+      "Hiess früher Holderbank (AG); 2015 Fusion mit Lafarge."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "givaudan",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 15,
+    "name": "Givaudan",
+    "aliases": [],
+    "ticker": "GIVN · SIX",
+    "hq": "Vernier GE",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": 44.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer für Aromen und Duftstoffe – steckt in Parfums, Getränken und Fertigessen.",
+    "facts": [
+      "Zwei Divisionen: Taste & Wellbeing (Aromen) und Fragrance & Beauty (Düfte).",
+      "Kunden sind Konsumgüterriesen wie Nestlé, Unilever oder L'Oréal – Endkunden kennen den Namen kaum.",
+      "Gilt als defensiver Qualitätstitel."
+    ],
+    "ai": null,
+    "mnemonic": "Givaudan = der Geschmack und Duft hinter den Marken",
+    "sources": []
+  },
+  {
+    "id": "swisscom",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 16,
+    "name": "Swisscom",
+    "aliases": [],
+    "ticker": "SCMN · SIX",
+    "hq": "Ittigen BE",
+    "country": "CH",
+    "sector": "telco",
+    "marketCapUsdBn": 43,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Telekomanbieter der Schweiz – Mobilfunk, Internet, TV und IT-Services; der Bund hält die Mehrheit.",
+    "facts": [
+      "Besitzt in Italien Fastweb und Vodafone Italia (Kauf 2024 für rund EUR 8 Mrd.).",
+      "Der Bund muss gesetzlich die Mehrheit halten (rund 51 %).",
+      "Klassischer Dividendentitel."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "sandoz",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 17,
+    "name": "Sandoz",
+    "aliases": [],
+    "ticker": "SDZ · SIX",
+    "hq": "Basel",
+    "country": "CH",
+    "sector": "health",
+    "marketCapUsdBn": 41.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Generika- und Biosimilar-Spezialist – günstige Nachahmer-Medikamente, 2023 von Novartis abgespalten.",
+    "facts": [
+      "Biosimilars (Nachbauten biologischer Medikamente) sind der Wachstumsmotor.",
+      "Einer der grössten Generikahersteller der Welt.",
+      "Starke Produktion in Europa, z.B. im österreichischen Kundl."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "schindler",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 18,
+    "name": "Schindler",
+    "aliases": [],
+    "ticker": "SCHN · SIX",
+    "hq": "Ebikon LU",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 37.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Zweitgrösster Lift- und Rolltreppenhersteller der Welt – verdient vor allem mit Wartung.",
+    "facts": [
+      "Hinter Otis die Nummer 2; Konkurrenten sind Kone und TK Elevator.",
+      "Service und Modernisierung bringen den Grossteil des Gewinns.",
+      "Kontrolliert von den Familien Schindler und Bonnard."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "stmicro",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 19,
+    "name": "STMicroelectronics",
+    "aliases": [
+      "STMicro",
+      "ST"
+    ],
+    "ticker": "STM · Paris/NYSE",
+    "hq": "Genf",
+    "country": "CH",
+    "sector": "semi",
+    "marketCapUsdBn": 37.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": "Sitz Genf, Börsen Paris, Mailand, New York",
+    "summary": "Französisch-italienischer Chiphersteller mit Hauptsitz in Genf – Mikrocontroller, Leistungs- und Sensorchips.",
+    "facts": [
+      "Grosse Kunden: Autoindustrie (Elektromobilität), Industrie und Apple (Sensoren).",
+      "Rechtlich eine niederländische N.V.; Hauptaktionäre sind Frankreich und Italien.",
+      "Nicht an der SIX kotiert."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "sika",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 20,
+    "name": "Sika",
+    "aliases": [],
+    "ticker": "SIKA · SIX",
+    "hq": "Baar ZG",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 37,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Bauchemie-Weltmarktführer – Klebstoffe, Dichtstoffe, Betonzusätze und Bodenbeläge.",
+    "facts": [
+      "Produkte stecken in Gebäuden, Tunneln, Brücken und Autos.",
+      "Wächst stark über Zukäufe (z.B. MBCC 2023).",
+      "Bekannt für den Übernahmekampf mit Saint-Gobain (2014–2018)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "alcon",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 21,
+    "name": "Alcon",
+    "aliases": [],
+    "ticker": "ALC · SIX/NYSE",
+    "hq": "Genf",
+    "country": "CH",
+    "sector": "health",
+    "marketCapUsdBn": 36.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer der Augenheilkunde – Kontaktlinsen, Augentropfen und Geräte für Katarakt-Operationen.",
+    "facts": [
+      "2019 von Novartis abgespalten.",
+      "Bekannte Produkte: Dailies- und Total30-Kontaktlinsen, Systane-Tropfen, Kunstlinsen.",
+      "Sitz in Genf, operatives Zentrum in Fort Worth (Texas)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "swisslife",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 22,
+    "name": "Swiss Life",
+    "aliases": [],
+    "ticker": "SLHN · SIX",
+    "hq": "Zürich",
+    "country": "CH",
+    "sector": "fin",
+    "marketCapUsdBn": 32.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Lebensversicherer der Schweiz – Vorsorge, Pensionskassen-Lösungen und Vermögensverwaltung.",
+    "facts": [
+      "Stark in der beruflichen Vorsorge (BVG) für KMU.",
+      "Grosser Immobilienbesitzer und Asset Manager (Swiss Life Asset Managers).",
+      "Auch in Frankreich und Deutschland aktiv."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "kuehne",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 23,
+    "name": "Kühne+Nagel",
+    "aliases": [
+      "Kühne + Nagel",
+      "Kuehne+Nagel"
+    ],
+    "ticker": "KNIN · SIX",
+    "hq": "Schindellegi SZ",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 31.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Einer der grössten Logistiker der Welt – Nummer 1 bei der Seefracht-Spedition, stark in der Luftfracht.",
+    "facts": [
+      "Organisiert Transporte, besitzt aber kaum eigene Schiffe oder Flugzeuge (asset-light).",
+      "Gewinne schwanken stark mit den Frachtraten (Corona-Boom 2021/22).",
+      "Mehrheitsaktionär ist Klaus-Michael Kühne."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "dsmfirmenich",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 24,
+    "name": "DSM-Firmenich",
+    "aliases": [
+      "Firmenich",
+      "DSM"
+    ],
+    "ticker": "DSFIR · Amsterdam",
+    "hq": "Kaiseraugst AG",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": 28.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": "Sitz Kaiseraugst, Börse Amsterdam",
+    "summary": "Schweizerisch-niederländischer Konzern für Duftstoffe, Aromen, Vitamine und Nährstoffe.",
+    "facts": [
+      "Entstand 2023 aus der Fusion von DSM (Niederlande) und Firmenich (Genf).",
+      "Rechtssitz in Kaiseraugst AG, kotiert in Amsterdam.",
+      "Direkter Konkurrent von Givaudan bei Parfums und Aromen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "helvetiabaloise",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 25,
+    "name": "Helvetia Baloise",
+    "aliases": [
+      "Helvetia",
+      "Baloise"
+    ],
+    "ticker": "HBAN · SIX",
+    "hq": "Basel",
+    "country": "CH",
+    "sector": "fin",
+    "marketCapUsdBn": 26.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Zweitgrösste Versicherungsgruppe der Schweiz – entstand Ende 2025 aus der Fusion von Helvetia und Baloise.",
+    "facts": [
+      "Sach-, Lebens- und Vorsorgeversicherungen für Private und KMU.",
+      "Stark in der Schweiz, in Deutschland, Belgien, Spanien und Italien.",
+      "Sitz in Basel."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "sgs",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 26,
+    "name": "SGS",
+    "aliases": [],
+    "ticker": "SGSN · SIX",
+    "hq": "Genf",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 24.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer im Prüfen, Testen und Zertifizieren – kontrolliert Rohstoffe, Lebensmittel und Industrieprodukte.",
+    "facts": [
+      "Rund 100’000 Mitarbeitende in Labors und Büros weltweit.",
+      "Wiederkehrendes, wenig konjunkturabhängiges Geschäft.",
+      "Gegründet 1878 in Rouen, um Getreidelieferungen zu prüfen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "amrize",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 27,
+    "name": "Amrize",
+    "aliases": [],
+    "ticker": "AMRZ · NYSE/SIX",
+    "hq": "Zug / Chicago",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 23.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Baustoffanbieter Nordamerikas (Zement, Beton, Dachsysteme) – 2025 von Holcim abgespalten.",
+    "facts": [
+      "Seit Juni 2025 an NYSE und SIX kotiert.",
+      "Profitiert von US-Infrastrukturausgaben und neuen Fabriken in den USA.",
+      "Hauptsitze in Chicago und Zug."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "ems",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 28,
+    "name": "EMS-Chemie",
+    "aliases": [
+      "EMS"
+    ],
+    "ticker": "EMSN · SIX",
+    "hq": "Domat/Ems GR",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 22.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Bündner Spezialchemie – Hochleistungskunststoffe, die in Autos Metall ersetzen.",
+    "facts": [
+      "Produkte machen Autos leichter (z.B. Grivory-Polyamide).",
+      "Die Familie Blocher (Magdalena Martullo-Blocher) hält die Mehrheit.",
+      "Sehr hohe Margen und grosszügige Ausschüttungen."
+    ],
+    "ai": null,
+    "mnemonic": "EMS = Graubünden, Kunststoff statt Metall",
+    "sources": []
+  },
+  {
+    "id": "geberit",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 29,
+    "name": "Geberit",
+    "aliases": [],
+    "ticker": "GEBN · SIX",
+    "hq": "Rapperswil-Jona SG",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 22.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Europas Marktführer für Sanitärtechnik – Unterputz-Spülkästen, Rohrsysteme und WCs.",
+    "facts": [
+      "Verkauft, was hinter der Wand steckt – Installateure sind die wichtigsten Kunden.",
+      "Sehr hohe Margen dank starker Marke bei Handwerkern.",
+      "Übernahm 2015 den Keramikhersteller Sanitec."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "lindt",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 30,
+    "name": "Lindt & Sprüngli",
+    "aliases": [
+      "Lindt"
+    ],
+    "ticker": "LISN · SIX",
+    "hq": "Kilchberg ZH",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": 21.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Premium-Schokolade – Lindor-Kugeln, Goldhase, dazu Ghirardelli und Russell Stover in den USA.",
+    "facts": [
+      "Die Namenaktie kostet rund CHF 100’000 – eine der teuersten Einzelaktien der Welt.",
+      "Betreibt das «Lindt Home of Chocolate» in Kilchberg.",
+      "Der Kakaopreis-Schock 2024/25 belastete die Margen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "cchbc",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 31,
+    "name": "Coca-Cola HBC",
+    "aliases": [
+      "Coca-Cola"
+    ],
+    "ticker": "CCH · London",
+    "hq": "Steinhausen ZG",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": 21.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": "Sitz Zug, Börsen London und Athen",
+    "summary": "Abfüller von Coca-Cola-Getränken in rund 30 Ländern Europas und Afrikas – Sitz im Kanton Zug.",
+    "facts": [
+      "Produziert und vertreibt Coca-Cola, Fanta, Sprite, Monster und Partnermarken.",
+      "Griechische Wurzeln (Hellenic Bottling); kotiert in London und Athen.",
+      "Wächst durch Expansion in Afrika."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "straumann",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 32,
+    "name": "Straumann",
+    "aliases": [],
+    "ticker": "STMN · SIX",
+    "hq": "Basel",
+    "country": "CH",
+    "sector": "health",
+    "marketCapUsdBn": 21.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer für Zahnimplantate – dazu durchsichtige Zahnspangen (Aligner) und digitale Zahnmedizin.",
+    "facts": [
+      "Premium (Straumann) und günstige Implantate (Neodent, Anthogyr).",
+      "Wachstum in China und Schwellenländern.",
+      "Wurzeln in Waldenburg BL (Uhrenfedern), heute in Basel."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "amcor",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 33,
+    "name": "Amcor",
+    "aliases": [],
+    "ticker": "AMCR · NYSE",
+    "hq": "Zürich",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 21,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": "Sitz Zürich, Börsen New York und Sydney",
+    "summary": "Einer der grössten Verpackungshersteller der Welt – Folien, Flaschen und Becher für Lebensmittel und Medizin.",
+    "facts": [
+      "Australische Wurzeln, Hauptsitz heute in Zürich.",
+      "Fusionierte 2025 mit der US-Firma Berry Global.",
+      "Kunden: Nestlé, PepsiCo, Unilever, Pharmafirmen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "sonova",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 34,
+    "name": "Sonova",
+    "aliases": [],
+    "ticker": "SOON · SIX",
+    "hq": "Stäfa ZH",
+    "country": "CH",
+    "sector": "health",
+    "marketCapUsdBn": 20.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer bei Hörgeräten (Phonak) – dazu Cochlea-Implantate und Hörakustik-Geschäfte.",
+    "facts": [
+      "Marken: Phonak, Unitron, Advanced Bionics, AudioNova; übernahm 2022 Sennheisers Consumer-Audio.",
+      "Alternde Bevölkerung als langfristiger Treiber.",
+      "Gegründet als Phonak in Stäfa ZH."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "partners",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 35,
+    "name": "Partners Group",
+    "aliases": [],
+    "ticker": "PGHN · SIX",
+    "hq": "Baar ZG",
+    "country": "CH",
+    "sector": "fin",
+    "marketCapUsdBn": 19.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Private-Markets-Investor aus Zug – weit über USD 150 Mrd. in Private Equity, Infrastruktur, Immobilien und Private Credit.",
+    "facts": [
+      "Verdient an Verwaltungs- und Erfolgsgebühren (Performance Fees).",
+      "Gegründet 1996 von Marcel Erni, Alfred Gantner und Urs Wietlisbach.",
+      "Der Kurs reagiert stark auf Exit-Klima und Zinsen."
+    ],
+    "ai": null,
+    "mnemonic": "Partners Group = Private Markets made in Zug",
+    "sources": []
+  },
+  {
+    "id": "vat",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 36,
+    "name": "VAT Group",
+    "aliases": [
+      "VAT"
+    ],
+    "ticker": "VACN · SIX",
+    "hq": "Haag SG",
+    "country": "CH",
+    "sector": "semi",
+    "marketCapUsdBn": 17.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer für Vakuumventile – ohne sie läuft keine Chipfabrik.",
+    "facts": [
+      "Der Grossteil des Umsatzes kommt aus der Halbleiterindustrie (Kunden: Hersteller von Chipmaschinen).",
+      "Hauptsitz in Haag im St. Galler Rheintal.",
+      "Profitiert von jeder neuen Chipfabrik weltweit."
+    ],
+    "ai": {
+      "stations": [
+        "equip"
+      ],
+      "role": "Vakuumventile für Chip-Fertigungsanlagen (Zulieferer der Ausrüster)"
+    },
+    "mnemonic": "VAT = KI-Zulieferer aus dem Rheintal",
+    "sources": []
+  },
+  {
+    "id": "baer",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 37,
+    "name": "Julius Bär",
+    "aliases": [
+      "Bär"
+    ],
+    "ticker": "BAER · SIX",
+    "hq": "Zürich",
+    "country": "CH",
+    "sector": "fin",
+    "marketCapUsdBn": 15.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Reine Privatbank für vermögende Kunden – grösster «Pure Play» Wealth Manager der Schweiz.",
+    "facts": [
+      "Kein Investment Banking, Fokus auf Private Banking in Europa, Asien und Lateinamerika.",
+      "Das Signa-Kreditdebakel (2023) kostete den CEO den Job und löste eine Neuausrichtung aus.",
+      "Verwaltet rund CHF 500 Mrd. Kundenvermögen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "logitech",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 38,
+    "name": "Logitech",
+    "aliases": [],
+    "ticker": "LOGN · SIX/Nasdaq",
+    "hq": "Lausanne",
+    "country": "CH",
+    "sector": "tech",
+    "marketCapUsdBn": 13.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Hersteller von Mäusen, Tastaturen, Webcams und Gaming-Zubehör – gegründet 1981 in Apples VD.",
+    "facts": [
+      "Marken: Logitech, Logitech G (Gaming), Ultimate Ears, Blue.",
+      "Profitiert von Homeoffice und Videokonferenzen.",
+      "Doppelt kotiert an der SIX und der Nasdaq."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "bcv",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 39,
+    "name": "Banque Cantonale Vaudoise",
+    "aliases": [
+      "BCV"
+    ],
+    "ticker": "BCVN · SIX",
+    "hq": "Lausanne",
+    "country": "CH",
+    "sector": "fin",
+    "marketCapUsdBn": 13.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Waadtländer Kantonalbank – zweitgrösste Kantonalbank der Schweiz, mehrheitlich im Besitz des Kantons.",
+    "facts": [
+      "Universalbank: Hypotheken, KMU, Private Banking, Trading.",
+      "Der Kanton Waadt hält rund zwei Drittel.",
+      "Bekannt für hohe Ausschüttungen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "swatch",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 40,
+    "name": "Swatch Group",
+    "aliases": [
+      "Swatch"
+    ],
+    "ticker": "UHR · SIX",
+    "hq": "Biel BE",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": 13,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Uhrenkonzern der Welt nach Stückzahl – von der Swatch bis zu Omega und Breguet.",
+    "facts": [
+      "Marken: Omega, Longines, Tissot, Rado, Breguet, Blancpain, Swatch, Harry Winston.",
+      "Die eigene Uhrwerk-Produktion (ETA) beliefert die halbe Branche.",
+      "Die Familie Hayek kontrolliert den Konzern; die Aktie leidet unter der Chinaschwäche."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "sps",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 41,
+    "name": "Swiss Prime Site",
+    "aliases": [],
+    "ticker": "SPSN · SIX",
+    "hq": "Zug",
+    "country": "CH",
+    "sector": "re",
+    "marketCapUsdBn": 12.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste börsenkotierte Immobiliengesellschaft der Schweiz – Büros, Läden und der Prime Tower in Zürich.",
+    "facts": [
+      "Portfolio im Wert von rund CHF 13 Mrd., dazu ein Asset-Management-Geschäft.",
+      "Profitiert von tiefen SNB-Zinsen.",
+      "Besitzt u.a. den Prime Tower in Zürich-West."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "verisure",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 42,
+    "name": "Verisure",
+    "aliases": [],
+    "ticker": "VSURE · Stockholm",
+    "hq": "Versoix GE",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 12.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": "Sitz Versoix, Börse Stockholm",
+    "summary": "Europas grösster Anbieter überwachter Alarmanlagen für Wohnungen und Geschäfte.",
+    "facts": [
+      "Abo-Modell: Alarmanlage plus Überwachungszentrale rund um die Uhr.",
+      "Börsengang in Stockholm im Oktober 2025 – einer der grössten in Europa seit Jahren.",
+      "Grossaktionär ist der Finanzinvestor Hellman & Friedman."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "belimo",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 43,
+    "name": "Belimo",
+    "aliases": [],
+    "ticker": "BEAN · SIX",
+    "hq": "Hinwil ZH",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": 11.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer für Klappen- und Ventilantriebe in Heizung, Lüftung und Klima.",
+    "facts": [
+      "Steuert, wie Luft und Wasser in Gebäuden fliessen – zunehmend auch in Rechenzentren.",
+      "Hohe Margen, schuldenfrei, stetiges Wachstum.",
+      "Sitz in Hinwil im Zürcher Oberland."
+    ],
+    "ai": {
+      "stations": [
+        "power"
+      ],
+      "role": "Antriebe und Ventile für die Kühlung von Rechenzentren"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "on",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 44,
+    "name": "On Holding",
+    "aliases": [
+      "On"
+    ],
+    "ticker": "ONON · NYSE",
+    "hq": "Zürich",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": 10.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": "Sitz Zürich, Börse New York",
+    "summary": "Zürcher Laufschuh- und Sportbekleidungsmarke mit der «CloudTec»-Sohle – Roger Federer ist beteiligt.",
+    "facts": [
+      "Gegründet 2010 von Olivier Bernhard, David Allemann und Caspar Coppetti.",
+      "Seit 2021 an der NYSE – nicht an der SIX.",
+      "Stark gewachsen in den USA und Asien, Premium-Preise."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "vz",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 45,
+    "name": "VZ Holding",
+    "aliases": [
+      "VZ",
+      "VermögensZentrum"
+    ],
+    "ticker": "VZN · SIX",
+    "hq": "Zürich",
+    "country": "CH",
+    "sector": "fin",
+    "marketCapUsdBn": 8.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Finanzberatung für den Mittelstand – Pensionierungs-, Hypotheken- und Vermögensberatung (VermögensZentrum).",
+    "facts": [
+      "Gegründet 1993 von Matthias Reinhart, bis heute Grossaktionär.",
+      "Wächst stetig mit Verwaltungsmandaten und eigener Banking-Plattform.",
+      "Auch in Deutschland aktiv."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "allwyn",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 46,
+    "name": "Allwyn",
+    "aliases": [],
+    "ticker": "ALWN · Athen",
+    "hq": "Luzern",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": 8.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": "Sitz Luzern, Börse Athen",
+    "summary": "Lotterie- und Glücksspielkonzern des Tschechen Karel Komárek – betreibt u.a. die UK National Lottery.",
+    "facts": [
+      "Sitz in Luzern; nach dem Zusammenschluss mit der griechischen OPAP in Athen kotiert.",
+      "Aktiv in Grossbritannien, Griechenland, Italien, Österreich, Tschechien und den USA.",
+      "Lizenzbasiertes, wiederkehrendes Geschäft."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "psp",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 47,
+    "name": "PSP Swiss Property",
+    "aliases": [
+      "PSP"
+    ],
+    "ticker": "PSPN · SIX",
+    "hq": "Zug",
+    "country": "CH",
+    "sector": "re",
+    "marketCapUsdBn": 8.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Immobiliengesellschaft mit Büro- und Geschäftshäusern an Toplagen in Zürich, Genf und Basel.",
+    "facts": [
+      "Portfolio von rund CHF 10 Mrd.",
+      "Konservativ finanziert, stabile Dividende.",
+      "Sitz in Zug."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "barry",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 48,
+    "name": "Barry Callebaut",
+    "aliases": [],
+    "ticker": "BARN · SIX",
+    "hq": "Zürich",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": 8.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Schokoladen- und Kakaoverarbeiter der Welt – produziert für Nestlé, Mondelez & Co.",
+    "facts": [
+      "Rund jedes vierte Schokoladenprodukt weltweit enthält Barry-Callebaut-Ware.",
+      "Die Kakaopreis-Explosion 2024 belastete Finanzierung und Margen.",
+      "Entstand 1996 aus Callebaut (Belgien) und Cacao Barry (Frankreich)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "avolta",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 49,
+    "name": "Avolta",
+    "aliases": [],
+    "ticker": "AVOL · SIX",
+    "hq": "Basel",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": 7.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltgrösster Reisedetailhändler – Duty-Free-Shops und Flughafen-Gastronomie (ehemals Dufry + Autogrill).",
+    "facts": [
+      "Über 5000 Verkaufsstellen an Flughäfen, Bahnhöfen und auf Schiffen.",
+      "Entstand 2023 aus Dufry und Autogrill.",
+      "Hängt stark am Passagierverkehr."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "bkw",
+    "deck": "ch",
+    "group": "ranked",
+    "rank": 50,
+    "name": "BKW",
+    "aliases": [],
+    "ticker": "BKW · SIX",
+    "hq": "Bern",
+    "country": "CH",
+    "sector": "re",
+    "marketCapUsdBn": 7.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Berner Energie- und Infrastrukturkonzern – Strom aus Wasserkraft, Netze plus Ingenieur-Dienstleistungen.",
+    "facts": [
+      "Der Kanton Bern hält die Mehrheit (rund 52 %).",
+      "Betrieb das AKW Mühleberg (2019 abgeschaltet).",
+      "Wächst mit Gebäudetechnik und Engineering."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "rolex",
+    "deck": "ch",
+    "group": "private",
+    "rank": null,
+    "name": "Rolex",
+    "aliases": [],
+    "ticker": "nicht kotiert",
+    "hq": "Genf",
+    "country": "CH",
+    "sector": "cons",
+    "marketCapUsdBn": null,
+    "valuation": null,
+    "revenueNote": "Umsatz ca. CHF 11 Mrd. (2025, Schätzung Morgan Stanley)",
+    "badge": null,
+    "listingNote": null,
+    "summary": "Wertvollste Uhrenmarke der Welt – gehört der gemeinnützigen Hans Wilsdorf Stiftung und ist nicht an der Börse.",
+    "facts": [
+      "Rund ein Drittel des gesamten Schweizer Uhrenumsatzes (Schätzung).",
+      "Schwestermarke Tudor; kaufte 2023 den Händler Bucherer.",
+      "Rolex publiziert keine Zahlen – alle Werte sind Schätzungen."
+    ],
+    "ai": null,
+    "mnemonic": "Rolex = Stiftung statt Aktionäre",
+    "sources": [
+      "rolex"
+    ]
+  },
+  {
+    "id": "msc",
+    "deck": "ch",
+    "group": "private",
+    "rank": null,
+    "name": "MSC",
+    "aliases": [
+      "Mediterranean Shipping"
+    ],
+    "ticker": "nicht kotiert",
+    "hq": "Genf",
+    "country": "CH",
+    "sector": "ind",
+    "marketCapUsdBn": null,
+    "valuation": null,
+    "revenueNote": "Umsatz nicht publiziert",
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Containerreederei der Welt – im Besitz der Familie Aponte, Sitz in Genf.",
+    "facts": [
+      "Rund 21 % der globalen Container-Kapazität; 2026 als erste Linie mit über 1000 Schiffen.",
+      "Dazu MSC Cruises (Kreuzfahrten) sowie Häfen und Logistik.",
+      "Gründer Gianluigi Aponte übergab im 4. Quartal 2025 das Eigentum an seine Kinder Diego und Alexa (bekanntgegeben am 13.04.2026)."
+    ],
+    "ai": null,
+    "mnemonic": "MSC = die Schweiz als grösste Containernation ohne Meer",
+    "sources": [
+      "msc"
+    ]
+  },
+  {
+    "id": "vitol",
+    "deck": "ch",
+    "group": "private",
+    "rank": null,
+    "name": "Vitol",
+    "aliases": [],
+    "ticker": "nicht kotiert",
+    "hq": "Genf / Rotterdam",
+    "country": "CH",
+    "sector": "energy",
+    "marketCapUsdBn": null,
+    "valuation": null,
+    "revenueNote": "Umsatz ca. USD 343 Mrd. (2025)",
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster unabhängiger Energiehändler der Welt – handelt Öl, Gas und Strom, gehört rund 600 Mitarbeitenden.",
+    "facts": [
+      "Umsatz 2025 rund USD 343 Mrd., Gewinn etwa USD 4.5 Mrd. (Reuters).",
+      "Steht für Genfs Rolle als Rohstoffhandelsplatz.",
+      "Profitiert von Preisschwankungen – etwa der Hormus-Krise 2026."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": [
+      "vitol"
+    ]
+  },
+  {
+    "id": "trafigura",
+    "deck": "ch",
+    "group": "private",
+    "rank": null,
+    "name": "Trafigura",
+    "aliases": [],
+    "ticker": "nicht kotiert",
+    "hq": "Genf / Singapur",
+    "country": "CH",
+    "sector": "energy",
+    "marketCapUsdBn": null,
+    "valuation": null,
+    "revenueNote": "Umsatz USD 240 Mrd. (Geschäftsjahr 2025)",
+    "badge": null,
+    "listingNote": null,
+    "summary": "Einer der grössten Rohstoffhändler (Öl, Metalle) – in der Schweiz gegründet, Holding heute in Singapur.",
+    "facts": [
+      "Umsatz im Geschäftsjahr 2025: USD 240 Mrd.; im ersten Halbjahr 2026 schon USD 4.1 Mrd. Gewinn.",
+      "Gehört seinen Mitarbeitenden (Partnerschaftsmodell).",
+      "Gegründet 1993 von Claude Dauphin."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": [
+      "trafigura"
+    ]
+  },
+  {
+    "id": "apple",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 1,
+    "name": "Apple",
+    "aliases": [],
+    "ticker": "AAPL · Nasdaq",
+    "hq": "Cupertino",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 5144,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "iPhone-Konzern – Hardware plus ein riesiges Service-Ökosystem (App Store, iCloud, Apple Pay, Music).",
+    "facts": [
+      "Das iPhone bringt rund die Hälfte des Umsatzes; Services sind der margenstärkste Teil.",
+      "Juli 2026: als zweite Firma über USD 5 Bio. Börsenwert – aktuell die Nummer 1 der Welt.",
+      "Hält sich beim teuren KI-Wettrüsten zurück – das honorierte die Börse 2026."
+    ],
+    "ai": null,
+    "mnemonic": "Apple = iPhone + Services, aktuell #1 der Welt",
+    "sources": [
+      "apple-5t"
+    ]
+  },
+  {
+    "id": "nvidia",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 2,
+    "name": "Nvidia",
+    "aliases": [],
+    "ticker": "NVDA · Nasdaq",
+    "hq": "Santa Clara",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 3683,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Marktführer für KI-Chips (GPUs) – liefert die «Schaufeln» für den KI-Goldrausch.",
+    "facts": [
+      "Rechenzentrums-GPUs (Hopper, Blackwell, Rubin), Netzwerktechnik und die Software-Plattform CUDA.",
+      "Erste Firma über USD 5 Bio. (Okt. 2025); Rekord bei rund USD 5.8 Bio. am 6. Okt. 2026.",
+      "Gründer-CEO Jensen Huang trat am 12. Nov. 2026 zurück; CFO Colette Kress führt interimistisch."
+    ],
+    "ai": {
+      "stations": [
+        "chip",
+        "network"
+      ],
+      "role": "GPU-Beschleuniger + Netzwerk (InfiniBand, Spectrum-X) + CUDA-Software"
+    },
+    "mnemonic": "Nvidia = Schaufelverkäufer des KI-Goldrauschs",
+    "sources": [
+      "nvidia-ceo"
+    ]
+  },
+  {
+    "id": "microsoft",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 3,
+    "name": "Microsoft",
+    "aliases": [],
+    "ticker": "MSFT · Nasdaq",
+    "hq": "Redmond",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 3618,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Software- und Cloudriese – Windows, Microsoft 365, Azure-Cloud, LinkedIn und Xbox.",
+    "facts": [
+      "Azure ist nach AWS die zweitgrösste Cloud und der Wachstumstreiber.",
+      "Früher Grossinvestor bei OpenAI; die Partnerschaft wurde 2025/26 neu geregelt.",
+      "Verkauft KI-Assistenten (Copilot) in Office, GitHub und Windows."
+    ],
+    "ai": {
+      "stations": [
+        "cloud",
+        "app"
+      ],
+      "role": "Hyperscaler (Azure) + KI-Software (Copilot), OpenAI-Investor"
+    },
+    "mnemonic": "Microsoft = Office + Azure + Copilot",
+    "sources": []
+  },
+  {
+    "id": "alphabet",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 4,
+    "name": "Alphabet",
+    "aliases": [
+      "Google"
+    ],
+    "ticker": "GOOGL · Nasdaq",
+    "hq": "Mountain View",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 3587,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Mutterkonzern von Google – Suche, YouTube, Android, Google Cloud und das KI-Labor DeepMind (Gemini).",
+    "facts": [
+      "Werbung (Suche, YouTube) finanziert alles, die Cloud wächst stark.",
+      "Eigene KI-Chips (TPUs) und eigene Modelle (Gemini) – voll integriert.",
+      "Mehrheitsbesitzer von Waymo und Grossaktionär von Anthropic."
+    ],
+    "ai": {
+      "stations": [
+        "model",
+        "cloud",
+        "chip"
+      ],
+      "role": "KI-Modelle (Gemini), eigene Chips (TPU), Google Cloud"
+    },
+    "mnemonic": "Alphabet = Google + YouTube + Gemini + TPU",
+    "sources": []
+  },
+  {
+    "id": "amazon",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 5,
+    "name": "Amazon",
+    "aliases": [],
+    "ticker": "AMZN · Nasdaq",
+    "hq": "Seattle",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 2797,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Online-Handel, Prime und die grösste Cloud der Welt (AWS) – dazu Werbung und Alexa.",
+    "facts": [
+      "AWS (Amazon Web Services) bringt den Grossteil des Gewinns.",
+      "Eigene KI-Chips (Trainium) und grösster Geldgeber von Anthropic.",
+      "1994 von Jeff Bezos als Online-Buchhandlung gegründet."
+    ],
+    "ai": {
+      "stations": [
+        "cloud",
+        "chip"
+      ],
+      "role": "Hyperscaler (AWS) + eigene KI-Chips (Trainium), Anthropic-Partner"
+    },
+    "mnemonic": "Amazon = Shop + AWS",
+    "sources": []
+  },
+  {
+    "id": "spacex",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 6,
+    "name": "SpaceX",
+    "aliases": [
+      "xAI"
+    ],
+    "ticker": "SPCX · Nasdaq",
+    "hq": "Starbase, Texas",
+    "country": "US",
+    "sector": "ind",
+    "marketCapUsdBn": 1873,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": "IPO Juni 2026",
+    "listingNote": null,
+    "summary": "Elon Musks Raumfahrt- und KI-Konglomerat: Raketen, Starlink-Satelliteninternet, xAI (Grok) und X.",
+    "facts": [
+      "Börsengang am 12. Juni 2026 (SPCX): USD 75 Mrd. Erlös – damals der grösste IPO der Geschichte.",
+      "Starlink verdient das Geld; Starship soll Mond, Mars und Rechenzentren im All ermöglichen.",
+      "Fusionierte 2026 mit xAI und kaufte den KI-Coding-Dienst Cursor (USD 60 Mrd. in Aktien)."
+    ],
+    "ai": {
+      "stations": [
+        "model"
+      ],
+      "role": "KI-Modelle (Grok von xAI) + Pläne für Rechenzentren im All"
+    },
+    "mnemonic": "SpaceX = Raketen + Starlink + Grok",
+    "sources": [
+      "spacex-ipo"
+    ]
+  },
+  {
+    "id": "tesla",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 7,
+    "name": "Tesla",
+    "aliases": [],
+    "ticker": "TSLA · Nasdaq",
+    "hq": "Austin",
+    "country": "US",
+    "sector": "auto",
+    "marketCapUsdBn": 1635,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Elektroauto-Pionier – an der Börse vor allem als Wette auf Robotaxis, Roboter (Optimus) und Batterien bewertet.",
+    "facts": [
+      "Model 3, Y, S, X, Cybertruck; dazu Stromspeicher (Megapack).",
+      "Eigene Fahr-KI (FSD) und Robotaxi-Dienst im Aufbau.",
+      "Über 6× so viel wert wie Toyota – obwohl Toyota viel mehr Autos verkauft. CEO: Elon Musk."
+    ],
+    "ai": {
+      "stations": [
+        "robot"
+      ],
+      "role": "Autonomes Fahren (FSD/Robotaxi) und humanoide Roboter (Optimus)"
+    },
+    "mnemonic": "Tesla = Autos heute, Roboter-Fantasie morgen",
+    "sources": []
+  },
+  {
+    "id": "meta",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 8,
+    "name": "Meta Platforms",
+    "aliases": [
+      "Meta",
+      "Facebook"
+    ],
+    "ticker": "META · Nasdaq",
+    "hq": "Menlo Park",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 1619,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Facebook, Instagram, WhatsApp, Threads – über 3 Mrd. Nutzer, Geld kommt fast nur aus Werbung.",
+    "facts": [
+      "Investiert Rekordsummen in KI-Rechenzentren und ein Superintelligenz-Labor.",
+      "Eigene Llama-Modelle; KI verbessert das Werbe-Targeting.",
+      "Reality Labs (VR-Brillen, Ray-Ban-Smartglasses) macht Milliardenverluste."
+    ],
+    "ai": {
+      "stations": [
+        "model",
+        "cloud"
+      ],
+      "role": "KI-Modelle (Llama, Meta AI) und riesige eigene Rechenzentren"
+    },
+    "mnemonic": "Meta = Werbung mit 3 Mrd. Nutzern",
+    "sources": []
+  },
+  {
+    "id": "broadcom",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 9,
+    "name": "Broadcom",
+    "aliases": [],
+    "ticker": "AVGO · Nasdaq",
+    "hq": "Palo Alto",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 1548,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chip- und Softwarekonzern – baut massgeschneiderte KI-Chips (ASICs) für Google, Meta, OpenAI & Co. und Netzwerk-Chips.",
+    "facts": [
+      "Custom-KI-Beschleuniger (XPUs), u.a. Googles TPU – die Alternative zu Nvidia-GPUs.",
+      "Ethernet-Switch-Chips (Tomahawk) für KI-Cluster.",
+      "Software-Sparte: VMware (Kauf 2023 für rund USD 69 Mrd.)."
+    ],
+    "ai": {
+      "stations": [
+        "chip",
+        "network"
+      ],
+      "role": "Custom-KI-Chips (ASIC/TPU) + Netzwerk-Switch-Chips"
+    },
+    "mnemonic": "Broadcom = Massanzug-Chips statt Nvidia von der Stange",
+    "sources": []
+  },
+  {
+    "id": "anthropic",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 10,
+    "name": "Anthropic",
+    "aliases": [],
+    "ticker": "ANT · Nasdaq",
+    "hq": "San Francisco",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 1422,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": "IPO November 2026",
+    "listingNote": null,
+    "summary": "KI-Labor hinter Claude (Chatbot, Claude Code, API) – Fokus auf Unternehmenskunden und KI-Sicherheit.",
+    "facts": [
+      "IPO am 19. Nov. 2026 an der Nasdaq: Ausgabepreis USD 83 ≈ USD 1.5 Bio. Bewertung; rund USD 81 Mrd. Erlös = grösster Börsengang der Geschichte.",
+      "Gegründet 2021 von Ex-OpenAI-Leuten um die Geschwister Dario und Daniela Amodei; rechtlich eine Public Benefit Corporation.",
+      "Amazon und Google halten zusammen knapp 30 %."
+    ],
+    "ai": {
+      "stations": [
+        "model"
+      ],
+      "role": "Frontier-KI-Modelle (Claude) – vor allem für Firmen und Entwickler"
+    },
+    "mnemonic": "Anthropic = Claude, grösster IPO aller Zeiten",
+    "sources": [
+      "anthropic-ipo"
+    ]
+  },
+  {
+    "id": "lilly",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 11,
+    "name": "Eli Lilly",
+    "aliases": [
+      "Lilly"
+    ],
+    "ticker": "LLY · NYSE",
+    "hq": "Indianapolis",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 1241,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Wertvollster Pharmakonzern der Welt dank Abnehm- und Diabetesmitteln (Mounjaro, Zepbound).",
+    "facts": [
+      "Die GLP-1-Mittel mit Tirzepatid sind die Umsatzrakete; dazu die Abnehm-Pille Orforglipron.",
+      "Erster Pharmakonzern mit über USD 1 Bio. Börsenwert (2025).",
+      "Weitere Felder: Alzheimer (Kisunla), Krebs, Immunologie."
+    ],
+    "ai": null,
+    "mnemonic": "Lilly = Abnehmspritzen-König",
+    "sources": []
+  },
+  {
+    "id": "berkshire",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 12,
+    "name": "Berkshire Hathaway",
+    "aliases": [
+      "Berkshire"
+    ],
+    "ticker": "BRK.B · NYSE",
+    "hq": "Omaha",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 1219,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Warren Buffetts Mischkonzern – Versicherungen (GEICO), Eisenbahn (BNSF), Energie und ein Riesen-Aktienportfolio.",
+    "facts": [
+      "Grosse Beteiligungen u.a. an Apple, American Express, Coca-Cola, Bank of America und Chubb.",
+      "Greg Abel ist seit Anfang 2026 CEO; Buffett bleibt Verwaltungsratspräsident.",
+      "Sitzt auf einem Cash-Berg von mehreren hundert Mrd. USD."
+    ],
+    "ai": null,
+    "mnemonic": "Berkshire = Buffetts Holding, jetzt unter Greg Abel",
+    "sources": []
+  },
+  {
+    "id": "walmart",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 13,
+    "name": "Walmart",
+    "aliases": [],
+    "ticker": "WMT · Nasdaq",
+    "hq": "Bentonville",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 1031,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Detailhändler der Welt – Supermärkte, Sam's Club und schnell wachsender Online-Handel.",
+    "facts": [
+      "Umsatzstärkstes Unternehmen der Welt (rund USD 700 Mrd. pro Jahr).",
+      "Grösster privater Arbeitgeber der Welt (rund 2.1 Mio. Mitarbeitende).",
+      "Die Familie Walton besitzt fast die Hälfte; 2025 Wechsel von der NYSE an die Nasdaq."
+    ],
+    "ai": null,
+    "mnemonic": "Walmart = Umsatz-Weltmeister",
+    "sources": []
+  },
+  {
+    "id": "jpm",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 14,
+    "name": "JPMorgan Chase",
+    "aliases": [
+      "JPMorgan",
+      "J.P. Morgan",
+      "Chase"
+    ],
+    "ticker": "JPM · NYSE",
+    "hq": "New York",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 855.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Bank der USA – Investment Banking, Kreditkarten, Vermögensverwaltung, Privat- und Firmenkunden.",
+    "facts": [
+      "Bilanzsumme von rund USD 4 Bio.",
+      "Prägende Figur: CEO Jamie Dimon, der einflussreichste Banker der Wall Street.",
+      "Marken: Chase (Privatkunden), J.P. Morgan (Investment Bank, Private Bank)."
+    ],
+    "ai": null,
+    "mnemonic": "JPMorgan = die Bank der Banken in den USA",
+    "sources": []
+  },
+  {
+    "id": "visa",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 15,
+    "name": "Visa",
+    "aliases": [],
+    "ticker": "V · NYSE",
+    "hq": "San Francisco",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 800,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösstes Kartenzahlungsnetz der Welt – verdient an jeder Transaktion mit, ohne selbst Kredite zu vergeben.",
+    "facts": [
+      "Netzwerk statt Bank: Banken geben die Karten aus, Visa wickelt ab.",
+      "Extrem hohe Margen (Nettomarge rund 50 %).",
+      "Bildet mit Mastercard ein Duopol."
+    ],
+    "ai": null,
+    "mnemonic": "Visa = Mautstelle für Kartenzahlungen",
+    "sources": []
+  },
+  {
+    "id": "micron",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 16,
+    "name": "Micron",
+    "aliases": [],
+    "ticker": "MU · Nasdaq",
+    "hq": "Boise",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 783.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster US-Speicherchiphersteller – DRAM, NAND und High Bandwidth Memory (HBM) für KI-Beschleuniger.",
+    "facts": [
+      "KI-Server brauchen massenhaft HBM – Speicherknappheit und Preisboom 2025/26.",
+      "Im Mai 2026 erstmals über USD 1 Bio. wert – ein Jahr zuvor rund USD 100 Mrd.",
+      "Konkurrenten: SK Hynix und Samsung."
+    ],
+    "ai": {
+      "stations": [
+        "memory"
+      ],
+      "role": "HBM- und DRAM-Speicher, der neben jeder KI-GPU sitzt"
+    },
+    "mnemonic": "Micron = Amerikas Speicher-Champion",
+    "sources": [
+      "micron-1t"
+    ]
+  },
+  {
+    "id": "amd",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 17,
+    "name": "AMD",
+    "aliases": [],
+    "ticker": "AMD · Nasdaq",
+    "hq": "Santa Clara",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 708,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Nvidias wichtigster GPU-Konkurrent und Intels CPU-Rivale – Instinct-KI-Chips, Ryzen- und EPYC-Prozessoren.",
+    "facts": [
+      "Instinct-MI-Beschleuniger für KI-Rechenzentren (Grossdeal mit OpenAI 2025).",
+      "EPYC-Serverprozessoren gewinnen Marktanteile von Intel.",
+      "Chefin Lisa Su sanierte AMD ab 2014."
+    ],
+    "ai": {
+      "stations": [
+        "chip"
+      ],
+      "role": "GPU-Beschleuniger (Instinct) + Server-CPUs (EPYC)"
+    },
+    "mnemonic": "AMD = die Nummer 2 hinter Nvidia",
+    "sources": []
+  },
+  {
+    "id": "exxon",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 18,
+    "name": "ExxonMobil",
+    "aliases": [
+      "Exxon Mobil",
+      "Exxon"
+    ],
+    "ticker": "XOM · NYSE",
+    "hq": "Spring (Houston)",
+    "country": "US",
+    "sector": "energy",
+    "marketCapUsdBn": 658.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster westlicher Ölkonzern – Förderung, Raffinerien und Chemie.",
+    "facts": [
+      "Wachstum durch die Ölfelder vor Guyana und den Kauf von Pioneer (2024).",
+      "Profitiert von hohen Ölpreisen, etwa in der Iran- und Hormus-Krise 2026.",
+      "Entstand 1999 aus Exxon und Mobil – Nachfahren von Rockefellers Standard Oil."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "jnj",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 19,
+    "name": "Johnson & Johnson",
+    "aliases": [
+      "J&J"
+    ],
+    "ticker": "JNJ · NYSE",
+    "hq": "New Brunswick NJ",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 652.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Gesundheitskonzern mit zwei Sparten: innovative Medikamente und Medizintechnik.",
+    "facts": [
+      "Die Konsumgüter (Band-Aid, Neutrogena) wurden 2023 als Kenvue abgespalten.",
+      "Wichtige Mittel: Darzalex (Blutkrebs), Tremfya, Stelara.",
+      "Eine von nur zwei US-Firmen mit AAA-Rating (neben Microsoft)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "mastercard",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 20,
+    "name": "Mastercard",
+    "aliases": [],
+    "ticker": "MA · NYSE",
+    "hq": "Purchase NY",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 578.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Zweitgrösstes Kartennetz der Welt – Visas Duopol-Partner, verdient Gebühren pro Transaktion.",
+    "facts": [
+      "Wie Visa: kein Kreditrisiko, nur Netzwerk und Datendienste.",
+      "Wächst mit dem Abschied vom Bargeld.",
+      "Baut Cybersecurity- und Datenanalyse-Dienste aus."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "abbvie",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 21,
+    "name": "AbbVie",
+    "aliases": [],
+    "ticker": "ABBV · NYSE",
+    "hq": "North Chicago",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 514.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Biopharma-Konzern – Immunologie (Skyrizi, Rinvoq), Botox und Neuro-Medikamente.",
+    "facts": [
+      "Der frühere Kassenschlager Humira verlor 2023 den Patentschutz – die Nachfolger haben übernommen.",
+      "2020 Kauf von Allergan (Botox).",
+      "2013 von Abbott Laboratories abgespalten."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "costco",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 22,
+    "name": "Costco",
+    "aliases": [],
+    "ticker": "COST · Nasdaq",
+    "hq": "Issaquah WA",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 478.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Mitgliedschafts-Grosshandel – riesige Lagerhallen, wenige Artikel, tiefe Preise.",
+    "facts": [
+      "Verdient vor allem an den Mitgliederbeiträgen, nicht an der Ware.",
+      "Über 90 % der Mitglieder in USA und Kanada verlängern.",
+      "Eigenmarke Kirkland Signature."
+    ],
+    "ai": null,
+    "mnemonic": "Costco = Abo-Modell für Einkaufswagen",
+    "sources": []
+  },
+  {
+    "id": "chevron",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 23,
+    "name": "Chevron",
+    "aliases": [],
+    "ticker": "CVX · NYSE",
+    "hq": "Houston",
+    "country": "US",
+    "sector": "energy",
+    "marketCapUsdBn": 413.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Zweitgrösster US-Ölkonzern – Förderung (Perm-Becken, Kasachstan, Guyana) und Raffinerien.",
+    "facts": [
+      "Schloss 2025 die Übernahme von Hess ab (Zugang zu Guyana).",
+      "Verlegte den Hauptsitz von Kalifornien nach Houston.",
+      "Berkshire Hathaway ist Grossaktionär."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "cocacola",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 24,
+    "name": "Coca-Cola",
+    "aliases": [],
+    "ticker": "KO · NYSE",
+    "hq": "Atlanta",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 412.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Getränkekonzern der Welt – Coca-Cola, Sprite, Fanta, Powerade, Costa Coffee u.v.m.",
+    "facts": [
+      "Verkauft vor allem Konzentrat an Abfüller – wenig Kapital, hohe Margen.",
+      "Warren Buffetts Berkshire hält seit 1988 rund 9 %.",
+      "Erhöht die Dividende seit über 60 Jahren."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "palantir",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 25,
+    "name": "Palantir",
+    "aliases": [],
+    "ticker": "PLTR · Nasdaq",
+    "hq": "Denver",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 405.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Software für Datenanalyse und KI-Einsatz bei Regierungen, Militär und Konzernen.",
+    "facts": [
+      "Plattformen: Gotham (Geheimdienste, Militär), Foundry (Firmen), AIP (KI-Agenten).",
+      "Mitgründer Peter Thiel, CEO Alex Karp.",
+      "Sehr hohe Bewertung im Verhältnis zum Umsatz – Liebling der Privatanleger."
+    ],
+    "ai": {
+      "stations": [
+        "app"
+      ],
+      "role": "KI-Plattform, die Modelle in Firmen- und Militärprozesse bringt"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "pg",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 26,
+    "name": "Procter & Gamble",
+    "aliases": [
+      "P&G"
+    ],
+    "ticker": "PG · NYSE",
+    "hq": "Cincinnati",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 400.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Konsumgüterkonzern der Welt – Pampers, Gillette, Ariel, Pantene, Oral-B, Head & Shoulders.",
+    "facts": [
+      "Dutzende Milliarden-Marken des täglichen Bedarfs.",
+      "Defensiver Klassiker: steigert die Dividende seit fast 70 Jahren.",
+      "1837 von einem Kerzen- und einem Seifenmacher gegründet."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "cisco",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 27,
+    "name": "Cisco",
+    "aliases": [],
+    "ticker": "CSCO · Nasdaq",
+    "hq": "San Jose",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 386.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Netzwerkausrüster – Router, Switches und Sicherheitssoftware (Splunk) für Firmen und Rechenzentren.",
+    "facts": [
+      "Dotcom-Ikone: im März 2000 kurz das wertvollste Unternehmen der Welt.",
+      "Kaufte 2024 Splunk für Security und Datenanalyse.",
+      "Profitiert vom Ethernet-Ausbau in KI-Rechenzentren."
+    ],
+    "ai": {
+      "stations": [
+        "network"
+      ],
+      "role": "Netzwerk-Switches und Optik für KI-Rechenzentren"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "homedepot",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 28,
+    "name": "Home Depot",
+    "aliases": [],
+    "ticker": "HD · NYSE",
+    "hq": "Atlanta",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 354.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Baumarktkette der Welt – Werkzeug, Baumaterial und Garten für Heimwerker und Profis.",
+    "facts": [
+      "Rund 2300 Filialen in den USA, Kanada und Mexiko.",
+      "Hängt am US-Immobilienmarkt und an den Zinsen.",
+      "Hauptkonkurrent: Lowe's."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "merck",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 29,
+    "name": "Merck & Co.",
+    "aliases": [
+      "Merck",
+      "MSD"
+    ],
+    "ticker": "MRK · NYSE",
+    "hq": "Rahway NJ",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 350.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "US-Pharmakonzern (ausserhalb der USA «MSD») – Krebs-Blockbuster Keytruda, Impfstoffe wie Gardasil.",
+    "facts": [
+      "Keytruda ist eines der umsatzstärksten Medikamente der Welt – Patentablauf ab 2028.",
+      "Nicht verwechseln mit der deutschen Merck KGaA aus Darmstadt.",
+      "Tiermedizin (Animal Health) als zweites Standbein."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "oracle",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 30,
+    "name": "Oracle",
+    "aliases": [],
+    "ticker": "ORCL · NYSE",
+    "hq": "Austin",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 344.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Datenbank- und Unternehmenssoftware-Riese – mit der OCI-Cloud zum KI-Rechenzentrumsbauer (u.a. für OpenAI) geworden.",
+    "facts": [
+      "Riesige Verträge mit OpenAI («Stargate») trieben die Aktie 2025 auf Rekord – danach starker Absturz wegen Schulden und Risiken.",
+      "Gründer Larry Ellison gehört zu den reichsten Menschen der Welt.",
+      "Klassiker: Oracle Database, ERP (NetSuite), Java."
+    ],
+    "ai": {
+      "stations": [
+        "cloud"
+      ],
+      "role": "Cloud-Infrastruktur (OCI) – baut Rechenzentren für OpenAI"
+    },
+    "mnemonic": "Oracle = Datenbank-Dino wird KI-Vermieter",
+    "sources": []
+  },
+  {
+    "id": "geaero",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 31,
+    "name": "GE Aerospace",
+    "aliases": [],
+    "ticker": "GE · NYSE",
+    "hq": "Cincinnati",
+    "country": "US",
+    "sector": "ind",
+    "marketCapUsdBn": 342.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltgrösster Hersteller von Flugzeugtriebwerken – der Rest des früheren Mischkonzerns General Electric.",
+    "facts": [
+      "Triebwerke für Boeing und Airbus (u.a. LEAP, mit Safran über CFM).",
+      "Riesiges Wartungs- und Ersatzteilgeschäft.",
+      "GE wurde 2023/24 in GE HealthCare, GE Vernova und GE Aerospace aufgeteilt."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "bofa",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 32,
+    "name": "Bank of America",
+    "aliases": [],
+    "ticker": "BAC · NYSE",
+    "hq": "Charlotte",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 335.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Zweitgrösste Bank der USA – Privatkunden, Merrill (Vermögensverwaltung) und Investment Banking.",
+    "facts": [
+      "Rund 70 Mio. Privatkunden in den USA.",
+      "Merrill Lynch (2009 übernommen) ist einer der grössten Wealth Manager.",
+      "Berkshire Hathaway ist Grossaktionär."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "panw",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 33,
+    "name": "Palo Alto Networks",
+    "aliases": [],
+    "ticker": "PANW · Nasdaq",
+    "hq": "Santa Clara",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 331.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster reiner Cybersecurity-Konzern – Firewalls, Cloud-Security und KI-gestützte Sicherheitsplattformen.",
+    "facts": [
+      "Kaufte CyberArk (Identitätsschutz) für rund USD 25 Mrd. (Deal 2025).",
+      "Strategie «Plattformisierung»: alles aus einer Hand.",
+      "Konkurrenten: CrowdStrike, Fortinet, Zscaler."
+    ],
+    "ai": {
+      "stations": [
+        "app"
+      ],
+      "role": "Cybersecurity – schützt Firmen und ihre KI-Agenten"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "unitedhealth",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 34,
+    "name": "UnitedHealth",
+    "aliases": [],
+    "ticker": "UNH · NYSE",
+    "hq": "Minnetonka MN",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 318.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Krankenversicherer der USA – plus Optum (Arztpraxen, Apotheken-Dienstleister, Daten).",
+    "facts": [
+      "Umsatz über USD 400 Mrd. – einer der grössten Konzerne der USA.",
+      "2025 schwere Krise: Kostenexplosion, CEO-Wechsel, Kurssturz.",
+      "Optum wächst schneller als die Versicherung."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "intel",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 35,
+    "name": "Intel",
+    "aliases": [],
+    "ticker": "INTC · Nasdaq",
+    "hq": "Santa Clara",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 314.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Ehemaliger Chip-König – PC- und Server-Prozessoren plus eigene Chipfabriken (Intel Foundry).",
+    "facts": [
+      "Der US-Staat stieg 2025 mit rund 10 % ein; auch Nvidia und SoftBank investierten.",
+      "Will mit neuer Fertigungstechnik (18A, 14A) zu TSMC aufschliessen.",
+      "Verlor Marktanteile an AMD, Arm-Chips und Nvidia."
+    ],
+    "ai": {
+      "stations": [
+        "foundry",
+        "chip"
+      ],
+      "role": "Chipfabriken (Foundry) und CPUs – will TSMC Konkurrenz machen"
+    },
+    "mnemonic": "Intel = Comeback-Versuch mit Staatshilfe",
+    "sources": []
+  },
+  {
+    "id": "pmi",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 36,
+    "name": "Philip Morris International",
+    "aliases": [
+      "Philip Morris",
+      "PMI"
+    ],
+    "ticker": "PM · NYSE",
+    "hq": "Stamford CT",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 285.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Tabakkonzern (Marlboro ausserhalb der USA) – setzt auf rauchfreie Produkte wie IQOS und ZYN.",
+    "facts": [
+      "Rauchfreie Produkte bringen schon rund 40 % des Umsatzes.",
+      "Grosses Operations-Zentrum in Lausanne VD.",
+      "ZYN-Nikotinbeutel (Swedish Match, Kauf 2022) sind ein Wachstumshit."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "morganstanley",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 37,
+    "name": "Morgan Stanley",
+    "aliases": [],
+    "ticker": "MS · NYSE",
+    "hq": "New York",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 269,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Investmentbank und einer der grössten Vermögensverwalter der Welt (Wealth Management, E*Trade).",
+    "facts": [
+      "Wandelte sich von der Trading-Bank zum Wealth-Riesen (Smith Barney, E*Trade, Eaton Vance).",
+      "Über USD 8 Bio. Kundenvermögen.",
+      "Direkter Konkurrent der UBS im US-Wealth-Management; Japans MUFG hält über 20 %."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "rtx",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 38,
+    "name": "RTX",
+    "aliases": [
+      "Raytheon"
+    ],
+    "ticker": "RTX · NYSE",
+    "hq": "Arlington VA",
+    "country": "US",
+    "sector": "ind",
+    "marketCapUsdBn": 268.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Rüstungs- und Luftfahrtkonzern (früher Raytheon Technologies) – Pratt & Whitney, Collins Aerospace, Raytheon.",
+    "facts": [
+      "Raketen und Luftverteidigung (Patriot, Stinger) sind gefragt wie nie.",
+      "Pratt & Whitney baut Triebwerke, u.a. für den F-35 und den A320neo.",
+      "Collins liefert Avionik und Kabinentechnik."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "amat",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 39,
+    "name": "Applied Materials",
+    "aliases": [],
+    "ticker": "AMAT · Nasdaq",
+    "hq": "Santa Clara",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 263.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Hersteller von Chip-Fertigungsanlagen – Maschinen zum Abscheiden, Ätzen und Prüfen von Wafern.",
+    "facts": [
+      "Jede Chipfabrik (TSMC, Samsung, Intel) ist Kunde.",
+      "Profitiert von KI-Chips, HBM-Speicher und 2-nm-Technik.",
+      "Exportbeschränkungen nach China sind ein Risiko."
+    ],
+    "ai": {
+      "stations": [
+        "equip"
+      ],
+      "role": "Chip-Fertigungsmaschinen (Abscheidung, Ätzen, Inspektion)"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "caterpillar",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 40,
+    "name": "Caterpillar",
+    "aliases": [],
+    "ticker": "CAT · NYSE",
+    "hq": "Irving TX",
+    "country": "US",
+    "sector": "ind",
+    "marketCapUsdBn": 261.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltgrösster Baumaschinenhersteller – Bagger, Bergbau-Trucks, Motoren und Turbinen.",
+    "facts": [
+      "Die gelben Maschinen stehen auf Baustellen und in Minen weltweit.",
+      "Die Energiesparte (Gasmotoren, Turbinen) boomt dank Strombedarf von Rechenzentren.",
+      "Gilt als Konjunkturbarometer."
+    ],
+    "ai": {
+      "stations": [
+        "power"
+      ],
+      "role": "Generatoren und Gasturbinen für die Stromversorgung von Rechenzentren"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "ti",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 41,
+    "name": "Texas Instruments",
+    "aliases": [],
+    "ticker": "TXN · Nasdaq",
+    "hq": "Dallas",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 259.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Analogchip-Hersteller – Strom- und Signalchips für Autos, Industrie und Geräte.",
+    "facts": [
+      "Zehntausende einfache, langlebige Chips statt weniger Hightech-Prozessoren.",
+      "Baut eigene 300-mm-Fabriken in Texas und Utah.",
+      "Jack Kilby von TI erfand 1958 den integrierten Schaltkreis."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "thermo",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 42,
+    "name": "Thermo Fisher",
+    "aliases": [],
+    "ticker": "TMO · NYSE",
+    "hq": "Waltham MA",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 254.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer für Laborgeräte, Reagenzien und Pharma-Dienstleistungen – der «Ausrüster der Wissenschaft».",
+    "facts": [
+      "Kunden: Pharma, Biotech, Spitäler, Universitäten.",
+      "Auch Auftragsforschung (PPD) und -produktion.",
+      "Wächst stark durch Übernahmen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "netflix",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 43,
+    "name": "Netflix",
+    "aliases": [],
+    "ticker": "NFLX · Nasdaq",
+    "hq": "Los Gatos",
+    "country": "US",
+    "sector": "telco",
+    "marketCapUsdBn": 252.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Streamingdienst der Welt – eigene Serien und Filme, inzwischen auch Live-Sport.",
+    "facts": [
+      "Über 300 Mio. zahlende Haushalte (Stand 2025).",
+      "Werbe-Abo und Ende des Passwort-Teilens trieben das Wachstum.",
+      "Investiert jährlich rund USD 18 Mrd. in Inhalte."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "amgen",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 44,
+    "name": "Amgen",
+    "aliases": [],
+    "ticker": "AMGN · Nasdaq",
+    "hq": "Thousand Oaks CA",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 252.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Biotech-Pionier – Mittel gegen Osteoporose, Cholesterin, Krebs und Entzündungen; Abnehm-Hoffnung MariTide.",
+    "facts": [
+      "Bekannte Mittel: Prolia, Repatha, Enbrel, Tezspire.",
+      "Kaufte 2023 Horizon Therapeutics (seltene Krankheiten).",
+      "Gegründet 1980."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "lam",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 45,
+    "name": "Lam Research",
+    "aliases": [],
+    "ticker": "LRCX · Nasdaq",
+    "hq": "Fremont CA",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 247.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chip-Ausrüster – Spezialist für Ätz- und Abscheideanlagen, besonders wichtig für Speicherchips.",
+    "facts": [
+      "Profitiert vom Speicherboom durch KI (HBM, NAND).",
+      "Kunden: Samsung, SK Hynix, Micron, TSMC.",
+      "Gehört mit AMAT, KLA, ASML und Tokyo Electron zu den «Big 5» der Chip-Ausrüster."
+    ],
+    "ai": {
+      "stations": [
+        "equip"
+      ],
+      "role": "Ätz- und Abscheidemaschinen, v.a. für Speicherchips"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "wells",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 46,
+    "name": "Wells Fargo",
+    "aliases": [],
+    "ticker": "WFC · NYSE",
+    "hq": "San Francisco",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 244.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Viertgrösste US-Bank – stark im Hypotheken- und Privatkundengeschäft.",
+    "facts": [
+      "Der Fake-Konten-Skandal (2016) führte zu einer Bilanz-Obergrenze durch die Fed.",
+      "Die Obergrenze fiel 2025 – seither wächst die Bank wieder.",
+      "Symbol: die Postkutsche (gegründet 1852)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "crowdstrike",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 47,
+    "name": "CrowdStrike",
+    "aliases": [],
+    "ticker": "CRWD · Nasdaq",
+    "hq": "Austin",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 242.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Cybersecurity aus der Cloud – schützt Laptops, Server und Cloud-Konten mit der Falcon-Plattform.",
+    "facts": [
+      "Wertet Bedrohungsdaten von Millionen Geräten mit KI aus.",
+      "Juli 2024: ein fehlerhaftes Update legte weltweit Windows-PCs lahm.",
+      "Abo-Modell mit hohen Wachstumsraten."
+    ],
+    "ai": {
+      "stations": [
+        "app"
+      ],
+      "role": "KI-gestützte Cybersecurity"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "goldman",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 48,
+    "name": "Goldman Sachs",
+    "aliases": [],
+    "ticker": "GS · NYSE",
+    "hq": "New York",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 239.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Elite-Investmentbank – Fusionen und Übernahmen, Börsengänge, Trading und Vermögensverwaltung.",
+    "facts": [
+      "Begleitete Mega-IPOs wie den von Anthropic 2026.",
+      "Zog sich aus dem Privatkundengeschäft (Marcus, Apple Card) zurück.",
+      "Gegründet 1869 in New York."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "ibm",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 49,
+    "name": "IBM",
+    "aliases": [],
+    "ticker": "IBM · NYSE",
+    "hq": "Armonk NY",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 231.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "IT-Urgestein – heute Hybrid-Cloud-Software (Red Hat), Beratung, Mainframes und Quantencomputer.",
+    "facts": [
+      "Kaufte 2019 Red Hat (Linux) für USD 34 Mrd.",
+      "KI-Plattform watsonx für Unternehmen.",
+      "Führend in der Quantencomputer-Forschung."
+    ],
+    "ai": {
+      "stations": [
+        "app"
+      ],
+      "role": "KI- und Hybrid-Cloud-Software für Konzerne"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "arista",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 50,
+    "name": "Arista Networks",
+    "aliases": [
+      "Arista"
+    ],
+    "ticker": "ANET · NYSE",
+    "hq": "Santa Clara",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 230.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Spezialist für Hochgeschwindigkeits-Switches in Cloud- und KI-Rechenzentren.",
+    "facts": [
+      "Grosskunden: Microsoft und Meta.",
+      "Ethernet statt InfiniBand für KI-Cluster – davon profitiert Arista.",
+      "Mitgründer Andy Bechtolsheim war der erste Google-Investor."
+    ],
+    "ai": {
+      "stations": [
+        "network"
+      ],
+      "role": "Netzwerk-Switches, die tausende GPUs verbinden"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "disney",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 51,
+    "name": "Walt Disney",
+    "aliases": [
+      "Disney"
+    ],
+    "ticker": "DIS · NYSE",
+    "hq": "Burbank",
+    "country": "US",
+    "sector": "telco",
+    "marketCapUsdBn": 219.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Unterhaltungskonzern – Filme (Marvel, Pixar, Star Wars), Freizeitparks, Kreuzfahrten, ESPN und Disney+.",
+    "facts": [
+      "Parks und Kreuzfahrten sind der grösste Gewinnbringer.",
+      "Streaming (Disney+, Hulu) ist inzwischen profitabel.",
+      "1923 von Walt und Roy Disney gegründet."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "gilead",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 52,
+    "name": "Gilead",
+    "aliases": [],
+    "ticker": "GILD · Nasdaq",
+    "hq": "Foster City CA",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 217.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Biotech-Spezialist für HIV-Medikamente – dazu Hepatitis, Krebs und die HIV-Schutzspritze Yeztugo.",
+    "facts": [
+      "Das HIV-Mittel Biktarvy ist einer der Top-Seller weltweit.",
+      "Yeztugo (Lenacapavir, Zulassung 2025): HIV-Schutz mit zwei Spritzen pro Jahr.",
+      "Bekannt für Remdesivir (Covid) und Sovaldi (Hepatitis C)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "amex",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 53,
+    "name": "American Express",
+    "aliases": [
+      "Amex"
+    ],
+    "ticker": "AXP · NYSE",
+    "hq": "New York",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 211.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Premium-Kreditkartenfirma – Netzwerk und Bank zugleich (vergibt selbst Kredit).",
+    "facts": [
+      "Verdient an Jahresgebühren (Platinum) und Händlergebühren.",
+      "Kundschaft eher wohlhabend und viel auf Geschäftsreisen.",
+      "Berkshire Hathaway hält rund 20 %."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "dell",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 54,
+    "name": "Dell Technologies",
+    "aliases": [
+      "Dell"
+    ],
+    "ticker": "DELL · NYSE",
+    "hq": "Round Rock TX",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 208.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "PC- und Serverhersteller – heute einer der grössten Lieferanten von KI-Servern mit Nvidia-Chips.",
+    "facts": [
+      "KI-Server-Aufträge (u.a. für xAI und CoreWeave) in zweistelliger Milliardenhöhe.",
+      "Michael Dell startete 1984 im Studentenzimmer.",
+      "Daneben PCs (Dell, Alienware) und Speichersysteme."
+    ],
+    "ai": {
+      "stations": [
+        "server"
+      ],
+      "role": "Baut KI-Server-Racks rund um Nvidia-GPUs"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "gevernova",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 55,
+    "name": "GE Vernova",
+    "aliases": [],
+    "ticker": "GEV · NYSE",
+    "hq": "Cambridge MA",
+    "country": "US",
+    "sector": "ind",
+    "marketCapUsdBn": 205.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Energietechnik aus dem GE-Konzern – Gasturbinen, Windkraft und Stromnetz-Technik.",
+    "facts": [
+      "Gasturbinen sind auf Jahre ausverkauft – Rechenzentren brauchen Strom.",
+      "Seit April 2024 eigenständig an der Börse.",
+      "Die Elektrifizierungs-Sparte baut Netze und Transformatoren."
+    ],
+    "ai": {
+      "stations": [
+        "power"
+      ],
+      "role": "Gasturbinen und Netztechnik – Strom für KI-Rechenzentren"
+    },
+    "mnemonic": "GE Vernova = Kraftwerke für den KI-Stromhunger",
+    "sources": []
+  },
+  {
+    "id": "mcdonalds",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 56,
+    "name": "McDonald's",
+    "aliases": [],
+    "ticker": "MCD · NYSE",
+    "hq": "Chicago",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 196.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Fast-Food-Kette der Welt – über 40’000 Restaurants, meist von Franchisenehmern betrieben.",
+    "facts": [
+      "Verdient an Mieten und Franchisegebühren – eigentlich ein Immobilienkonzern.",
+      "Der «Big-Mac-Index» des Economist vergleicht die Kaufkraft weltweit.",
+      "Ray Kroc machte die Kette ab 1955 gross."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "verizon",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 57,
+    "name": "Verizon",
+    "aliases": [],
+    "ticker": "VZ · NYSE",
+    "hq": "New York",
+    "country": "US",
+    "sector": "telco",
+    "marketCapUsdBn": 195.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster US-Mobilfunkanbieter nach Umsatz – plus Glasfaser-Internet (Fios).",
+    "facts": [
+      "Übernahme des Glasfaseranbieters Frontier (2024 angekündigt).",
+      "Hohe Dividende, aber auch hohe Schulden.",
+      "Konkurrenten: AT&T und T-Mobile US."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "amphenol",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 58,
+    "name": "Amphenol",
+    "aliases": [],
+    "ticker": "APH · NYSE",
+    "hq": "Wallingford CT",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 195.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Hersteller von Steckverbindern, Kabeln und Sensoren – verbindet Chips, Server und Racks in KI-Rechenzentren.",
+    "facts": [
+      "Hochgeschwindigkeits-Kabel und -Stecker stecken in Nvidia-Serversystemen.",
+      "Auch für Autos, Rüstung und Industrie.",
+      "Wächst durch viele kleine Zukäufe."
+    ],
+    "ai": {
+      "stations": [
+        "network"
+      ],
+      "role": "Stecker und Kupferkabel zwischen GPUs und Servern"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "citi",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 59,
+    "name": "Citigroup",
+    "aliases": [
+      "Citi"
+    ],
+    "ticker": "C · NYSE",
+    "hq": "New York",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 193.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Die internationalste US-Bank – Zahlungsverkehr für Konzerne, Investment Banking und Kreditkarten.",
+    "facts": [
+      "In fast 100 Ländern präsent.",
+      "Grosser Umbau: Rückzug aus vielen Privatkundenmärkten (u.a. Banamex in Mexiko).",
+      "Wurde 2008 vom US-Staat gerettet."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "pepsico",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 60,
+    "name": "PepsiCo",
+    "aliases": [
+      "Pepsi"
+    ],
+    "ticker": "PEP · Nasdaq",
+    "hq": "Purchase NY",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 193.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Getränke- und Snackkonzern – Pepsi, Gatorade, Lay's, Doritos, Quaker.",
+    "facts": [
+      "Die Snacks (Frito-Lay) bringen mehr Gewinn als die Getränke.",
+      "Druck durch Abnehmspritzen und gesündere Ernährung.",
+      "Der aktivistische Investor Elliott stieg 2025 ein."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "kla",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 61,
+    "name": "KLA",
+    "aliases": [],
+    "ticker": "KLAC · Nasdaq",
+    "hq": "Milpitas CA",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 190.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chip-Ausrüster für Inspektion und Messtechnik – findet Fehler auf Wafern in Nanometergrösse.",
+    "facts": [
+      "Marktführer der Prozesskontrolle mit über 50 % Marktanteil.",
+      "Je komplexer die Chips (KI, 2 nm), desto wichtiger die Prüfung.",
+      "Sehr hohe Margen."
+    ],
+    "ai": {
+      "stations": [
+        "equip"
+      ],
+      "role": "Inspektions- und Messmaschinen für die Chipfertigung"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "abbott",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 62,
+    "name": "Abbott Laboratories",
+    "aliases": [
+      "Abbott"
+    ],
+    "ticker": "ABT · NYSE",
+    "hq": "Abbott Park IL",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 184,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Medtech- und Gesundheitskonzern – Zuckersensoren (FreeStyle Libre), Herzgeräte, Diagnostik, Babynahrung.",
+    "facts": [
+      "FreeStyle Libre (Zuckermessung per Sensor) ist der Wachstumsmotor.",
+      "Kauft Exact Sciences (Krebs-Früherkennung), Deal 2025 angekündigt.",
+      "Spaltete 2013 AbbVie ab."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "qualcomm",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 63,
+    "name": "Qualcomm",
+    "aliases": [],
+    "ticker": "QCOM · Nasdaq",
+    "hq": "San Diego",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 182.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Smartphone-Chip-Spezialist (Snapdragon) und Lizenzgeber für Mobilfunk-Patente.",
+    "facts": [
+      "Verdient doppelt: Chipverkauf und Lizenzgebühren auf 4G/5G.",
+      "Expandiert in Autos, PCs und KI-Rechenzentrums-Chips (AI200/AI250).",
+      "Apple ersetzt Qualcomm-Modems schrittweise durch eigene."
+    ],
+    "ai": {
+      "stations": [
+        "chip"
+      ],
+      "role": "KI-Chips für Smartphones/PCs (Edge) + neue Rechenzentrums-Beschleuniger"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "welltower",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 64,
+    "name": "Welltower",
+    "aliases": [],
+    "ticker": "WELL · NYSE",
+    "hq": "Toledo OH",
+    "country": "US",
+    "sector": "re",
+    "marketCapUsdBn": 180,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Gesundheits-Immobilienkonzern (REIT) – Seniorenresidenzen und Arztzentren.",
+    "facts": [
+      "Profitiert von der Alterung der Babyboomer.",
+      "Als REIT muss Welltower den Grossteil des Gewinns ausschütten.",
+      "Portfolio in den USA, Kanada und Grossbritannien."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "blackrock",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 65,
+    "name": "BlackRock",
+    "aliases": [],
+    "ticker": "BLK · NYSE",
+    "hq": "New York",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 179.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Vermögensverwalter der Welt – über USD 13 Bio. verwaltet, Marktführer bei ETFs (iShares).",
+    "facts": [
+      "iShares-ETFs stecken in fast jedem Portfolio.",
+      "Ausbau in Private Markets: Käufe von GIP (Infrastruktur), HPS (Private Credit) und Preqin (Daten).",
+      "1988 von Larry Fink mitgegründet."
+    ],
+    "ai": null,
+    "mnemonic": "BlackRock = iShares, der grösste Geldverwalter",
+    "sources": []
+  },
+  {
+    "id": "tmobile",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 66,
+    "name": "T-Mobile US",
+    "aliases": [],
+    "ticker": "TMUS · Nasdaq",
+    "hq": "Bellevue WA",
+    "country": "US",
+    "sector": "telco",
+    "marketCapUsdBn": 179.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Einer der drei grossen US-Mobilfunker – mehrheitlich im Besitz der Deutschen Telekom.",
+    "facts": [
+      "Wurde durch die Fusion mit Sprint (2020) zum Wachstumsführer.",
+      "Die Deutsche Telekom kontrolliert über 50 %.",
+      "Bekannt als «Un-carrier» mit aggressiven Tarifen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "nextera",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 67,
+    "name": "NextEra Energy",
+    "aliases": [
+      "NextEra"
+    ],
+    "ticker": "NEE · NYSE",
+    "hq": "Juno Beach FL",
+    "country": "US",
+    "sector": "re",
+    "marketCapUsdBn": 178.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Stromkonzern der USA und weltgrösster Produzent von Wind- und Solarstrom.",
+    "facts": [
+      "Florida Power & Light ist der regulierte Versorger.",
+      "Baut Wind, Solar und Batteriespeicher – zunehmend für Rechenzentren (u.a. mit Google).",
+      "Gilt als Versorger mit Wachstumsprofil."
+    ],
+    "ai": {
+      "stations": [
+        "power"
+      ],
+      "role": "Stromproduktion (Wind, Solar, AKW) für Rechenzentren"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "unionpacific",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 68,
+    "name": "Union Pacific",
+    "aliases": [],
+    "ticker": "UNP · NYSE",
+    "hq": "Omaha",
+    "country": "US",
+    "sector": "ind",
+    "marketCapUsdBn": 177.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Güterbahn im Westen der USA – plant die Megafusion mit Norfolk Southern.",
+    "facts": [
+      "Transportiert Getreide, Chemie, Kohle, Autos und Container.",
+      "Die Fusion (2025 angekündigt, rund USD 85 Mrd.) würde die erste Bahn von Küste zu Küste schaffen.",
+      "Baute ab 1862 die erste transkontinentale Eisenbahn mit."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "deere",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 69,
+    "name": "Deere & Company",
+    "aliases": [
+      "John Deere",
+      "Deere"
+    ],
+    "ticker": "DE · NYSE",
+    "hq": "Moline IL",
+    "country": "US",
+    "sector": "ind",
+    "marketCapUsdBn": 177.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Landmaschinenhersteller der Welt (John Deere) – Traktoren, Mähdrescher, Baumaschinen.",
+    "facts": [
+      "Grüne Traktoren mit dem springenden Hirsch.",
+      "Setzt auf autonome Traktoren und Präzisionslandwirtschaft (GPS, Kameras).",
+      "Hängt an den Einkommen der Farmer und den Agrarpreisen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "adi",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 70,
+    "name": "Analog Devices",
+    "aliases": [],
+    "ticker": "ADI · Nasdaq",
+    "hq": "Wilmington MA",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 169.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Analog- und Mixed-Signal-Chips – Sensoren, Datenwandler und Stromchips für Industrie, Autos und Kommunikation.",
+    "facts": [
+      "Nummer 2 bei Analogchips hinter Texas Instruments.",
+      "Kaufte Linear Technology (2017) und Maxim (2021).",
+      "Industriekunden bringen rund die Hälfte des Umsatzes."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "conoco",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 71,
+    "name": "ConocoPhillips",
+    "aliases": [],
+    "ticker": "COP · NYSE",
+    "hq": "Houston",
+    "country": "US",
+    "sector": "energy",
+    "marketCapUsdBn": 163.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster reiner Öl- und Gasförderer der USA – ohne eigene Raffinerien.",
+    "facts": [
+      "Stark im Perm-Becken, in Alaska und bei Flüssiggas (LNG).",
+      "Kaufte 2024 Marathon Oil.",
+      "Entstand 2002 aus Conoco und Phillips Petroleum."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "pfizer",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 72,
+    "name": "Pfizer",
+    "aliases": [],
+    "ticker": "PFE · NYSE",
+    "hq": "New York",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 163,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Pharmariese – bekannt für den Covid-Impfstoff (mit BioNTech), heute Fokus auf Krebs und Abnehmmittel.",
+    "facts": [
+      "Der Umsatz brach nach Corona ein; Kostenprogramme und Zukäufe (Seagen 2023) folgten.",
+      "Übernahm 2025 nach einem Bieterkampf das Abnehm-Biotech Metsera.",
+      "Historische Kassenschlager: Viagra, Lipitor, Prevnar."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "schwab",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 73,
+    "name": "Charles Schwab",
+    "aliases": [
+      "Schwab"
+    ],
+    "ticker": "SCHW · NYSE",
+    "hq": "Westlake TX",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 161.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster börsenkotierter Broker und Vermögensverwalter der USA – über USD 10 Bio. Kundenvermögen.",
+    "facts": [
+      "Kaufte 2020 TD Ameritrade.",
+      "Verdient viel an den Zinsen auf Kundencash.",
+      "Verteilte 2026 Anthropic-IPO-Aktien an Privatanleger."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "danaher",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 74,
+    "name": "Danaher",
+    "aliases": [],
+    "ticker": "DHR · NYSE",
+    "hq": "Washington DC",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 161.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Life-Science- und Diagnostik-Konglomerat – Labor- und Bioprozesstechnik (Cytiva, Beckman Coulter).",
+    "facts": [
+      "Berühmt für das «Danaher Business System» (Lean-Management).",
+      "Spaltete Fortive, Envista und Veralto ab.",
+      "Kunden: Pharmahersteller und Spitallabors."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "salesforce",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 75,
+    "name": "Salesforce",
+    "aliases": [],
+    "ticker": "CRM · NYSE",
+    "hq": "San Francisco",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 159.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer für CRM-Software (Kundenmanagement) – plus Slack, Tableau und KI-Agenten (Agentforce).",
+    "facts": [
+      "Software-Aktien wurden 2026 hart abgestraft – aus Angst vor KI-Disruption.",
+      "Gründer und CEO: Marc Benioff.",
+      "Abo-Modell mit über USD 35 Mrd. Jahresumsatz."
+    ],
+    "ai": {
+      "stations": [
+        "app"
+      ],
+      "role": "KI-Agenten für Vertrieb und Kundenservice (Agentforce)"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "att",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 76,
+    "name": "AT&T",
+    "aliases": [],
+    "ticker": "T · NYSE",
+    "hq": "Dallas",
+    "country": "US",
+    "sector": "telco",
+    "marketCapUsdBn": 155.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "US-Telekomkonzern – Mobilfunk und Glasfaser; trennte sich von Medien (WarnerMedia, DirecTV).",
+    "facts": [
+      "Kaufte 2025 Glasfaser- und Frequenz-Assets (u.a. von Lumen und EchoStar).",
+      "Fokus auf 5G plus Glasfaser im Bündel.",
+      "Ursprung: Alexander Graham Bells Telefongesellschaft."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "tjx",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 77,
+    "name": "TJX Companies",
+    "aliases": [
+      "TJX"
+    ],
+    "ticker": "TJX · NYSE",
+    "hq": "Framingham MA",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 152.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Off-Price-Händler – verkauft Markenware günstig (TJ Maxx, Marshalls, HomeGoods, TK Maxx in Europa).",
+    "facts": [
+      "Kauft Überbestände und Restposten von Marken auf.",
+      "Das «Schatzsuche»-Gefühl lockt Kunden in die Läden.",
+      "Robust in Konjunkturflauten."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "blackstone",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 78,
+    "name": "Blackstone",
+    "aliases": [],
+    "ticker": "BX · NYSE",
+    "hq": "New York",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 150.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster alternativer Vermögensverwalter der Welt – Private Equity, Immobilien, Private Credit, Infrastruktur.",
+    "facts": [
+      "Verwaltet über USD 1 Bio. – erster «Trillion-Dollar»-Alternative-Manager.",
+      "Grösster privater Immobilienbesitzer der Welt.",
+      "Mitgründer und Chef: Stephen Schwarzman."
+    ],
+    "ai": null,
+    "mnemonic": "Blackstone = Private Markets in XXL",
+    "sources": []
+  },
+  {
+    "id": "intuitive",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 79,
+    "name": "Intuitive Surgical",
+    "aliases": [],
+    "ticker": "ISRG · Nasdaq",
+    "hq": "Sunnyvale",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 148.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Pionier der Roboterchirurgie – das da-Vinci-System operiert in Spitälern weltweit.",
+    "facts": [
+      "Über 10’000 da-Vinci-Systeme installiert.",
+      "Verdient wiederkehrend an Instrumenten und Service pro Eingriff.",
+      "Neue Generation da Vinci 5 seit 2024."
+    ],
+    "ai": {
+      "stations": [
+        "robot"
+      ],
+      "role": "Roboterchirurgie (da Vinci)"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "lockheed",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 80,
+    "name": "Lockheed Martin",
+    "aliases": [],
+    "ticker": "LMT · NYSE",
+    "hq": "Bethesda MD",
+    "country": "US",
+    "sector": "ind",
+    "marketCapUsdBn": 141.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Rüstungskonzern der Welt – F-35-Kampfjet, Raketen, Satelliten, Helikopter (Sikorsky).",
+    "facts": [
+      "Die Schweizer Luftwaffe beschafft den F-35A – inklusive Streit um Mehrkosten.",
+      "Rund 70 % des Umsatzes kommen vom US-Staat.",
+      "Entstand 1995 aus Lockheed und Martin Marietta."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "boeing",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 81,
+    "name": "Boeing",
+    "aliases": [],
+    "ticker": "BA · NYSE",
+    "hq": "Arlington VA",
+    "country": "US",
+    "sector": "ind",
+    "marketCapUsdBn": 135.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Einer der zwei grossen Flugzeugbauer (neben Airbus) – plus Rüstung und Raumfahrt.",
+    "facts": [
+      "Die 737-MAX-Krise (Abstürze 2018/19, Türpanne 2024) kostete Milliarden und Vertrauen.",
+      "Kaufte den Rumpf-Zulieferer Spirit AeroSystems zurück.",
+      "Langer Auftragsbestand bei 737 und 787."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "applovin",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 82,
+    "name": "AppLovin",
+    "aliases": [],
+    "ticker": "APP · Nasdaq",
+    "hq": "Palo Alto",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 135.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Werbetechnologie für Apps und Games – die KI-Engine «Axon» platziert Anzeigen mit hoher Rendite.",
+    "facts": [
+      "Verkaufte 2025 die eigenen Games, um reine Werbetech-Firma zu werden.",
+      "Eine der stärksten Aktien 2024/25, Aufnahme in den S&P 500.",
+      "Expandiert in E-Commerce-Werbung."
+    ],
+    "ai": {
+      "stations": [
+        "app"
+      ],
+      "role": "KI-gesteuerte Werbeplattform"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "ibkr",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 83,
+    "name": "Interactive Brokers",
+    "aliases": [],
+    "ticker": "IBKR · Nasdaq",
+    "hq": "Greenwich CT",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 134.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Online-Broker für aktive Anleger weltweit – sehr günstig, Zugang zu über 150 Börsen.",
+    "facts": [
+      "Hochautomatisiert: wenig Personal, hohe Marge.",
+      "Gründer Thomas Peterffy hält weiterhin die Mehrheit.",
+      "Auch bei Schweizer Selbstanlegern beliebt."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "uber",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 84,
+    "name": "Uber",
+    "aliases": [],
+    "ticker": "UBER · NYSE",
+    "hq": "San Francisco",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 134.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Fahrdienst- und Lieferplattform (Uber Eats) – arbeitet mit Robotaxi-Firmen wie Waymo zusammen.",
+    "facts": [
+      "Erst 2023 erstmals profitabel.",
+      "Setzt auf Partnerschaften mit Robotaxi-Anbietern statt eigener Autos.",
+      "In über 70 Ländern aktiv."
+    ],
+    "ai": {
+      "stations": [
+        "robot"
+      ],
+      "role": "Plattform für Robotaxis (Partner u.a. Waymo)"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "spglobal",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 85,
+    "name": "S&P Global",
+    "aliases": [],
+    "ticker": "SPGI · NYSE",
+    "hq": "New York",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 133.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Ratingagentur (Standard & Poor's) und Datenanbieter – berechnet mit der CME auch den S&P 500.",
+    "facts": [
+      "Duopol bei Kreditratings mit Moody's.",
+      "Datenplattformen: Capital IQ, Platts (Rohstoffpreise).",
+      "Spaltet die Sparte Mobility (Carfax) ab."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "progressive",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 86,
+    "name": "Progressive",
+    "aliases": [],
+    "ticker": "PGR · NYSE",
+    "hq": "Mayfield OH",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": 133.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Einer der grössten Autoversicherer der USA – Pionier der Telematik-Tarife.",
+    "facts": [
+      "Direktvertrieb online statt über Agenten.",
+      "«Snapshot»: die Prämie hängt vom Fahrverhalten ab.",
+      "Hart umkämpft mit GEICO (Berkshire)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "lowes",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 87,
+    "name": "Lowe's",
+    "aliases": [],
+    "ticker": "LOW · NYSE",
+    "hq": "Mooresville NC",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 132.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Zweitgrösste US-Baumarktkette – der ewige Rivale von Home Depot.",
+    "facts": [
+      "Rund 1700 Filialen.",
+      "Kaufte 2025 den Profi-Baustoffhändler FBM.",
+      "Stärker auf Heimwerker ausgerichtet als Home Depot."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "vertex",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 88,
+    "name": "Vertex Pharmaceuticals",
+    "aliases": [
+      "Vertex"
+    ],
+    "ticker": "VRTX · Nasdaq",
+    "hq": "Boston",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 131.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Biotech mit Quasi-Monopol bei Mukoviszidose – plus Gentherapie und neue Schmerzmittel.",
+    "facts": [
+      "Trikafta/Alyftrek behandeln die Ursache der Mukoviszidose.",
+      "Casgevy: erste zugelassene CRISPR-Gentherapie – zusammen mit CRISPR Therapeutics aus Zug.",
+      "Journavx: Schmerzmittel ohne Opioide (2025)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "marvell",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 89,
+    "name": "Marvell",
+    "aliases": [],
+    "ticker": "MRVL · Nasdaq",
+    "hq": "Santa Clara",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 130.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chips für die Datenübertragung – optische Verbindungen und Custom-KI-Chips für Amazon, Microsoft & Co.",
+    "facts": [
+      "Elektro-optische Chips (DSPs) verbinden GPUs über Glasfaser.",
+      "Entwickelt massgeschneiderte KI-Beschleuniger für Hyperscaler.",
+      "Konkurrent von Broadcom im Custom-Chip-Geschäft."
+    ],
+    "ai": {
+      "stations": [
+        "network",
+        "chip"
+      ],
+      "role": "Optische Verbindungen + Custom-KI-Chips (ASIC)"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "altria",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 90,
+    "name": "Altria",
+    "aliases": [],
+    "ticker": "MO · NYSE",
+    "hq": "Richmond VA",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 127.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Marlboro-Konzern für den US-Markt – Zigaretten, Nikotinbeutel (on!) und E-Zigaretten.",
+    "facts": [
+      "Hohe Dividendenrendite, schrumpfender Zigarettenabsatz.",
+      "2008 von Philip Morris International getrennt (PMI = Ausland).",
+      "Beteiligung an AB InBev."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "bms",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 91,
+    "name": "Bristol-Myers Squibb",
+    "aliases": [
+      "Bristol Myers"
+    ],
+    "ticker": "BMY · NYSE",
+    "hq": "Princeton NJ",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 127,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Pharmakonzern – Krebs-Immuntherapie Opdivo, Blutverdünner Eliquis, Schizophrenie-Mittel Cobenfy.",
+    "facts": [
+      "Patentabläufe bei Eliquis und Opdivo stehen bevor – die Suche nach neuen Blockbustern läuft.",
+      "Kaufte 2019 Celgene für USD 74 Mrd.",
+      "Der Karuna-Kauf brachte Cobenfy (2024)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "starbucks",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 92,
+    "name": "Starbucks",
+    "aliases": [],
+    "ticker": "SBUX · Nasdaq",
+    "hq": "Seattle",
+    "country": "US",
+    "sector": "cons",
+    "marketCapUsdBn": 124.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Kaffeehauskette der Welt – über 40’000 Filialen.",
+    "facts": [
+      "Turnaround «Back to Starbucks» unter CEO Brian Niccol (seit 2024).",
+      "Verkaufte 2025 die Mehrheit am China-Geschäft an Boyu Capital.",
+      "1971 in Seattle gegründet (Pike Place Market)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "adp",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 93,
+    "name": "ADP",
+    "aliases": [
+      "Automatic Data Processing"
+    ],
+    "ticker": "ADP · Nasdaq",
+    "hq": "Roseland NJ",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 124.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Lohnbuchhaltung und HR-Software – zahlt rund jedem sechsten US-Arbeitnehmer den Lohn aus.",
+    "facts": [
+      "Der monatliche ADP-Arbeitsmarktbericht bewegt die Märkte.",
+      "Wiederkehrende Gebühren plus Zinsen auf Kundengelder.",
+      "Erhöht die Dividende seit über 50 Jahren."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "stryker",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 94,
+    "name": "Stryker",
+    "aliases": [],
+    "ticker": "SYK · NYSE",
+    "hq": "Kalamazoo MI",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 124.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Medtech-Riese – künstliche Hüft- und Kniegelenke, OP-Roboter (Mako) und Spitalausrüstung.",
+    "facts": [
+      "Mako-Roboter für Gelenkersatz-Operationen.",
+      "Kaufte 2025 Inari Medical (Gefässmedizin).",
+      "1941 vom Chirurgen Homer Stryker gegründet."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "southerncopper",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 95,
+    "name": "Southern Copper",
+    "aliases": [],
+    "ticker": "SCCO · NYSE",
+    "hq": "Phoenix",
+    "country": "US",
+    "sector": "energy",
+    "marketCapUsdBn": 124.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Einer der grössten Kupferproduzenten – Minen in Peru und Mexiko, kontrolliert von Grupo México.",
+    "facts": [
+      "Hat die grössten Kupferreserven der Branche.",
+      "Kupfer ist ein KI- und Energiewende-Metall (Netze, Rechenzentren).",
+      "Grupo México hält rund 89 %."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "mckesson",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 96,
+    "name": "McKesson",
+    "aliases": [],
+    "ticker": "MCK · NYSE",
+    "hq": "Irving TX",
+    "country": "US",
+    "sector": "health",
+    "marketCapUsdBn": 124.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Pharma-Grosshändler der USA – beliefert Apotheken und Spitäler mit Medikamenten.",
+    "facts": [
+      "Umsatz über USD 350 Mrd. bei hauchdünner Marge.",
+      "Oligopol mit Cencora und Cardinal Health.",
+      "Gegründet 1833."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "prologis",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 97,
+    "name": "Prologis",
+    "aliases": [],
+    "ticker": "PLD · NYSE",
+    "hq": "San Francisco",
+    "country": "US",
+    "sector": "re",
+    "marketCapUsdBn": 123.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Besitzer von Logistik-Immobilien der Welt – Lagerhallen für Amazon & Co.",
+    "facts": [
+      "Rund 120 Mio. m² Lagerfläche in 20 Ländern.",
+      "Profitiert vom Online-Handel und baut zunehmend Rechenzentren.",
+      "Als REIT organisiert."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "wdc",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 98,
+    "name": "Western Digital",
+    "aliases": [],
+    "ticker": "WDC · Nasdaq",
+    "hq": "San Jose",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 120.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Festplatten-Hersteller – speichert die Datenberge der Cloud- und KI-Rechenzentren.",
+    "facts": [
+      "Spaltete 2025 das Flash-Geschäft als Sandisk ab.",
+      "Festplatten mit hoher Kapazität sind wegen KI-Daten knapp.",
+      "Duopol mit Seagate."
+    ],
+    "ai": {
+      "stations": [
+        "memory"
+      ],
+      "role": "Massenspeicher (Festplatten) für KI-Datenberge"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "cloudflare",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 99,
+    "name": "Cloudflare",
+    "aliases": [],
+    "ticker": "NET · NYSE",
+    "hq": "San Francisco",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 118.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Netzwerk zwischen Nutzern und Websites – Schutz vor Angriffen, schnellere Seiten, KI-Inferenz am Netzwerkrand.",
+    "facts": [
+      "Rund 20 % aller Websites laufen über Cloudflare.",
+      "Workers AI: KI-Modelle direkt im globalen Netzwerk.",
+      "Ein grosser Ausfall im November 2025 legte viele Websites lahm."
+    ],
+    "ai": {
+      "stations": [
+        "cloud",
+        "app"
+      ],
+      "role": "KI-Inferenz am Netzwerkrand (Edge) und Schutz vor KI-Crawlern"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "parker",
+    "deck": "us",
+    "group": "ranked",
+    "rank": 100,
+    "name": "Parker-Hannifin",
+    "aliases": [
+      "Parker"
+    ],
+    "ticker": "PH · NYSE",
+    "hq": "Cleveland",
+    "country": "US",
+    "sector": "ind",
+    "marketCapUsdBn": 117.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer für Antriebs- und Steuerungstechnik (Hydraulik, Pneumatik) – plus Luftfahrtkomponenten.",
+    "facts": [
+      "Unsichtbar, aber überall: Ventile, Pumpen, Dichtungen in Maschinen und Flugzeugen.",
+      "Kaufte 2022 Meggitt für das Luftfahrtgeschäft.",
+      "Erhöht die Dividende seit über 65 Jahren."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "openai",
+    "deck": "us",
+    "group": "private",
+    "rank": null,
+    "name": "OpenAI",
+    "aliases": [],
+    "ticker": "nicht kotiert",
+    "hq": "San Francisco",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": null,
+    "valuation": {
+      "usdBn": 1250,
+      "note": "Finanzierungsrunde November 2026 (erste Tranche; Runde noch offen)"
+    },
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Erfinder von ChatGPT – das wertvollste nicht börsenkotierte Unternehmen der Welt.",
+    "facts": [
+      "ChatGPT hat rund 900 Mio. wöchentliche Nutzer; dazu GPT-Modelle, Sora (Video) und Codex.",
+      "Bewertung USD 852 Mrd. nach der Rekordrunde im März 2026 (November 2026: USD 1.25 Bio.); vertraulicher IPO-Antrag seit Juni 2026.",
+      "Vom Non-Profit zur gewinnorientierten Struktur; CEO Sam Altman, Grossinvestoren Microsoft und SoftBank."
+    ],
+    "ai": {
+      "stations": [
+        "model"
+      ],
+      "role": "Frontier-KI-Modelle (GPT) + Consumer-App ChatGPT"
+    },
+    "mnemonic": "OpenAI = ChatGPT, wartet noch auf den IPO",
+    "sources": [
+      "openai",
+      "openai-1-25t",
+      "openai-verdict"
+    ]
+  },
+  {
+    "id": "databricks",
+    "deck": "us",
+    "group": "private",
+    "rank": null,
+    "name": "Databricks",
+    "aliases": [],
+    "ticker": "nicht kotiert",
+    "hq": "San Francisco",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": null,
+    "valuation": {
+      "usdBn": 190,
+      "note": "Finanzierungsrunde August 2026"
+    },
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Daten- und KI-Plattform für Firmen – speichert, verarbeitet und analysiert Unternehmensdaten («Lakehouse»).",
+    "facts": [
+      "Bewertung USD 190 Mrd. (Aug. 2026), Umsatz-Run-Rate über USD 7 Mrd. bei +80 %.",
+      "Entstand aus dem Apache-Spark-Projekt der UC Berkeley; CEO Ali Ghodsi.",
+      "Hauptkonkurrent: das börsenkotierte, kleinere Snowflake."
+    ],
+    "ai": {
+      "stations": [
+        "app"
+      ],
+      "role": "Datenplattform, auf der Firmen eigene KI-Anwendungen bauen"
+    },
+    "mnemonic": null,
+    "sources": [
+      "databricks"
+    ]
+  },
+  {
+    "id": "stripe",
+    "deck": "us",
+    "group": "private",
+    "rank": null,
+    "name": "Stripe",
+    "aliases": [],
+    "ticker": "nicht kotiert",
+    "hq": "San Francisco / Dublin",
+    "country": "US",
+    "sector": "fin",
+    "marketCapUsdBn": null,
+    "valuation": {
+      "usdBn": 159,
+      "note": "Aktienrückkauf/Tender Februar 2026"
+    },
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Zahlungsinfrastruktur fürs Internet – wickelt Online-Zahlungen für Millionen Firmen ab.",
+    "facts": [
+      "2025 liefen USD 1.9 Bio. Zahlungsvolumen über Stripe (+34 %).",
+      "Gegründet von den irischen Brüdern Patrick und John Collison.",
+      "Baut Zahlungen für KI-Agenten (mit OpenAI) und Stablecoins (Bridge)."
+    ],
+    "ai": null,
+    "mnemonic": "Stripe = die Kasse des Internets",
+    "sources": [
+      "stripe"
+    ]
+  },
+  {
+    "id": "waymo",
+    "deck": "us",
+    "group": "private",
+    "rank": null,
+    "name": "Waymo",
+    "aliases": [],
+    "ticker": "nicht kotiert (Alphabet-Mehrheit)",
+    "hq": "Mountain View",
+    "country": "US",
+    "sector": "auto",
+    "marketCapUsdBn": null,
+    "valuation": {
+      "usdBn": 126,
+      "note": "Finanzierungsrunde Februar 2026"
+    },
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Robotaxi-Marktführer – fährt ohne Fahrer in mehreren US-Städten; mehrheitlich im Besitz von Alphabet.",
+    "facts": [
+      "Über 400’000 bezahlte Fahrten pro Woche (Anfang 2026).",
+      "Runde über USD 16 Mrd. im Februar 2026 – Expansion u.a. nach London und Tokio.",
+      "Entstand 2009 als Googles Projekt für selbstfahrende Autos."
+    ],
+    "ai": {
+      "stations": [
+        "robot"
+      ],
+      "role": "Autonomes Fahren (Robotaxi)"
+    },
+    "mnemonic": null,
+    "sources": [
+      "waymo"
+    ]
+  },
+  {
+    "id": "anduril",
+    "deck": "us",
+    "group": "private",
+    "rank": null,
+    "name": "Anduril",
+    "aliases": [],
+    "ticker": "nicht kotiert",
+    "hq": "Costa Mesa",
+    "country": "US",
+    "sector": "ind",
+    "marketCapUsdBn": null,
+    "valuation": {
+      "usdBn": 61,
+      "note": "Series H, Mai 2026"
+    },
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Rüstungs-Startup für autonome Systeme – Drohnen, Abfangsysteme und die KI-Software Lattice.",
+    "facts": [
+      "2017 von Palmer Luckey (Erfinder von Oculus) gegründet.",
+      "Umsatz 2025 rund USD 2.2 Mrd. (verdoppelt).",
+      "Baut die Grossfabrik «Arsenal-1» in Ohio."
+    ],
+    "ai": {
+      "stations": [
+        "robot"
+      ],
+      "role": "Autonome Drohnen und KI-Kampfsoftware"
+    },
+    "mnemonic": null,
+    "sources": [
+      "anduril"
+    ]
+  },
+  {
+    "id": "ssi",
+    "deck": "us",
+    "group": "private",
+    "rank": null,
+    "name": "Safe Superintelligence",
+    "aliases": [
+      "SSI"
+    ],
+    "ticker": "nicht kotiert",
+    "hq": "Palo Alto / Tel Aviv",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": null,
+    "valuation": {
+      "usdBn": 32,
+      "note": "Finanzierungsrunde April 2025 (USD 2 Mrd., angeführt von Greenoaks)"
+    },
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "KI-Labor von OpenAI-Mitgründer Ilya Sutskever – kennt nur ein Ziel: sichere Superintelligenz.",
+    "facts": [
+      "Bisher kein Produkt und kein Umsatz – trotzdem rund USD 32 Mrd. wert.",
+      "Nvidia ist seit 2025 beteiligt; im Juli 2026 kam eine Langfrist-Partnerschaft für Rechenleistung dazu.",
+      "Standorte: Palo Alto und Tel Aviv."
+    ],
+    "ai": {
+      "stations": [
+        "model"
+      ],
+      "role": "Grundlagenforschung an Superintelligenz"
+    },
+    "mnemonic": null,
+    "sources": [
+      "ssi",
+      "ssi-round-2025",
+      "ssi-nvidia"
+    ]
+  },
+  {
+    "id": "sandisk",
+    "deck": "us",
+    "group": "aiBonus",
+    "rank": null,
+    "name": "Sandisk",
+    "aliases": [],
+    "ticker": "SNDK · Nasdaq",
+    "hq": "Milpitas CA",
+    "country": "US",
+    "sector": "semi",
+    "marketCapUsdBn": 102.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Flash-Speicher (NAND) und SSDs – 2025 von Western Digital abgespalten.",
+    "facts": [
+      "KI-Rechenzentren brauchen schnelle SSDs – Preisboom bei Flash.",
+      "Fertigt zusammen mit Kioxia in Japan.",
+      "Die Aktie vervielfachte sich nach der Abspaltung."
+    ],
+    "ai": {
+      "stations": [
+        "memory"
+      ],
+      "role": "NAND-Flash und SSDs für KI-Daten"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "cadence",
+    "deck": "us",
+    "group": "aiBonus",
+    "rank": null,
+    "name": "Cadence Design Systems",
+    "aliases": [
+      "Cadence"
+    ],
+    "ticker": "CDNS · Nasdaq",
+    "hq": "San Jose",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 84.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Software, mit der Chips entworfen werden (EDA) – ohne Cadence und Synopsys kein Nvidia-Chip.",
+    "facts": [
+      "Duopol mit Synopsys bei Chipdesign-Software.",
+      "Baut auch Hardware zur Chip-Simulation (Palladium) für Nvidia & Co.",
+      "Verdient an jedem neuen KI-Chip-Design mit."
+    ],
+    "ai": {
+      "stations": [
+        "eda"
+      ],
+      "role": "EDA-Software für das Chipdesign"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "synopsys",
+    "deck": "us",
+    "group": "aiBonus",
+    "rank": null,
+    "name": "Synopsys",
+    "aliases": [],
+    "ticker": "SNPS · Nasdaq",
+    "hq": "Sunnyvale",
+    "country": "US",
+    "sector": "tech",
+    "marketCapUsdBn": 81.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Anbieter von Chipdesign-Software (EDA) und fertigen Chip-Bausteinen (IP).",
+    "facts": [
+      "Kaufte 2025 den Simulationsspezialisten Ansys für rund USD 35 Mrd.",
+      "Nvidia investierte 2025 USD 2 Mrd.",
+      "Mit Cadence ein Duopol – Engpass-Software der Chipindustrie."
+    ],
+    "ai": {
+      "stations": [
+        "eda"
+      ],
+      "role": "EDA-Software + Chip-Bausteine (IP)"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "constellation",
+    "deck": "us",
+    "group": "aiBonus",
+    "rank": null,
+    "name": "Constellation Energy",
+    "aliases": [
+      "Constellation"
+    ],
+    "ticker": "CEG · Nasdaq",
+    "hq": "Baltimore",
+    "country": "US",
+    "sector": "re",
+    "marketCapUsdBn": 84.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Betreiber von Atomkraftwerken in den USA – verkauft CO₂-freien Strom an Tech-Riesen.",
+    "facts": [
+      "Fährt für Microsoft einen Reaktor in Three Mile Island wieder hoch.",
+      "Kaufte den Gaskraftwerksbetreiber Calpine (Deal 2025).",
+      "2022 von Exelon abgespalten."
+    ],
+    "ai": {
+      "stations": [
+        "power"
+      ],
+      "role": "Atomstrom für KI-Rechenzentren (Microsoft, Meta)"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "tsmc",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 1,
+    "name": "TSMC",
+    "aliases": [
+      "Taiwan Semiconductor"
+    ],
+    "ticker": "2330 · Taiwan / TSM · NYSE",
+    "hq": "Hsinchu",
+    "country": "TW",
+    "sector": "semi",
+    "marketCapUsdBn": 1832,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Auftragsfertiger für Chips – produziert für Apple, Nvidia, AMD, Broadcom und fast alle anderen.",
+    "facts": [
+      "Rund 90 % der modernsten Chips (3 nm, 2 nm) kommen aus TSMC-Fabriken.",
+      "Ohne TSMC keine Nvidia-GPU – darum spricht man vom «Silizium-Schild» Taiwans.",
+      "Baut Fabriken in Arizona, Japan und Dresden."
+    ],
+    "ai": {
+      "stations": [
+        "foundry"
+      ],
+      "role": "Foundry – fertigt die KI-Chips für Nvidia & Co."
+    },
+    "mnemonic": "TSMC = die Fabrik der KI-Welt",
+    "sources": []
+  },
+  {
+    "id": "aramco",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 2,
+    "name": "Saudi Aramco",
+    "aliases": [
+      "Aramco"
+    ],
+    "ticker": "2222 · Tadawul",
+    "hq": "Dhahran",
+    "country": "SA",
+    "sector": "energy",
+    "marketCapUsdBn": 1718,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Staatlicher Ölkonzern Saudi-Arabiens – grösster Ölproduzent und eines der profitabelsten Unternehmen der Welt.",
+    "facts": [
+      "Fördert rund ein Zehntel des Weltöls.",
+      "Der Staat hält über 80 %, der Staatsfonds PIF weitere Anteile.",
+      "IPO 2019: damals der grösste Börsengang aller Zeiten (USD 25.6 Mrd.)."
+    ],
+    "ai": null,
+    "mnemonic": "Aramco = Öl-Weltmacht an der Börse",
+    "sources": []
+  },
+  {
+    "id": "samsung",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 3,
+    "name": "Samsung Electronics",
+    "aliases": [
+      "Samsung"
+    ],
+    "ticker": "005930 · KRX",
+    "hq": "Suwon",
+    "country": "KR",
+    "sector": "semi",
+    "marketCapUsdBn": 940,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Südkoreas Technologieriese – Speicherchips, Smartphones (Galaxy), Fernseher und Chip-Auftragsfertigung.",
+    "facts": [
+      "Grösster Speicherchiphersteller (DRAM, NAND) – liefert auch HBM für KI-Chips.",
+      "Im Mai 2026 erstmals über USD 1 Bio. Börsenwert.",
+      "Herzstück des Samsung-Konglomerats der Familie Lee."
+    ],
+    "ai": {
+      "stations": [
+        "memory",
+        "foundry"
+      ],
+      "role": "HBM/DRAM-Speicher + Foundry + Smartphones"
+    },
+    "mnemonic": "Samsung = Speicher, Galaxy und TVs",
+    "sources": []
+  },
+  {
+    "id": "skhynix",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 4,
+    "name": "SK Hynix",
+    "aliases": [
+      "Hynix"
+    ],
+    "ticker": "000660 · KRX",
+    "hq": "Icheon",
+    "country": "KR",
+    "sector": "semi",
+    "marketCapUsdBn": 656.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer bei High Bandwidth Memory (HBM) – dem Speicher, der direkt neben Nvidias KI-GPUs sitzt.",
+    "facts": [
+      "Hauptlieferant von HBM für Nvidia – Koreas grosser KI-Gewinner.",
+      "Gehört zur SK Group, einem der grössten Konglomerate Koreas.",
+      "Überholte 2025 Samsung beim DRAM-Umsatz."
+    ],
+    "ai": {
+      "stations": [
+        "memory"
+      ],
+      "role": "HBM-Speicher Nr. 1 (Hauptlieferant von Nvidia)"
+    },
+    "mnemonic": "SK Hynix = HBM-König",
+    "sources": []
+  },
+  {
+    "id": "asml",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 5,
+    "name": "ASML",
+    "aliases": [],
+    "ticker": "ASML · Amsterdam/Nasdaq",
+    "hq": "Veldhoven",
+    "country": "NL",
+    "sector": "semi",
+    "marketCapUsdBn": 511,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Einziger Hersteller von EUV-Lithografiemaschinen – ohne ASML keine modernen Chips.",
+    "facts": [
+      "Eine EUV-Maschine kostet um die USD 200 Mio., die neue High-NA-Version deutlich mehr.",
+      "Monopol bei EUV; Lieferungen nach China sind beschränkt.",
+      "Grossaktionär des französischen KI-Labors Mistral (seit 2025)."
+    ],
+    "ai": {
+      "stations": [
+        "equip"
+      ],
+      "role": "Lithografie-Monopol (EUV) – «belichtet» die Schaltkreise auf den Wafer"
+    },
+    "mnemonic": "ASML = das Nadelöhr der Chipwelt",
+    "sources": []
+  },
+  {
+    "id": "icbc",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 6,
+    "name": "ICBC",
+    "aliases": [
+      "Industrial and Commercial Bank"
+    ],
+    "ticker": "1398 · HKEX / 601398 · Shanghai",
+    "hq": "Peking",
+    "country": "CN",
+    "sector": "fin",
+    "marketCapUsdBn": 447,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Bank der Welt nach Bilanzsumme (rund USD 7.6 Bio., Ende 2025) – staatlich kontrolliert.",
+    "facts": [
+      "Industrial and Commercial Bank of China: Firmen- und Privatkunden.",
+      "Riesig, aber tief bewertet (Kurs-Buchwert-Verhältnis unter 1).",
+      "Teil der «Big Four»."
+    ],
+    "ai": null,
+    "mnemonic": "ICBC = grösste Bilanz der Welt",
+    "sources": [
+      "ah-a-icbc",
+      "ah-h-icbc",
+      "ah-icbc-shares",
+      "ah-icbc-abc-placement",
+      "ah-fx-cfets",
+      "sp-banks-2026"
+    ]
+  },
+  {
+    "id": "cxmt",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 7,
+    "name": "CXMT",
+    "aliases": [
+      "ChangXin Memory",
+      "ChangXin"
+    ],
+    "ticker": "688825 · Shanghai STAR",
+    "hq": "Hefei",
+    "country": "CN",
+    "sector": "semi",
+    "marketCapUsdBn": 424.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": "IPO Juli 2026",
+    "listingNote": null,
+    "summary": "Chinas grösster DRAM-Speicherhersteller – Börsengang im Juli 2026, am ersten Tag die wertvollste Aktie an Chinas Festlandbörsen.",
+    "facts": [
+      "Der Kurs stieg am ersten Handelstag um rund 470 %.",
+      "Weltweit Nr. 4 bei DRAM; bei HBM noch im Rückstand.",
+      "Staatlich unterstützt, aber ohne Zugang zu EUV-Maschinen (Sanktionen)."
+    ],
+    "ai": {
+      "stations": [
+        "memory"
+      ],
+      "role": "DRAM-Speicher – Chinas Antwort auf Samsung, SK Hynix und Micron"
+    },
+    "mnemonic": null,
+    "sources": [
+      "cxmt-ipo"
+    ]
+  },
+  {
+    "id": "tencent",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 8,
+    "name": "Tencent",
+    "aliases": [],
+    "ticker": "0700 · HKEX",
+    "hq": "Shenzhen",
+    "country": "CN",
+    "sector": "tech",
+    "marketCapUsdBn": 409.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chinas Internet-Riese – WeChat (Super-App), weltgrösster Gaming-Konzern, Cloud und Bezahldienste.",
+    "facts": [
+      "WeChat/Weixin: über 1.3 Mrd. Nutzer – Chatten, Bezahlen, Mini-Apps.",
+      "Besitzt oder hält Anteile an Riot Games, Supercell und Epic Games (Fortnite).",
+      "Eigene KI-Modelle (Hunyuan) und KI-Assistent Yuanbao."
+    ],
+    "ai": {
+      "stations": [
+        "model",
+        "cloud"
+      ],
+      "role": "KI-Modelle (Hunyuan) und Cloud in China"
+    },
+    "mnemonic": "Tencent = WeChat + Games",
+    "sources": []
+  },
+  {
+    "id": "abc",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 9,
+    "name": "Agricultural Bank of China",
+    "aliases": [
+      "Agricultural Bank"
+    ],
+    "ticker": "601288 · Shanghai",
+    "hq": "Peking",
+    "country": "CN",
+    "sector": "fin",
+    "marketCapUsdBn": 391.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Staatliche Grossbank mit Fokus auf ländliche Regionen und Landwirtschaft – eine der «Big Four».",
+    "facts": [
+      "Eines der grössten Filialnetze Chinas.",
+      "IPO 2010: damals der grösste Börsengang der Welt (rund USD 22 Mrd.).",
+      "Mehrheitlich im Besitz des chinesischen Staates."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": [
+      "ah-a-abc",
+      "ah-h-abc",
+      "ah-abc-shares",
+      "ah-icbc-abc-placement",
+      "ah-fx-cfets"
+    ]
+  },
+  {
+    "id": "ccb",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 10,
+    "name": "China Construction Bank",
+    "aliases": [
+      "CCB"
+    ],
+    "ticker": "601939 · Shanghai / 0939 · HK",
+    "hq": "Peking",
+    "country": "CN",
+    "sector": "fin",
+    "marketCapUsdBn": 351.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Drittgrösste Bank der Welt nach Bilanzsumme (nach ICBC und ABC) – staatlich kontrolliert, stark bei Hypotheken und Infrastrukturkrediten.",
+    "facts": [
+      "Eine der «Big Four» der chinesischen Staatsbanken.",
+      "Finanziert Infrastruktur und Wohnungsbau.",
+      "Mehrheitseigner ist der Staatsfonds Central Huijin."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": [
+      "ah-a-abc",
+      "ah-h-ccb",
+      "ah-ccb-shares-1",
+      "ah-ccb-shares-2",
+      "ah-fx-cfets",
+      "sp-banks-2026"
+    ]
+  },
+  {
+    "id": "boc",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 11,
+    "name": "Bank of China",
+    "aliases": [],
+    "ticker": "601988 · Shanghai",
+    "hq": "Peking",
+    "country": "CN",
+    "sector": "fin",
+    "marketCapUsdBn": 324.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chinas internationalste Staatsbank – Devisen, Handelsfinanzierung und Auslandsgeschäft.",
+    "facts": [
+      "Eine der «Big Four» und die älteste Bank Chinas (1912).",
+      "Gibt in Hongkong eigene Banknoten aus.",
+      "Stark in Hongkong und Macau."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": [
+      "ah-a-abc",
+      "ah-h-boc",
+      "ah-boc-shares-1",
+      "ah-boc-shares-2",
+      "ah-fx-cfets"
+    ]
+  },
+  {
+    "id": "astrazeneca",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 12,
+    "name": "AstraZeneca",
+    "aliases": [],
+    "ticker": "AZN · London/NYSE",
+    "hq": "Cambridge",
+    "country": "GB",
+    "sector": "health",
+    "marketCapUsdBn": 284.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Britisch-schwedischer Pharmakonzern – Krebs (Tagrisso, Enhertu), Herz und Niere (Farxiga), seltene Krankheiten.",
+    "facts": [
+      "Gehört mit HSBC zu den zwei wertvollsten Firmen an der Londoner Börse.",
+      "Entwickelte mit der Universität Oxford einen Covid-Impfstoff.",
+      "Seit 2026 auch direkt an der NYSE kotiert."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "hsbc",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 13,
+    "name": "HSBC",
+    "aliases": [],
+    "ticker": "HSBA · London / 0005 · HK",
+    "hq": "London",
+    "country": "GB",
+    "sector": "fin",
+    "marketCapUsdBn": 284.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Bank Europas – Wurzeln in Hongkong und Shanghai, verdient den Grossteil in Asien.",
+    "facts": [
+      "Name: Hongkong and Shanghai Banking Corporation (gegründet 1865).",
+      "Wichtiger Wealth Manager in Asien – Konkurrent der UBS.",
+      "Übernimmt die restlichen Anteile an der Hang Seng Bank (2025 angekündigt)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "moutai",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 14,
+    "name": "Kweichow Moutai",
+    "aliases": [
+      "Moutai"
+    ],
+    "ticker": "600519 · Shanghai",
+    "hq": "Guizhou",
+    "country": "CN",
+    "sector": "cons",
+    "marketCapUsdBn": 275.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chinas Luxus-Schnaps (Baijiu) – Moutai ist Statussymbol bei Banketten und Geschenken.",
+    "facts": [
+      "Nettomarge von rund 50 % dank Kultstatus.",
+      "Lange die wertvollste Aktie Chinas.",
+      "Staatlich kontrolliert (Provinz Guizhou)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "shell",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 15,
+    "name": "Shell",
+    "aliases": [],
+    "ticker": "SHEL · London",
+    "hq": "London",
+    "country": "GB",
+    "sector": "energy",
+    "marketCapUsdBn": 268.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster europäischer Öl- und Gaskonzern – weltweit führend im Flüssiggashandel (LNG).",
+    "facts": [
+      "Verlegte 2022 den Hauptsitz von Den Haag nach London.",
+      "Grösster LNG-Händler der Welt.",
+      "Tankstellennetz in über 70 Ländern."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "rbc",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 16,
+    "name": "Royal Bank of Canada",
+    "aliases": [
+      "RBC"
+    ],
+    "ticker": "RY · Toronto/NYSE",
+    "hq": "Toronto",
+    "country": "CA",
+    "sector": "fin",
+    "marketCapUsdBn": 262.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Bank Kanadas – Privatkunden, Wealth Management und Kapitalmarktgeschäft.",
+    "facts": [
+      "Kaufte 2024 HSBC Kanada.",
+      "Grosser Vermögensverwalter, auch in den USA (RBC Wealth Management).",
+      "Kanadas Banken gelten als sehr stabiles Oligopol."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "loreal",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 17,
+    "name": "L'Oréal",
+    "aliases": [],
+    "ticker": "OR · Paris",
+    "hq": "Clichy",
+    "country": "FR",
+    "sector": "cons",
+    "marketCapUsdBn": 259.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Kosmetikkonzern der Welt – von Garnier und Maybelline bis Lancôme und Kérastase.",
+    "facts": [
+      "Rund 40 globale Marken, vom Luxus bis zur Drogerie.",
+      "Die Familie Bettencourt-Meyers hält rund ein Drittel, Nestlé rund 20 %.",
+      "Kaufte 2025 die Beauty-Sparte von Kering (u.a. Creed)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "toyota",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 18,
+    "name": "Toyota",
+    "aliases": [],
+    "ticker": "7203 · Tokio / TM · NYSE",
+    "hq": "Toyota City",
+    "country": "JP",
+    "sector": "auto",
+    "marketCapUsdBn": 252.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Autohersteller der Welt nach Stückzahl (über 10 Mio. Autos pro Jahr) – Pionier des Hybrids.",
+    "facts": [
+      "Marken: Toyota, Lexus, Daihatsu, Hino.",
+      "Setzt auf Hybrid statt nur Elektro – das zahlte sich aus.",
+      "Erfinder des «Toyota-Produktionssystems» (Lean, Just-in-Time)."
+    ],
+    "ai": null,
+    "mnemonic": "Toyota = Stückzahl-Weltmeister",
+    "sources": []
+  },
+  {
+    "id": "sap",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 19,
+    "name": "SAP",
+    "aliases": [],
+    "ticker": "SAP · Xetra/NYSE",
+    "hq": "Walldorf",
+    "country": "DE",
+    "sector": "tech",
+    "marketCapUsdBn": 246.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Europas grösster Softwarekonzern – ERP-Software, mit der Konzerne Finanzen, Lager und Personal steuern.",
+    "facts": [
+      "Kunden sind die meisten Grosskonzerne der Welt.",
+      "Umbau zur Cloud («RISE with SAP») und KI-Assistent Joule.",
+      "1972 von fünf ehemaligen IBM-Mitarbeitern gegründet."
+    ],
+    "ai": {
+      "stations": [
+        "app"
+      ],
+      "role": "KI-Agenten in Unternehmenssoftware (Joule)"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "linde",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 20,
+    "name": "Linde",
+    "aliases": [],
+    "ticker": "LIN · NYSE",
+    "hq": "Woking",
+    "country": "GB",
+    "sector": "ind",
+    "marketCapUsdBn": 244.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": "Sitz UK, Börse New York",
+    "summary": "Weltgrösster Industriegase-Konzern – Sauerstoff, Stickstoff, Wasserstoff, Helium für Industrie und Spitäler.",
+    "facts": [
+      "Entstand 2018 aus Linde (Deutschland) und Praxair (USA).",
+      "Langfristige Lieferverträge sorgen für sehr stabile Gewinne.",
+      "Liefert auch Spezialgase an Chipfabriken."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "mufg",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 21,
+    "name": "Mitsubishi UFJ",
+    "aliases": [
+      "MUFG",
+      "Mitsubishi UFJ Financial"
+    ],
+    "ticker": "8306 · Tokio",
+    "hq": "Tokio",
+    "country": "JP",
+    "sector": "fin",
+    "marketCapUsdBn": 225.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Bank Japans – Mitsubishi UFJ Financial Group, hält auch über 20 % an Morgan Stanley.",
+    "facts": [
+      "Profitiert vom Ende der japanischen Negativzinsen.",
+      "Beteiligung an Morgan Stanley seit der Finanzkrise 2008.",
+      "Teil des Mitsubishi-Firmennetzwerks."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "petrochina",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 22,
+    "name": "PetroChina",
+    "aliases": [],
+    "ticker": "0857 · HK / 601857 · Shanghai",
+    "hq": "Peking",
+    "country": "CN",
+    "sector": "energy",
+    "marketCapUsdBn": 225,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chinas grösster Öl- und Gasproduzent – der Börsenarm des Staatskonzerns CNPC.",
+    "facts": [
+      "Förderung, Raffinerien, Pipelines und Tankstellen in China.",
+      "War 2007 kurzzeitig die erste Firma mit USD 1 Bio. Börsenwert.",
+      "Staatlich kontrolliert."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "alibaba",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 23,
+    "name": "Alibaba",
+    "aliases": [],
+    "ticker": "BABA · NYSE / 9988 · HK",
+    "hq": "Hangzhou",
+    "country": "CN",
+    "sector": "tech",
+    "marketCapUsdBn": 223.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chinas E-Commerce-Gigant (Taobao, Tmall) – plus grösster Cloudanbieter Chinas und die Qwen-KI-Modelle.",
+    "facts": [
+      "Qwen gehört zu den meistgenutzten Open-Source-KI-Modellen der Welt.",
+      "Steckt über RMB 380 Mrd. in KI-Infrastruktur (Dreijahresplan ab 2025).",
+      "Gründer Jack Ma; Alibaba hält rund ein Drittel an Ant Group."
+    ],
+    "ai": {
+      "stations": [
+        "cloud",
+        "model"
+      ],
+      "role": "Cloud (Alibaba Cloud) + KI-Modelle (Qwen)"
+    },
+    "mnemonic": "Alibaba = Chinas Amazon + Qwen",
+    "sources": []
+  },
+  {
+    "id": "chinamobile",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 24,
+    "name": "China Mobile",
+    "aliases": [],
+    "ticker": "0941 · HK",
+    "hq": "Peking",
+    "country": "CN",
+    "sector": "telco",
+    "marketCapUsdBn": 214.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Mobilfunkanbieter der Welt – rund 1 Mrd. Kunden.",
+    "facts": [
+      "Staatlich kontrolliert.",
+      "Baut massiv 5G-Netze und Rechenzentren in China.",
+      "Sehr hohe Dividendenausschüttung."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "siemens",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 25,
+    "name": "Siemens",
+    "aliases": [],
+    "ticker": "SIE · Xetra",
+    "hq": "München",
+    "country": "DE",
+    "sector": "ind",
+    "marketCapUsdBn": 212.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Deutscher Technologiekonzern – Fabrikautomation, Gebäudetechnik, Bahntechnik und Industrie-Software.",
+    "facts": [
+      "Digital Industries: Steuerungen (Simatic) und Software, 2025 ergänzt durch Altair.",
+      "Reduziert die Beteiligung an Siemens Healthineers.",
+      "Siemens Energy ist eine separat kotierte Ex-Tochter."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "lvmh",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 26,
+    "name": "LVMH",
+    "aliases": [
+      "Louis Vuitton"
+    ],
+    "ticker": "MC · Paris",
+    "hq": "Paris",
+    "country": "FR",
+    "sector": "cons",
+    "marketCapUsdBn": 212.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Luxuskonzern der Welt – Louis Vuitton, Dior, Moët & Chandon, Hennessy, Tiffany, Sephora.",
+    "facts": [
+      "Rund 75 Häuser in Mode, Schmuck, Uhren (TAG Heuer, Hublot, Zenith), Wein und Spirituosen.",
+      "Kontrolliert von Bernard Arnault und Familie.",
+      "Die Luxusflaute 2024–26 hat den Börsenwert stark gedrückt."
+    ],
+    "ai": null,
+    "mnemonic": "LVMH = Louis Vuitton Moët Hennessy",
+    "sources": []
+  },
+  {
+    "id": "reliance",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 27,
+    "name": "Reliance Industries",
+    "aliases": [
+      "Reliance"
+    ],
+    "ticker": "RELIANCE · NSE",
+    "hq": "Mumbai",
+    "country": "IN",
+    "sector": "energy",
+    "marketCapUsdBn": 202.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Indiens grösster Konzern – Raffinerien, Telekom (Jio) und Detailhandel; geführt von Mukesh Ambani.",
+    "facts": [
+      "Betreibt in Jamnagar die grösste Raffinerie der Welt.",
+      "Die Telekomtochter Jio Platforms ging 2026 separat an die Börse.",
+      "Mukesh Ambani gehört zu den reichsten Menschen Asiens."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "inditex",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 28,
+    "name": "Inditex",
+    "aliases": [],
+    "ticker": "ITX · Madrid",
+    "hq": "Arteixo",
+    "country": "ES",
+    "sector": "cons",
+    "marketCapUsdBn": 197.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Modehändler der Welt – Zara, Massimo Dutti, Pull&Bear, Bershka, Stradivarius.",
+    "facts": [
+      "Fast-Fashion-Pionier: neue Kollektionen in wenigen Wochen.",
+      "Gründer Amancio Ortega hält rund 59 % und gehört zu den reichsten Europäern.",
+      "Produziert viel in der Nähe: Spanien, Portugal, Marokko, Türkei."
+    ],
+    "ai": null,
+    "mnemonic": "Inditex = Zara",
+    "sources": []
+  },
+  {
+    "id": "mediatek",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 29,
+    "name": "MediaTek",
+    "aliases": [],
+    "ticker": "2454 · Taiwan",
+    "hq": "Hsinchu",
+    "country": "TW",
+    "sector": "semi",
+    "marketCapUsdBn": 193.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Taiwanischer Chipdesigner – Smartphone-Prozessoren (Dimensity) und massgeschneiderte KI-Chips für Google.",
+    "facts": [
+      "Grösster Smartphone-Chip-Anbieter nach Stückzahl.",
+      "Entwickelt mit Google TPU-Varianten (ASIC-Geschäft).",
+      "Hat keine eigenen Fabriken – lässt bei TSMC fertigen."
+    ],
+    "ai": {
+      "stations": [
+        "chip"
+      ],
+      "role": "Chipdesign: Smartphone-Chips + Custom-KI-ASICs (TPU-Partner)"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "td",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 30,
+    "name": "Toronto-Dominion Bank",
+    "aliases": [
+      "TD Bank",
+      "TD"
+    ],
+    "ticker": "TD · Toronto/NYSE",
+    "hq": "Toronto",
+    "country": "CA",
+    "sector": "fin",
+    "marketCapUsdBn": 190.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Zweitgrösste Bank Kanadas – mit grossem US-Filialnetz an der Ostküste.",
+    "facts": [
+      "US-Geldwäsche-Skandal: 2024 Rekordbusse und Wachstumsdeckel in den USA.",
+      "Verkaufte 2025 ihre Beteiligung an Charles Schwab.",
+      "Stark im kanadischen Privatkundengeschäft."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "allianz",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 31,
+    "name": "Allianz",
+    "aliases": [],
+    "ticker": "ALV · Xetra",
+    "hq": "München",
+    "country": "DE",
+    "sector": "fin",
+    "marketCapUsdBn": 190.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Versicherer Europas – plus die Vermögensverwalter PIMCO und Allianz Global Investors.",
+    "facts": [
+      "Sach-, Lebens- und Krankenversicherung in rund 70 Ländern.",
+      "PIMCO ist einer der grössten Anleihen-Manager der Welt.",
+      "Hohe, verlässliche Dividende."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "ihc",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 32,
+    "name": "International Holding Company",
+    "aliases": [
+      "IHC"
+    ],
+    "ticker": "IHC · Abu Dhabi",
+    "hq": "Abu Dhabi",
+    "country": "AE",
+    "sector": "fin",
+    "marketCapUsdBn": 189.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Abu Dhabis Mega-Holding – Beteiligungen von Immobilien über Gesundheit bis KI; Präsident ist Scheich Tahnoon.",
+    "facts": [
+      "Einer der wertvollsten Konzerne im Nahen Osten.",
+      "Gehört zum Machtzentrum um Tahnoon bin Zayed (auch an der Spitze von ADIA, G42 und MGX).",
+      "Sehr kleiner Streubesitz, extrem hohe Bewertung."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "cba",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 33,
+    "name": "Commonwealth Bank",
+    "aliases": [
+      "CBA"
+    ],
+    "ticker": "CBA · ASX",
+    "hq": "Sydney",
+    "country": "AU",
+    "sector": "fin",
+    "marketCapUsdBn": 188.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Bank Australiens – eine der teuersten Bankaktien der Welt (sehr hohe Bewertung).",
+    "facts": [
+      "Dominiert Hypotheken und Privatkonten in Australien.",
+      "Starke Banking-App.",
+      "Australiens Pensionskassen (Superannuation) halten viel CBA."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "total",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 34,
+    "name": "TotalEnergies",
+    "aliases": [
+      "Total"
+    ],
+    "ticker": "TTE · Paris/NYSE",
+    "hq": "Courbevoie",
+    "country": "FR",
+    "sector": "energy",
+    "marketCapUsdBn": 188,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Französischer Öl- und Gaskonzern – grosser LNG-Player, investiert stark in Strom und Erneuerbare.",
+    "facts": [
+      "Einer der grössten LNG-Anbieter der Welt.",
+      "Tankstellen in Europa und Afrika.",
+      "Seit 2025 auch mit Aktien an der NYSE."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "bhp",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 35,
+    "name": "BHP",
+    "aliases": [],
+    "ticker": "BHP · ASX/NYSE",
+    "hq": "Melbourne",
+    "country": "AU",
+    "sector": "energy",
+    "marketCapUsdBn": 187.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Bergbaukonzern der Welt – Eisenerz, Kupfer und Kali (Dünger).",
+    "facts": [
+      "Eisenerz aus Westaustralien geht vor allem nach China.",
+      "Kupfer als Zukunftsmetall (Mine Escondida in Chile).",
+      "Wollte 2024 vergeblich Anglo American kaufen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "arm",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 36,
+    "name": "Arm Holdings",
+    "aliases": [
+      "Arm"
+    ],
+    "ticker": "ARM · Nasdaq",
+    "hq": "Cambridge",
+    "country": "GB",
+    "sector": "semi",
+    "marketCapUsdBn": 183.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Entwirft die Chip-Architektur in fast allen Smartphones – und lizenziert sie an Apple, Qualcomm, Nvidia & Co.",
+    "facts": [
+      "Verdient an Lizenzen und an Gebühren pro verkauftem Chip.",
+      "Arm-CPUs stecken auch in Nvidias Grace und in Cloud-Chips wie AWS Graviton.",
+      "SoftBank besitzt rund 90 %; Börsengang 2023 an der Nasdaq."
+    ],
+    "ai": {
+      "stations": [
+        "eda",
+        "chip"
+      ],
+      "role": "CPU-Architektur und Chip-Baupläne (IP)"
+    },
+    "mnemonic": "Arm = der Bauplan, nicht der Chip",
+    "sources": []
+  },
+  {
+    "id": "novo",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 37,
+    "name": "Novo Nordisk",
+    "aliases": [
+      "Novo"
+    ],
+    "ticker": "NOVO B · Kopenhagen",
+    "hq": "Bagsværd",
+    "country": "DK",
+    "sector": "health",
+    "marketCapUsdBn": 181.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Dänischer Diabetes- und Abnehmmittel-Pionier (Ozempic, Wegovy) – 2024 noch wertvollste Firma Europas.",
+    "facts": [
+      "Verlor 2025/26 massiv an Wert: Konkurrenz durch Eli Lilly, Preisdruck, Nachahmer.",
+      "Kontrolliert von der Novo Nordisk Foundation (Stiftung).",
+      "Bringt Wegovy als Pille auf den Markt."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "shopify",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 38,
+    "name": "Shopify",
+    "aliases": [],
+    "ticker": "SHOP · Nasdaq/TSX",
+    "hq": "Ottawa",
+    "country": "CA",
+    "sector": "tech",
+    "marketCapUsdBn": 176.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Kanadische E-Commerce-Plattform – Millionen Händler bauen damit ihren Online-Shop.",
+    "facts": [
+      "Zeitweise wertvollstes Unternehmen Kanadas.",
+      "Verdient an Abos und an der Zahlungsabwicklung (Shopify Payments).",
+      "Setzt stark auf KI-Shopping und Einkauf durch KI-Agenten."
+    ],
+    "ai": {
+      "stations": [
+        "app"
+      ],
+      "role": "E-Commerce für KI-Shopping-Agenten"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "santander",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 39,
+    "name": "Santander",
+    "aliases": [],
+    "ticker": "SAN · Madrid",
+    "hq": "Madrid",
+    "country": "ES",
+    "sector": "fin",
+    "marketCapUsdBn": 170.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösste Bank Spaniens und der Eurozone – stark in Lateinamerika, Grossbritannien und den USA.",
+    "facts": [
+      "Kaufte 2025 die britische TSB.",
+      "Die Familie Botín führt die Bank seit Generationen.",
+      "Grosser Konsumkredit-Anbieter in Europa."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "iberdrola",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 40,
+    "name": "Iberdrola",
+    "aliases": [],
+    "ticker": "IBE · Madrid",
+    "hq": "Bilbao",
+    "country": "ES",
+    "sector": "re",
+    "marketCapUsdBn": 169.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Stromkonzern Europas nach Börsenwert – führend bei Windkraft und Stromnetzen.",
+    "facts": [
+      "Netze in Spanien, Grossbritannien (ScottishPower), den USA (Avangrid) und Brasilien.",
+      "Investiert Milliarden in Stromnetze – Nachfrage durch E-Autos und Rechenzentren.",
+      "Hauptsitz in Bilbao."
+    ],
+    "ai": {
+      "stations": [
+        "power"
+      ],
+      "role": "Stromnetze und erneuerbarer Strom, auch für Rechenzentren"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "cmb",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 41,
+    "name": "China Merchants Bank",
+    "aliases": [
+      "Merchants Bank"
+    ],
+    "ticker": "3968 · HK",
+    "hq": "Shenzhen",
+    "country": "CN",
+    "sector": "fin",
+    "marketCapUsdBn": 166.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chinas beste Retail- und Wealth-Management-Bank – beliebt bei der wohlhabenden Mittelschicht.",
+    "facts": [
+      "Marktführer bei Kreditkarten und Private Banking in China.",
+      "Nicht Teil der «Big Four», aber profitabler.",
+      "Sitz in Shenzhen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "airbus",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 42,
+    "name": "Airbus",
+    "aliases": [],
+    "ticker": "AIR · Paris",
+    "hq": "Leiden / Toulouse",
+    "country": "NL",
+    "sector": "ind",
+    "marketCapUsdBn": 166.3,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Flugzeugbauer der Welt vor Boeing – A320neo, A350; dazu Helikopter, Rüstung, Raumfahrt.",
+    "facts": [
+      "Auftragsbestand für über 8000 Flugzeuge – rund zehn Jahre Produktion.",
+      "1970 als europäisches Konsortium gegründet.",
+      "Endmontage u.a. in Toulouse, Hamburg, Tianjin und Mobile (USA)."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "sony",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 43,
+    "name": "Sony",
+    "aliases": [],
+    "ticker": "6758 · Tokio / SONY · NYSE",
+    "hq": "Tokio",
+    "country": "JP",
+    "sector": "telco",
+    "marketCapUsdBn": 162.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Japanischer Unterhaltungs- und Technikkonzern – PlayStation, Musik, Filme und Bildsensoren.",
+    "facts": [
+      "Grösster Hersteller von Kamera-Bildsensoren (z.B. für iPhones).",
+      "PlayStation und Sony Music sind die grössten Gewinnbringer.",
+      "Spaltete 2025 die Finanzsparte ab."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "shenhua",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 44,
+    "name": "China Shenhua Energy",
+    "aliases": [
+      "Shenhua"
+    ],
+    "ticker": "601088 · Shanghai",
+    "hq": "Peking",
+    "country": "CN",
+    "sector": "energy",
+    "marketCapUsdBn": 161.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Kohleproduzent Chinas – mit eigenen Kraftwerken, Bahnen und Häfen.",
+    "facts": [
+      "Kohle liefert noch immer über die Hälfte von Chinas Strom.",
+      "Tochter des Staatskonzerns China Energy Investment.",
+      "Hohe Dividenden."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "fastretailing",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 45,
+    "name": "Fast Retailing",
+    "aliases": [
+      "Uniqlo"
+    ],
+    "ticker": "9983 · Tokio",
+    "hq": "Tokio",
+    "country": "JP",
+    "sector": "cons",
+    "marketCapUsdBn": 158.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Mutterkonzern von Uniqlo – Asiens grösster Modehändler mit Basics wie HeatTech und leichten Daunenjacken.",
+    "facts": [
+      "Gründer Tadashi Yanai ist einer der reichsten Japaner.",
+      "Auch GU und Theory gehören dazu.",
+      "Schwergewicht im Nikkei 225."
+    ],
+    "ai": null,
+    "mnemonic": "Fast Retailing = Uniqlo",
+    "sources": []
+  },
+  {
+    "id": "chinalife",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 46,
+    "name": "China Life Insurance",
+    "aliases": [
+      "China Life"
+    ],
+    "ticker": "601628 · Shanghai",
+    "hq": "Peking",
+    "country": "CN",
+    "sector": "fin",
+    "marketCapUsdBn": 157.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Lebensversicherer Chinas – staatlich kontrolliert.",
+    "facts": [
+      "Hunderte Millionen Policen.",
+      "Einer der grössten institutionellen Anleger Chinas.",
+      "Kotiert in Shanghai und Hongkong."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "catl",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 47,
+    "name": "CATL",
+    "aliases": [
+      "Contemporary Amperex"
+    ],
+    "ticker": "300750 · Shenzhen / 3750 · HK",
+    "hq": "Ningde",
+    "country": "CN",
+    "sector": "ind",
+    "marketCapUsdBn": 153.8,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Batteriehersteller der Welt – liefert Akkus für Tesla, BMW, VW & Co.; rund 38 % Marktanteil.",
+    "facts": [
+      "Auch Batteriespeicher für Stromnetze und Rechenzentren.",
+      "Zweitkotierung in Hongkong im Mai 2025 (rund USD 5.3 Mrd.) – bis Dezember der grösste Börsengang des Jahres, dann von Medline (USD 6.26 Mrd.) übertroffen.",
+      "Baut Werke in Ungarn, Deutschland und Spanien."
+    ],
+    "ai": null,
+    "mnemonic": "CATL = die Batterie fast jedes E-Autos",
+    "sources": [
+      "medline-ipo"
+    ]
+  },
+  {
+    "id": "pingan",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 48,
+    "name": "Ping An Insurance",
+    "aliases": [
+      "Ping An"
+    ],
+    "ticker": "601318 · Shanghai / 2318 · HK",
+    "hq": "Shenzhen",
+    "country": "CN",
+    "sector": "fin",
+    "marketCapUsdBn": 152.6,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chinas grösster nicht-staatlicher Finanzkonzern – Versicherung, Bank, Vermögensverwaltung und Gesundheitsplattform.",
+    "facts": [
+      "Privat geführt, aber mit staatsnahen Aktionären.",
+      "Investiert stark in Technologie (Fintech, Healthtech).",
+      "Sitz in Shenzhen."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "abinbev",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 49,
+    "name": "AB InBev",
+    "aliases": [
+      "Anheuser-Busch"
+    ],
+    "ticker": "ABI · Brüssel / BUD · NYSE",
+    "hq": "Leuven",
+    "country": "BE",
+    "sector": "cons",
+    "marketCapUsdBn": 152.5,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Grösster Bierbrauer der Welt – Budweiser, Corona, Stella Artois, Beck's, Michelob Ultra.",
+    "facts": [
+      "Braut rund ein Viertel des Biers der Welt.",
+      "Entstand durch Megafusionen (Interbrew, AmBev, Anheuser-Busch, SABMiller).",
+      "Die brasilianischen 3G-Partner prägen die harte Kostenkultur."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "hitachi",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 50,
+    "name": "Hitachi",
+    "aliases": [],
+    "ticker": "6501 · Tokio",
+    "hq": "Tokio",
+    "country": "JP",
+    "sector": "ind",
+    "marketCapUsdBn": 149.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Japanischer Infrastruktur- und IT-Konzern – Stromnetze (Hitachi Energy), Bahnen und Digitallösungen.",
+    "facts": [
+      "Hitachi Energy (Sitz Zürich, ex ABB-Stromnetze) ist führend bei Transformatoren und Hochspannung.",
+      "Umbau vom Mischkonzern zum fokussierten Infrastruktur-Tech-Konzern.",
+      "Profitiert vom Netzausbau für Rechenzentren."
+    ],
+    "ai": {
+      "stations": [
+        "power"
+      ],
+      "role": "Transformatoren und Netztechnik (Hitachi Energy) für Rechenzentren"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "bytedance",
+    "deck": "world",
+    "group": "private",
+    "rank": null,
+    "name": "ByteDance",
+    "aliases": [],
+    "ticker": "nicht kotiert",
+    "hq": "Peking",
+    "country": "CN",
+    "sector": "tech",
+    "marketCapUsdBn": null,
+    "valuation": {
+      "usdBn": 400,
+      "note": "Rückkauf-Angebot November 2026 (rund USD 400 Mrd.)"
+    },
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Mutterkonzern von TikTok und Douyin – neben Meta der grösste Social-Media-Konzern der Welt.",
+    "facts": [
+      "Umsatz 2025 rund USD 186 Mrd. – in der Liga von Meta.",
+      "Betreibt Chinas führenden KI-Chatbot Doubao.",
+      "Gründer Zhang Yiming; TikTok USA läuft seit 2026 über ein Joint Venture mit US-Investoren."
+    ],
+    "ai": {
+      "stations": [
+        "model"
+      ],
+      "role": "KI-Modelle (Doubao) und Empfehlungsalgorithmen"
+    },
+    "mnemonic": "ByteDance = TikTok + Douyin + Doubao",
+    "sources": [
+      "bytedance"
+    ]
+  },
+  {
+    "id": "revolut",
+    "deck": "world",
+    "group": "private",
+    "rank": null,
+    "name": "Revolut",
+    "aliases": [],
+    "ticker": "nicht kotiert",
+    "hq": "London",
+    "country": "GB",
+    "sector": "fin",
+    "marketCapUsdBn": null,
+    "valuation": {
+      "usdBn": 115,
+      "note": "Aktienverkauf Juli 2026"
+    },
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Europas wertvollstes Fintech – Banking-App mit über 60 Mio. Kunden: Konto, Karten, Devisen, Aktien, Krypto.",
+    "facts": [
+      "Bewertung USD 115 Mrd. (Juli 2026) – mehr als Barclays oder Société Générale.",
+      "Seit 2026 volle UK-Banklizenz; 2025: USD 6 Mrd. Umsatz, USD 2.3 Mrd. Vorsteuergewinn.",
+      "Gründer Nik Storonsky; Ziel ist ein IPO mit bis zu USD 200 Mrd. Bewertung."
+    ],
+    "ai": null,
+    "mnemonic": "Revolut = vom Reisekärtli zur Grossbank",
+    "sources": [
+      "revolut"
+    ]
+  },
+  {
+    "id": "ant",
+    "deck": "world",
+    "group": "private",
+    "rank": null,
+    "name": "Ant Group",
+    "aliases": [
+      "Alipay"
+    ],
+    "ticker": "nicht kotiert",
+    "hq": "Hangzhou",
+    "country": "CN",
+    "sector": "fin",
+    "marketCapUsdBn": null,
+    "valuation": {
+      "usdBn": 79,
+      "note": "letzter Aktienrückkauf 2023 (heute eher höher geschätzt)"
+    },
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Betreiberin von Alipay – Chinas grösste Bezahl- und Finanzplattform, Schwester von Alibaba.",
+    "facts": [
+      "Alipay hat über 1 Mrd. Nutzer; dazu Kredite, Fonds und Versicherungen.",
+      "Der Rekord-IPO von 2020 wurde von Peking in letzter Minute gestoppt.",
+      "Die Auslandstochter Ant International prüft einen eigenen Börsengang."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": [
+      "ant"
+    ]
+  },
+  {
+    "id": "canva",
+    "deck": "world",
+    "group": "private",
+    "rank": null,
+    "name": "Canva",
+    "aliases": [],
+    "ticker": "nicht kotiert",
+    "hq": "Sydney",
+    "country": "AU",
+    "sector": "tech",
+    "marketCapUsdBn": null,
+    "valuation": {
+      "usdBn": 35,
+      "note": "Bewertung der Investoren Aug. 2026 (letzter Preis 2025: USD 42 Mrd.)"
+    },
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Australische Design-Plattform – Präsentationen, Social-Media-Grafiken und Videos per Drag & Drop.",
+    "facts": [
+      "Rund 265 Mio. monatliche Nutzer, Umsatz-Run-Rate rund USD 4 Mrd.",
+      "Gegründet von Melanie Perkins (CEO) und Cliff Obrecht.",
+      "IPO-Kandidat; Investoren senkten die Bewertung 2026 von USD 42 auf rund 35 Mrd."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": [
+      "canva"
+    ]
+  },
+  {
+    "id": "mistral",
+    "deck": "world",
+    "group": "private",
+    "rank": null,
+    "name": "Mistral AI",
+    "aliases": [
+      "Mistral"
+    ],
+    "ticker": "nicht kotiert",
+    "hq": "Paris",
+    "country": "FR",
+    "sector": "tech",
+    "marketCapUsdBn": null,
+    "valuation": {
+      "usdBn": 24,
+      "note": "Series D, September 2026 (EUR 21 Mrd.)"
+    },
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Europas führendes KI-Labor – Open-Weight-Modelle und der Assistent «Le Chat»; Fokus auf «souveräne KI».",
+    "facts": [
+      "Über EUR 21 Mrd. (rund USD 24 Mrd.) wert nach der EUR-3-Mrd.-Runde unter Führung von Samsung (Sept. 2026).",
+      "ASML ist Grossaktionär; auch Nvidia und Microsoft sind investiert.",
+      "2023 von Ex-Forschern von Google DeepMind und Meta gegründet; CEO Arthur Mensch."
+    ],
+    "ai": {
+      "stations": [
+        "model"
+      ],
+      "role": "KI-Modelle «made in Europe»"
+    },
+    "mnemonic": null,
+    "sources": [
+      "mistral"
+    ]
+  },
+  {
+    "id": "schneider",
+    "deck": "world",
+    "group": "aiBonus",
+    "rank": null,
+    "name": "Schneider Electric",
+    "aliases": [
+      "Schneider"
+    ],
+    "ticker": "SU · Paris",
+    "hq": "Rueil-Malmaison",
+    "country": "FR",
+    "sector": "ind",
+    "marketCapUsdBn": 144.2,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Französischer Energiemanagement-Konzern – Stromverteilung, Kühlung und Automatisierung, gross im Rechenzentrumsgeschäft.",
+    "facts": [
+      "Rechenzentren sind das am schnellsten wachsende Segment (Kauf von Motivair für Flüssigkühlung).",
+      "Kunden: Hyperscaler, Industrie, Gebäude.",
+      "Konkurrent von ABB, Eaton und Vertiv."
+    ],
+    "ai": {
+      "stations": [
+        "power"
+      ],
+      "role": "Strom und Flüssigkühlung für KI-Rechenzentren"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "foxconn",
+    "deck": "world",
+    "group": "aiBonus",
+    "rank": null,
+    "name": "Foxconn",
+    "aliases": [
+      "Hon Hai"
+    ],
+    "ticker": "2317 · Taiwan",
+    "hq": "Neu-Taipeh",
+    "country": "TW",
+    "sector": "tech",
+    "marketCapUsdBn": 97.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltgrösster Elektronik-Auftragsfertiger (Hon Hai) – baut iPhones und immer mehr KI-Server-Racks für Nvidia.",
+    "facts": [
+      "Server für Cloud und KI bringen inzwischen mehr Umsatz als Konsumelektronik.",
+      "Die Tochter Foxconn Industrial Internet ist allein rund USD 130 Mrd. wert.",
+      "Gründer: Terry Gou."
+    ],
+    "ai": {
+      "stations": [
+        "server"
+      ],
+      "role": "Baut Nvidias KI-Serverracks (GB200/GB300) in Serie"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "tel",
+    "deck": "world",
+    "group": "aiBonus",
+    "rank": null,
+    "name": "Tokyo Electron",
+    "aliases": [],
+    "ticker": "8035 · Tokio",
+    "hq": "Tokio",
+    "country": "JP",
+    "sector": "semi",
+    "marketCapUsdBn": 124.4,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Japans grösster Chip-Ausrüster – Beschichtungs-, Ätz- und Reinigungsanlagen für Wafer.",
+    "facts": [
+      "Fast Monopol bei «Coater/Developer» – den Lackieranlagen direkt neben ASMLs Belichtern.",
+      "Gehört zu den «Big 5» der Chip-Ausrüster.",
+      "Kunden: TSMC, Samsung, Intel, SK Hynix."
+    ],
+    "ai": {
+      "stations": [
+        "equip"
+      ],
+      "role": "Wafer-Prozessanlagen (Beschichten, Ätzen)"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "advantest",
+    "deck": "world",
+    "group": "aiBonus",
+    "rank": null,
+    "name": "Advantest",
+    "aliases": [],
+    "ticker": "6857 · Tokio",
+    "hq": "Tokio",
+    "country": "JP",
+    "sector": "semi",
+    "marketCapUsdBn": 126.9,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Weltmarktführer für Chip-Testgeräte – prüft Nvidia-GPUs und HBM-Stapel vor der Auslieferung.",
+    "facts": [
+      "Hält über die Hälfte des Markts für Tester komplexer Chips.",
+      "KI-Chips brauchen viel längere Testzeiten – das treibt das Geschäft.",
+      "Konkurrent: Teradyne (USA)."
+    ],
+    "ai": {
+      "stations": [
+        "equip"
+      ],
+      "role": "Testsysteme für KI-Chips und HBM"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "softbank",
+    "deck": "world",
+    "group": "aiBonus",
+    "rank": null,
+    "name": "SoftBank Group",
+    "aliases": [
+      "SoftBank"
+    ],
+    "ticker": "9984 · Tokio",
+    "hq": "Tokio",
+    "country": "JP",
+    "sector": "fin",
+    "marketCapUsdBn": 115.7,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Masayoshi Sons Tech-Investmentholding – einer der grössten Geldgeber von OpenAI und Besitzerin von Arm.",
+    "facts": [
+      "Steckte über USD 30 Mrd. in OpenAI; Partner im Rechenzentrumsprojekt «Stargate».",
+      "Hält rund 90 % an Arm.",
+      "Verkaufte 2025 alle Nvidia-Aktien, um die KI-Wetten zu finanzieren."
+    ],
+    "ai": {
+      "stations": [
+        "invest"
+      ],
+      "role": "Finanziert KI-Labore und Rechenzentren (OpenAI, Stargate)"
+    },
+    "mnemonic": null,
+    "sources": []
+  },
+  {
+    "id": "cambricon",
+    "deck": "world",
+    "group": "aiBonus",
+    "rank": null,
+    "name": "Cambricon",
+    "aliases": [],
+    "ticker": "688256 · Shanghai STAR",
+    "hq": "Peking",
+    "country": "CN",
+    "sector": "semi",
+    "marketCapUsdBn": 101,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Chinesischer KI-Chip-Entwickler – gilt seit den US-Exportverboten als «Chinas Nvidia».",
+    "facts": [
+      "Liefert KI-Beschleuniger an chinesische Cloudanbieter.",
+      "Der Umsatz explodierte 2025, als Nvidia-Chips in China blockiert waren.",
+      "Fertigt bei SMIC – ohne Zugang zu TSMCs Spitzentechnik."
+    ],
+    "ai": {
+      "stations": [
+        "chip"
+      ],
+      "role": "KI-Beschleuniger (ASIC) für Chinas Rechenzentren"
+    },
+    "mnemonic": null,
+    "sources": []
+  }
+]
