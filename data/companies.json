@@ -4353,7 +4353,8 @@
     "mnemonic": "OpenAI = ChatGPT, wartet noch auf den IPO",
     "sources": [
       "openai",
-      "openai-1-25t"
+      "openai-1-25t",
+      "openai-verdict"
     ]
   },
   {
