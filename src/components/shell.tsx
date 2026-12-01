@@ -62,29 +62,34 @@ export function FilterButton({ active, onClick }: { active: boolean; onClick: ()
   );
 }
 
-/** Segmented progress of the round: gewusst, nochmal, offen, and «25 / 54». */
+/** Segmented progress of the pass: gewusst, nochmal, offen, and «25 / 54» (never grows). */
 export function ProgressBar({
   known,
   again,
   total,
+  done,
+  label,
 }: {
   known: number;
   again: number;
   total: number;
+  done: number;
+  /** «Wiederholung» or «Blättern»; null in a normal round. */
+  label: string | null;
 }) {
-  const done = known + again;
-  const open = Math.max(0, total - done);
+  const open = Math.max(0, total - known - again);
   return (
     <div
       class="progress"
       role="img"
-      aria-label={`Runde: ${done} von ${total} Karten; ${known} gewusst, ${again} nochmal, ${open} offen`}
+      aria-label={`${label ?? 'Runde'}: ${done} von ${total} Karten; ${known} gewusst, ${again} nochmal, ${open} offen`}
     >
       <div class="progress-bar">
         <span class="is-known" style={{ flexGrow: known }} />
         <span class="is-again" style={{ flexGrow: again }} />
         <span class="is-open" style={{ flexGrow: open }} />
       </div>
+      {label && <span class="progress-label">{label}</span>}
       <span class="progress-count">
         {done}
         <span class="of"> / {total}</span>

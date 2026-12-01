@@ -1,16 +1,45 @@
 /**
- * The app shell (phase 1): deck switch and progress on top, the card in the middle, rating bar and
- * mode tabs at the bottom in the thumb zone, filters in a sheet. The round here is a simple demo
- * in file order; the learning logic (fixed round, Leitner boxes, repetition) comes in phase 2.
+ * The app: deck switch and progress on top, the card in the middle, rating bar and mode tabs in
+ * the thumb zone, filters in a sheet. Learning logic (phase 2): a fixed round, a repetition stack
+ * after it, Leitner boxes, undo, browsing without rating; the state lives in localStorage and the
+ * app runs on without it.
  */
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { SIZE_BAR } from '@/config';
-import { COMPANIES, META } from '@/lib/data';
-import type { Company } from '@/lib/data/types';
-import { fmtDate, fmtNumber } from '@/lib/format';
-import type { DeckChoice } from '@/lib/size';
+import { COMPANIES, companyById, META } from '@/lib/data';
+import { fmtDate } from '@/lib/format';
+import {
+  NO_FILTERS,
+  filtersActive,
+  pool,
+  roundKey,
+  type DeckChoice,
+  type Filters,
+} from '@/lib/learn/filters';
+import {
+  browse,
+  canUndo,
+  currentId,
+  newRound,
+  orderForRound,
+  rate,
+  startRepetition,
+  tally,
+  undo,
+  type Progress,
+  type Result,
+  type Round,
+} from '@/lib/learn/round';
+import {
+  browserStorage,
+  createStore,
+  defaults,
+  type Settings,
+  type Store,
+} from '@/lib/learn/storage';
 import FlipCard from './card/FlipCard';
-import FilterSheet, { filtersActive, NO_FILTERS, type Filters, type Settings } from './FilterSheet';
+import FilterSheet from './FilterSheet';
+import RoundEnd from './RoundEnd';
 import {
   DeckSwitch,
   FilterButton,
@@ -21,16 +50,7 @@ import {
   type Mode,
 } from './shell';
 
-type Result = 'known' | 'again';
-
-function matches(c: Company, deck: DeckChoice, f: Filters): boolean {
-  return (
-    (deck === 'all' || c.deck === deck) &&
-    (f.group === 'all' || c.group === f.group) &&
-    (f.sector === 'all' || c.sector === f.sector) &&
-    (!f.onlyAi || c.ai !== null)
-  );
-}
+const ALL_IDS: ReadonlySet<string> = new Set(COMPANIES.map((c) => c.id));
 
 export function Disclaimer() {
   return (
@@ -44,62 +64,122 @@ export function Disclaimer() {
   );
 }
 
-export interface AppProps {
-  initialDeck?: DeckChoice;
-  initialMode?: Mode;
+function buildRound(
+  deck: DeckChoice,
+  filters: Filters,
+  progress: Progress,
+  shuffle: boolean,
+): Round {
+  const ids = pool(COMPANIES, deck, filters, progress).map((c) => c.id);
+  return newRound(roundKey(deck, filters), orderForRound(ids, progress, shuffle));
 }
 
-export default function App({ initialDeck = 'ch', initialMode = 'cards' }: AppProps) {
-  const [deck, setDeck] = useState<DeckChoice>(initialDeck);
-  const [mode, setMode] = useState<Mode>(initialMode);
+export default function App() {
+  const base = defaults(SIZE_BAR.defaultScale);
+  const store = useRef<Store | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [deck, setDeck] = useState<DeckChoice>(base.deck);
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
-  const [settings, setSettings] = useState<Settings>({
-    browseOnly: false,
-    scaleKind: SIZE_BAR.defaultScale,
-  });
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [results, setResults] = useState<Result[]>([]);
+  const [settings, setSettings] = useState<Settings>(base.settings);
+  const [progress, setProgress] = useState<Progress>({});
+  const [round, setRound] = useState<Round>(() => buildRound(base.deck, NO_FILTERS, {}, false));
+  const [duelBest, setDuelBest] = useState(0);
+  const [mode, setMode] = useState<Mode>('cards');
   const [flipped, setFlipped] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
 
-  const pool = useMemo(() => COMPANIES.filter((c) => matches(c, deck, filters)), [deck, filters]);
-  const pos = results.length;
-  const current = pool[pos] ?? null;
-  const known = results.filter((r) => r === 'known').length;
+  // Load the learning state once in the browser; the page itself is rendered without it.
+  useEffect(() => {
+    const s = createStore(browserStorage());
+    store.current = s;
+    const saved = s.load(ALL_IDS, base);
+    setDeck(saved.deck);
+    setFilters(saved.filters);
+    setSettings(saved.settings);
+    setProgress(saved.progress);
+    setDuelBest(saved.duelBest);
+    const key = roundKey(saved.deck, saved.filters);
+    setRound(
+      saved.round && saved.round.key === key
+        ? saved.round
+        : buildRound(saved.deck, saved.filters, saved.progress, saved.settings.shuffle),
+    );
+    setLoaded(true);
+  }, []);
 
-  const restart = (): void => {
-    setResults([]);
+  useEffect(() => {
+    if (!loaded || !store.current) return;
+    store.current.save({ deck, filters, settings, progress, round, duelBest });
+  }, [loaded, deck, filters, settings, progress, round, duelBest]);
+
+  const poolSize = useMemo(
+    () => pool(COMPANIES, deck, filters, progress).length,
+    [deck, filters, progress],
+  );
+  const id = currentId(round);
+  const current = id ? (companyById(id) ?? null) : null;
+  const t = tally(round);
+
+  const select = (nextDeck: DeckChoice, nextFilters: Filters): void => {
+    setDeck(nextDeck);
+    setFilters(nextFilters);
+    setRound(buildRound(nextDeck, nextFilters, progress, settings.shuffle));
     setFlipped(false);
   };
-  const rate = (r: Result): void => {
-    if (!current) return;
-    setResults([...results, r]);
+  const onRate = (result: Result): void => {
+    if (settings.browseOnly) {
+      setRound(browse(round, result === 'known' ? 1 : -1));
+    } else {
+      const next = rate(round, progress, result);
+      setRound(next.round);
+      setProgress(next.progress);
+    }
     setFlipped(false);
   };
-  const undo = (): void => {
-    if (results.length === 0) return;
-    setResults(results.slice(0, -1));
+  const onUndo = (): void => {
+    const next = undo(round, progress);
+    setRound(next.round);
+    setProgress(next.progress);
+    setFlipped(false);
+  };
+  const onNewRound = (): void => {
+    setRound(buildRound(deck, filters, progress, settings.shuffle));
+    setFlipped(false);
+  };
+  const onRepeat = (): void => {
+    setRound(startRepetition(round));
+    setFlipped(false);
+  };
+  const onReset = (): void => {
+    store.current?.clear();
+    setProgress({});
+    setDuelBest(0);
+    setRound(buildRound(deck, filters, {}, settings.shuffle));
     setFlipped(false);
   };
 
   const title = MODES.find((m) => m.id === mode)?.title ?? '';
+  const showRating = mode === 'cards' && current !== null;
 
   return (
-    <div class={`app${mode === 'cards' && current ? ' has-rating' : ''}`} data-deck={deck}>
+    <div class={`app${showRating ? ' has-rating' : ''}`} data-deck={deck}>
       <header class="app-header glass">
         <div class="app-header-inner">
           <h1 class="sr-only">Börsen-Atlas: {title}</h1>
           <div class="app-header-row">
-            <DeckSwitch
-              deck={deck}
-              onChange={(d) => {
-                setDeck(d);
-                restart();
-              }}
-            />
+            <DeckSwitch deck={deck} onChange={(d) => select(d, filters)} />
             <FilterButton active={filtersActive(filters)} onClick={() => setSheetOpen(true)} />
           </div>
           {mode === 'cards' && (
-            <ProgressBar known={known} again={results.length - known} total={pool.length} />
+            <ProgressBar
+              known={settings.browseOnly ? 0 : t.known}
+              again={settings.browseOnly ? 0 : t.again}
+              total={t.total}
+              done={settings.browseOnly ? Math.min(t.done + 1, t.total) : t.done}
+              label={
+                round.pass.index > 0 ? 'Wiederholung' : settings.browseOnly ? 'Blättern' : null
+              }
+            />
           )}
         </div>
       </header>
@@ -109,24 +189,28 @@ export default function App({ initialDeck = 'ch', initialMode = 'cards' }: AppPr
           (current ? (
             <div class="stage">
               <FlipCard
-                key={current.id}
+                key={`${round.pass.index}-${current.id}`}
                 company={current}
                 deck={deck}
                 scaleKind={settings.scaleKind}
                 flipped={flipped}
                 onFlip={() => setFlipped(!flipped)}
-                hasNext={pos + 1 < pool.length}
+                hasNext={round.pos + 1 < round.pass.ids.length}
               />
             </div>
           ) : (
-            <div class="card placeholder">
-              <h2>{pool.length === 0 ? 'Keine Karten' : 'Runde geschafft'}</h2>
-              <p>
-                {pool.length === 0
-                  ? 'Für diese Filter gibt es keine Firmen.'
-                  : `${fmtNumber(known)} von ${fmtNumber(pool.length)} gewusst.`}
-              </p>
-            </div>
+            <RoundEnd
+              round={round}
+              poolSize={poolSize}
+              progress={progress}
+              deck={deck}
+              filtersOn={filtersActive(filters)}
+              browseOnly={settings.browseOnly}
+              onRepeat={onRepeat}
+              onNewRound={onNewRound}
+              onUndo={canUndo(round) ? onUndo : null}
+              onClearFilters={() => select(deck, NO_FILTERS)}
+            />
           ))}
         {mode !== 'cards' && (
           <div class="card placeholder">
@@ -137,12 +221,12 @@ export default function App({ initialDeck = 'ch', initialMode = 'cards' }: AppPr
         <Disclaimer />
       </main>
 
-      {mode === 'cards' && current && (
+      {showRating && (
         <RatingBar
-          onAgain={() => rate('again')}
-          onKnown={() => rate('known')}
-          onUndo={undo}
-          canUndo={results.length > 0}
+          onAgain={() => onRate('again')}
+          onKnown={() => onRate('known')}
+          onUndo={onUndo}
+          canUndo={!settings.browseOnly && canUndo(round)}
           browseOnly={settings.browseOnly}
         />
       )}
@@ -152,13 +236,12 @@ export default function App({ initialDeck = 'ch', initialMode = 'cards' }: AppPr
         <FilterSheet
           filters={filters}
           settings={settings}
-          count={pool.length}
-          onFilters={(f) => {
-            setFilters(f);
-            restart();
-          }}
+          count={poolSize}
+          onFilters={(f) => select(deck, f)}
           onSettings={setSettings}
           onClose={() => setSheetOpen(false)}
+          onReset={onReset}
+          persistent={store.current?.persistent ?? false}
         />
       )}
     </div>

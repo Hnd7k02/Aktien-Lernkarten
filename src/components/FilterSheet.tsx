@@ -2,30 +2,16 @@
  * Filters and settings in a bottom sheet (MASTER_PROMPT: «Filter in einem Sheet»): sector, group,
  * only KI, only gaps; settings «Wischen = nur blättern» and log ↔ linear.
  */
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { META } from '@/lib/data';
 import type { GroupId } from '@/lib/data/types';
+import type { Filters } from '@/lib/learn/filters';
+import type { Settings } from '@/lib/learn/storage';
 import { fmtNumber } from '@/lib/format';
-import type { ScaleKind } from '@/lib/scale';
 import { IconClose } from './icons';
 
-export interface Filters {
-  sector: string;
-  group: GroupId | 'all';
-  onlyAi: boolean;
-  onlyGaps: boolean;
-}
-
-export interface Settings {
-  browseOnly: boolean;
-  scaleKind: ScaleKind;
-}
-
-export const NO_FILTERS: Filters = { sector: 'all', group: 'all', onlyAi: false, onlyGaps: false };
-
-export function filtersActive(f: Filters): boolean {
-  return f.sector !== 'all' || f.group !== 'all' || f.onlyAi || f.onlyGaps;
-}
+export type { Filters } from '@/lib/learn/filters';
+export type { Settings } from '@/lib/learn/storage';
 
 const GROUPS: { id: GroupId | 'all'; label: string }[] = [
   { id: 'all', label: 'Alle' },
@@ -42,6 +28,10 @@ interface Props {
   onFilters: (f: Filters) => void;
   onSettings: (s: Settings) => void;
   onClose: () => void;
+  /** Deletes boxes, round and record. */
+  onReset: () => void;
+  /** False when the browser blocks storage. */
+  persistent: boolean;
 }
 
 export default function FilterSheet({
@@ -51,7 +41,10 @@ export default function FilterSheet({
   onFilters,
   onSettings,
   onClose,
+  onReset,
+  persistent,
 }: Props) {
+  const [confirmReset, setConfirmReset] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     closeRef.current?.focus();
@@ -160,6 +153,19 @@ export default function FilterSheet({
               onChange={(e) => onSettings({ ...settings, browseOnly: e.currentTarget.checked })}
             />
           </label>
+          <label class="switch-row">
+            <span>
+              Gemischte Reihenfolge
+              <small>Neue Runden mischen; sonst nach Rang</small>
+            </span>
+            <input
+              type="checkbox"
+              class="switch"
+              role="switch"
+              checked={settings.shuffle}
+              onChange={(e) => onSettings({ ...settings, shuffle: e.currentTarget.checked })}
+            />
+          </label>
           <span class="switch-row" id="f-scale">
             <span>
               Grössenbalken
@@ -181,8 +187,25 @@ export default function FilterSheet({
         </div>
 
         <div class="sheet-foot">
+          {!persistent && (
+            <p class="sheet-note">
+              Dieser Browser erlaubt keinen Speicher: Der Lernstand gilt nur bis zum Schliessen.
+            </p>
+          )}
           <button type="button" class="btn btn-dark btn-block" onClick={onClose}>
             {count === 1 ? '1 Karte zeigen' : `${fmtNumber(count)} Karten zeigen`}
+          </button>
+          <button
+            type="button"
+            class="btn-text"
+            onClick={() => {
+              if (confirmReset) {
+                onReset();
+                setConfirmReset(false);
+              } else setConfirmReset(true);
+            }}
+          >
+            {confirmReset ? 'Wirklich alles zurücksetzen?' : 'Lernstand zurücksetzen'}
           </button>
         </div>
       </section>
