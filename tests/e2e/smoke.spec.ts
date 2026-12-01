@@ -94,6 +94,46 @@ test.describe('Karten', () => {
   });
 });
 
+test.describe('Runde (Lernlogik)', () => {
+  const rateCard = async (page: Page, name: 'Gewusst' | 'Nochmal') =>
+    page.getByRole('button', { name, exact: true }).click();
+
+  test('fixed round, repetition stack, and the state survives a reload', async ({ page }) => {
+    await page.goto('./');
+    await page.getByRole('button', { name: /Filter und Einstellungen/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Privat', exact: true }).click();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.progress-count')).toHaveText('0 / 4');
+    await expect(page.locator('.face-front .card-name')).toHaveText('Rolex');
+
+    await rateCard(page, 'Nochmal');
+    await page.reload();
+    await expect(page.locator('.progress-count')).toHaveText('1 / 4');
+    await expect(page.locator('.face-front .card-name')).toHaveText('MSC');
+
+    await rateCard(page, 'Gewusst');
+    await rateCard(page, 'Nochmal');
+    await rateCard(page, 'Gewusst');
+    await expect(page.getByRole('heading', { name: 'Runde geschafft' })).toBeVisible();
+    await expect(page.locator('.round-score')).toHaveText('2 gewusst2 nochmal');
+    await expect(page.getByText('2 Karten nochmal üben?')).toBeVisible();
+    await axe(page);
+
+    await page.getByRole('button', { name: 'Nochmal üben' }).click();
+    await expect(page.locator('.progress-label')).toHaveText('Wiederholung');
+    await expect(page.locator('.progress-count')).toHaveText('0 / 2');
+    await expect(page.locator('.face-front .card-name')).toHaveText('Rolex');
+    await rateCard(page, 'Gewusst');
+    await expect(page.locator('.face-front .card-name')).toHaveText('Vitol');
+    await rateCard(page, 'Gewusst');
+    await expect(page.getByRole('heading', { name: 'Wiederholung geschafft' })).toBeVisible();
+    await expect(page.getByText('nochmal üben?')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Neue Runde mit 4 Karten' }).click();
+    // Leitner: the cards known twice are mastered and come last; the others first
+    await expect(page.locator('.progress-count')).toHaveText('0 / 4');
+  });
+});
+
 test('styleguide renders without horizontal scroll or axe violations', async ({ page }) => {
   await page.goto('./styleguide/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Styleguide');
