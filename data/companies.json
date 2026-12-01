@@ -4840,7 +4840,7 @@
     "revenueNote": null,
     "badge": null,
     "listingNote": null,
-    "summary": "Grösste Bank der Welt nach Bilanzsumme (rund USD 7 Bio.) – staatlich kontrolliert.",
+    "summary": "Grösste Bank der Welt nach Bilanzsumme (rund USD 7.6 Bio., Ende 2025) – staatlich kontrolliert.",
     "facts": [
       "Industrial and Commercial Bank of China: Firmen- und Privatkunden.",
       "Riesig, aber tief bewertet (Kurs-Buchwert-Verhältnis unter 1).",
@@ -4853,7 +4853,8 @@
       "ah-h-icbc",
       "ah-icbc-shares",
       "ah-icbc-abc-placement",
-      "ah-fx-cfets"
+      "ah-fx-cfets",
+      "sp-banks-2026"
     ]
   },
   {
