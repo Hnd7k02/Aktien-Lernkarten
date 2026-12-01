@@ -5,7 +5,7 @@
  * and the app runs on without it. Phase 3: swiping, buttons and keys all move the stack the same
  * way; leaving cards fly out on their own layer while the next card is already there.
  */
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { SIZE_BAR } from '@/config';
 import { COMPANIES, companyById, META } from '@/lib/data';
 import type { Company } from '@/lib/data/types';
@@ -134,7 +134,9 @@ export default function App() {
     setLoaded(true);
   }, []);
 
-  useEffect(() => {
+  // Saved right after each render (layout effect), not after the next frame: a rating must
+  // survive closing or reloading the app straight away.
+  useLayoutEffect(() => {
     if (!loaded || !store.current) return;
     store.current.save({ deck, filters, settings, progress, round, duelBest });
   }, [loaded, deck, filters, settings, progress, round, duelBest]);
