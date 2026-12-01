@@ -24,6 +24,30 @@ export const SIZE_BAR = {
   sameSizeTolerance: 0.05,
 };
 
+/** Swiping the card stack (D-21). Distances in px, speeds in px/s, springs in 1/s² and 1/s. */
+export const SWIPE = {
+  /** A card counts as swiped from this share of the card width … */
+  distance: 0.3,
+  /** … or when it is flicked at least this fast, over at least `minFlickPx`. */
+  velocity: 550,
+  minFlickPx: 24,
+  /** Pointer samples for the speed: the last 100 ms. */
+  velocityWindowMs: 100,
+  /** A drag starts after this many px; more vertical than horizontal means scrolling. */
+  slopPx: 8,
+  /** Tilt: 16° per card width, at most 12°. */
+  tiltPerWidthDeg: 16,
+  maxTiltDeg: 12,
+  /** Springing back and settling: slightly underdamped (damping ratio ≈ 0.78). */
+  spring: { stiffness: 420, damping: 32 },
+  /** A card that leaves: at least 1’600 px/s, accelerating with 4’000 px/s². */
+  flySpeed: 1600,
+  flyAccel: 4000,
+  /** The card behind lies 12 px lower and at 94 %. */
+  peekOffsetPx: 12,
+  peekScale: 0.94,
+};
+
 /** Settings of `npm run data:update` (D-10). */
 export const DATA_UPDATE: UpdateConfig = {
   columns: {
