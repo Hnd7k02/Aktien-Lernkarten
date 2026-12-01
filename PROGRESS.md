@@ -2,19 +2,25 @@
 
 Arbeitsbranch: `claude/boersen-atlas-redesign-5411kd`. Auftrag: `docs/MASTER_PROMPT.md`. Arbeitsweise ab Phase 1 (D-17): Daten eingefroren; einziger Stopp nach Phase 1 mit iPhone-Screenshots; danach Phasen 2–5 am Stück ohne Modellwechsel; Berichte höchstens fünf Zeilen.
 
-| Phase | Inhalt                                                                                                                                                         | Modell · Effort  | Status                  |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ----------------------- |
-| 0     | Setup: Gerüst und Tooling aus Forward First, CLAUDE/PROGRESS/DECISIONS, Daten-Typen und Tests, CI                                                              | Opus 5.5 · high  | erledigt                |
-| 1     | Design-System: Tokens, Karte (Vorder- und Rückseite), Grössenbalken, Fortschritt, Navigation, Styleguide-Seite. **Stopp:** Screenshots bei 390 px, OK abwarten | Fable 5.2 · high | erledigt; wartet auf OK |
-| 2     | Lernlogik: Runden, Leitner-Boxen, Undo, Filter, Speicher; Unit-Tests                                                                                           | Opus 5.5 · high  | offen                   |
-| 3     | Karten-Stapel mit Wischen, Flip, Ticker-Zahlen, Marker-Animation                                                                                               | Fable 5.2 · high | offen                   |
-| 4     | Übrige Modi, Übersicht mit Treemap, KI-Kette                                                                                                                   | Fable 5.2 · high | offen                   |
-| 5     | PWA, GitHub-Pages-Workflow, README mit Screenshots, Lizenzen                                                                                                   | Opus 5.5 · high  | offen                   |
-| 6     | Prüfung: `npm run check`, Playwright 390 (WebKit), 820 und 1440 inkl. axe und Wisch-Test, Daten-Konsistenz, Screenshots                                        | Opus 5.5 · xhigh | offen                   |
+| Phase | Inhalt                                                                                                                                                         | Modell · Effort  | Status        |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------- |
+| 0     | Setup: Gerüst und Tooling aus Forward First, CLAUDE/PROGRESS/DECISIONS, Daten-Typen und Tests, CI                                                              | Opus 5.5 · high  | erledigt      |
+| 1     | Design-System: Tokens, Karte (Vorder- und Rückseite), Grössenbalken, Fortschritt, Navigation, Styleguide-Seite. **Stopp:** Screenshots bei 390 px, OK abwarten | Fable 5.2 · high | erledigt (OK) |
+| 2     | Lernlogik: Runden, Leitner-Boxen, Undo, Filter, Speicher; Unit-Tests                                                                                           | Opus 5.5 · high  | erledigt      |
+| 3     | Karten-Stapel mit Wischen, Flip, Ticker-Zahlen, Marker-Animation                                                                                               | Fable 5.2 · high | offen         |
+| 4     | Übrige Modi, Übersicht mit Treemap, KI-Kette                                                                                                                   | Fable 5.2 · high | offen         |
+| 5     | PWA, GitHub-Pages-Workflow, README mit Screenshots, Lizenzen                                                                                                   | Opus 5.5 · high  | offen         |
+| 6     | Prüfung: `npm run check`, Playwright 390 (WebKit), 820 und 1440 inkl. axe und Wisch-Test, Daten-Konsistenz, Screenshots                                        | Opus 5.5 · xhigh | offen         |
 
 ## Nächster Schritt
 
-Stopp nach Phase 1: Der Auftraggeber prüft die iPhone-Screenshots (390 × 844). Nach dem OK die Phasen 2–5 am Stück, ohne Zwischenstopp und ohne Modellwechsel (D-17).
+Phasen 2–5 am Stück, ohne Zwischenstopp und ohne Modellwechsel (D-17); diese Sitzung läuft durchgehend mit Opus 5.5. Als Nächstes Phase 3: Karten-Stapel mit Wischen.
+
+## Stand Phase 2 (01.12.2026)
+
+- Änderungen nach dem OK zu Phase 1 (D-19): Vorderseite ohne Rang, Merksatz unter dem Einleitungssatz, Grössenbalken in 1-2-5-Schritten, Tab-Leiste deckender.
+- Lernlogik (D-20) in `src/lib/learn/`: feste Runde, Wiederholungsstapel, Leitner-Boxen 1–3, Rückgängig über mehrere Schritte, «Nur blättern», Filter mit «Nur Lücken», Speicher mit Fallback. Rundenende mit Ergebnis, Angebot zur Wiederholung und Boxen des Decks.
+- Prüfungen: `npm run check` grün (133 Tests); Playwright in Chromium 390 grün, mit einem Test für den ganzen Rundenablauf (Filter, Neuladen, Rundenende, Wiederholung, neue Runde).
 
 ## Stand Phase 1 (01.12.2026)
 

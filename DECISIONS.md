@@ -110,3 +110,23 @@ Format: `D-xx · Datum · Herkunft`, dann Frage, Entscheid und Grund. Herkunft i
 **Frage:** Wie setzt Phase 1 den Auftrag gestalterisch um?
 **Entscheid:** Tokens von Forward First 1:1 plus eine App-Schicht, die nur zuordnet: Schweiz teal, USA blau, Welt violett, Alle schwarz, KI orange, gewusst grün (Text `--ff-good-text-strong`, damit der Kontrast auf hellem Grün ≥ 4.5 ist), nochmal amber; Glas für Kopf- und Tab-Leiste; Federn als CSS-`linear()` (spring 680 ms mit 4 % Überschwingen, gentle 540 ms ohne), bei reduzierter Bewegung 0 ms. iPhone-Layout: oben Deck-Wahl als Segmented Control, Filter-Knopf und Rundenbalken (gewusst, nochmal, offen) mit «3 / 54»; die Karte füllt den ersten Screen (höchstens 540 px), die nächste schaut darunter hervor; Bewertungsleiste (Rückgängig, Nochmal ←, Gewusst →) fest über den sechs Modus-Tabs; Filter und Einstellungen im Sheet; der Hinweis-Footer liegt unter dem ersten Screen. Grössenbalken: Bereich pro Deck aus den Daten, auf 1-2-5 gerundet (Schweiz 5–500 Mrd., USA 20 Mrd.–10 Bio., Welt 20 Mrd.–2 Bio., Alle 5 Mrd.–10 Bio.); Beschriftung an Zehnerpotenzen und Enden, ohne Überlappung; Anker als Striche mit Namen; Vergleich mit dem grössennächsten Anker («≈ 2.8× UBS», «≈ 1/17 von UBS», innerhalb ±5 % «≈ so gross wie UBS»); private Bewertungen gestrichelt mit Datum aus der Notiz; ohne Bewertung kein Balken, sondern der Umsatzhinweis; log oder linear im Sheet (`SIZE_BAR` in `src/config.ts`). Rückseite: Wert in JetBrains Mono, bei der Schweiz zusätzlich in Franken, Rang und Vergleich als Chips, Balken, Was, Fakten, KI-Kette, Merksatz, Quellen. Styleguide unter `/styleguide/`.
 **Grund:** Auftrag (Design, Feedback 2–4), Daumenzone, WCAG 2.2 AA (axe ohne Befund in allen Zuständen).
+
+## D-19 · 2026-12-01 · Auftraggeber
+
+**Frage:** Was ändert sich nach den Screenshots von Phase 1?
+**Entscheid:** Vier kleine Änderungen, ohne eigenen Stopp, zusammen mit Phase 2: (1) Die Vorderseite nennt nur Deck und Ort, keinen Rang; Rang und Gruppe stehen auf der Rückseite. (2) Der Merksatz steht direkt unter dem Einleitungssatz, vor den Fakten. (3) Der Grössenbalken beschriftet alle 1-2-5-Werte, wo Platz ist (Schweiz 5 · 10 · 20 · 50 · 100 · 200 · 500): zuerst die Enden, dann die Zehnerpotenzen, dann 2er und 5er, solange zwei Beschriftungen mindestens 6 px auseinander liegen (Breite geschätzt: JetBrains Mono 10 px ≈ 6.2 px pro Zeichen). (4) Die Tab-Leiste ist deckender (`--glass-bg-strong`, 95 % statt 78 %).
+**Grund:** OK für Phase 1 mit diesen Änderungen.
+
+## D-20 · 2026-12-01 · Auftrag, Details Claude
+
+**Frage:** Wie funktioniert die Lernlogik (Phase 2)?
+**Entscheid:**
+
+- **Runde:** Deck und Filter bestimmen die Karten; die Runde hat eine feste Grösse, jede Karte kommt genau einmal, der Zähler («3 / 54») wächst nie (Auftrag).
+- **Wiederholung:** Nach der Runde kommen die «Nochmal»-Karten als Stapel, jede genau einmal («12 Karten nochmal üben?»). Bleiben danach Karten auf «nochmal», gibt es einen kürzeren Stapel; jederzeit geht auch «Neue Runde» (Auftrag; mehrere Stapel: Claude).
+- **Leitner-Boxen 1–3** pro Firma, über Runden und Decks: eine neue Karte hat keine Box; gewusst → eine Box höher (neu → 2, höchstens 3), nochmal → Box 1. «Nur Lücken» nimmt Box 1 und 2 (Auftrag; Regeln: Claude).
+- **Reihenfolge einer neuen Runde:** Box 1, neue Karten, Box 2, Box 3; innerhalb einer Box nach Rang oder, mit der Einstellung «Gemischte Reihenfolge» aus v1, gemischt (Standard aus) (Claude).
+- **Rückgängig:** mehrere Schritte innerhalb des laufenden Stapels; Karte, Ergebnis und Box sind danach wie vorher. Der Verlauf wird nicht gespeichert und endet mit dem Stapel (Auftrag: «Rückgängig für den letzten Wisch»; mehrere Schritte: Claude).
+- **«Nur blättern»:** vor und zurück ohne Bewertung; Boxen und Ergebnisse bleiben unberührt (Auftrag).
+- **Speicher:** `localStorage`, Schlüssel `boersen-atlas`, Version 1: Deck, Filter, Einstellungen, Boxen mit Zählern pro Firma, die laufende Runde und der Rekord von «Grösser?». Beim Laden wird alles geprüft; Unbekanntes und Kaputtes fällt weg. Eine gespeicherte Runde gilt nur für dieselben Deck- und Filterwerte. Ist der Speicher gesperrt, läuft alles im Arbeitsspeicher weiter, und das Filter-Sheet sagt es. «Lernstand zurücksetzen» braucht zwei Tipps (Claude).
+  **Grund:** Auftrag (Feedback 1, Filter, Lernstand). Box 1 zuerst, weil dort die Lücken liegen; neue Karten vor Box 2 und 3, damit jede Firma bald einmal kommt. Reine Funktionen in `src/lib/learn/` mit Unit-Tests: Zähler wächst nie, jede Nochmal-Karte kommt genau einmal zurück, Boxen, Undo, Blättern, Filter, Speicher mit Fallback.
