@@ -7,8 +7,8 @@
  */
 
 export const MINUS = '−';
-export const NBSP = ' ';
-export const THIN_NBSP = ' ';
+export const NBSP = '\u00a0';
+export const THIN_NBSP = '\u202f';
 const GROUP = '’';
 
 /** Unit words for amounts given in billions (Milliarden) and trillions (Billionen). */
