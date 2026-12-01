@@ -11,8 +11,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { DATA_UPDATE } from '@/config';
-import { COMPANIES } from '@/lib/data';
-import { matchCompanies, readMarketRows } from '@/lib/data/update';
+import { COMPANIES, META } from '@/lib/data';
+import { matchCompanies, planUpdate, readMarketRows, renderReport } from '@/lib/data/update';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 const fixture = join(repo, 'tests', 'fixtures', 'cmc-3-rows.csv');
@@ -50,6 +50,21 @@ describe('3-row companiesmarketcap.com sample', () => {
       ['apple', 'ticker'],
     ]);
     expect(result.missing).toHaveLength(LISTED - 3);
+  });
+
+  it('blocks the update and hints that the CSV covers only part of the list', () => {
+    const { rows } = readMarketRows(readFileSync(fixture, 'utf8'), 'sample.csv', DATA_UPDATE);
+    const plan = planUpdate(COMPANIES, META, rows, { asOf: '2026-12-01' }, DATA_UPDATE);
+    expect(plan.blocking).toEqual([`${LISTED - 3} kotierte Firmen nicht in der CSV gefunden`]);
+    const report = renderReport(plan, {
+      files: [{ name: 'sample.csv', rows: 3 }],
+      problems: [],
+      dryRun: true,
+      verbose: false,
+      written: [],
+      previousAsOf: META.asOf,
+    });
+    expect(report).toContain('Fehlt mehr als die Hälfte? Dann enthält die CSV nur einen Teil');
   });
 
   it('--dry-run: shows the report, writes nothing and exits with 1 (blocked)', () => {
