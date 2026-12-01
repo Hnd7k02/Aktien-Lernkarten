@@ -271,6 +271,76 @@
       "id": "usdchf",
       "title": "Trading Economics: Swiss franc at 0.84 (13.11.2026)",
       "url": "https://tradingeconomics.com/switzerland/currency/news/601255"
+    },
+    {
+      "id": "ah-fx-cfets",
+      "title": "Sohu: CFETS-Mittelkurse vom 30.11.2026 (USD/CNY 6.7080, HKD/CNY 0.85656)",
+      "url": "https://www.sohu.com/a/1108161783_120988576"
+    },
+    {
+      "id": "ah-a-icbc",
+      "title": "Xueqiu: ICBC A-Aktie (SH601398), Schlusskurs 30.11.2026",
+      "url": "https://www.xueqiu.com/S/SH601398"
+    },
+    {
+      "id": "ah-a-abc",
+      "title": "Xueqiu: ABC A-Aktie (SH601288), Schlusskurs 30.11.2026; zeigt auch CCB und BOC",
+      "url": "https://www.xueqiu.com/S/SH601288"
+    },
+    {
+      "id": "ah-h-icbc",
+      "title": "Investing.com: ICBC (1398), historische Kurse, Schlusskurs 30.11.2026",
+      "url": "https://uk.investing.com/equities/icbc-historical-data"
+    },
+    {
+      "id": "ah-h-abc",
+      "title": "Investing.com: Agricultural Bank of China (1288), Vortageskurs auf der Seite vom 01.12.2026",
+      "url": "https://ng.investing.com/equities/agricultural-bank-of-china"
+    },
+    {
+      "id": "ah-h-ccb",
+      "title": "Sohu: CCB H-Aktie (0939), Schlusskurs 30.11.2026",
+      "url": "https://www.sohu.com/a/1108463836_122123195"
+    },
+    {
+      "id": "ah-h-boc",
+      "title": "Sohu: BOC H-Aktie (3988), Schlusskurs 30.11.2026",
+      "url": "https://www.sohu.com/a/1108392378_114984"
+    },
+    {
+      "id": "ah-icbc-shares",
+      "title": "ICBC: Mitteilung mit den A- und H-Aktien (Stand 06.09.2026)",
+      "url": "https://v.icbc.com.cn/userfiles/resources/icbcltd/download/2026/Announcement20260910_1.pdf"
+    },
+    {
+      "id": "ah-abc-shares",
+      "title": "ABC: Mitteilung mit den A- und H-Aktien (Sept. 2026)",
+      "url": "https://www.abchina.com/en//investor-relations/corporate-announcements/Announcements/202609/W020260910563186813111.pdf"
+    },
+    {
+      "id": "ah-icbc-abc-placement",
+      "title": "Yicai: Kapitalerhöhung ICBC und ABC, Zustimmung der Börse am 11.11.2026, Registrierung bei der CSRC ausstehend",
+      "url": "https://www.yicai.com/news/103437120.html"
+    },
+    {
+      "id": "ah-ccb-shares-1",
+      "title": "Tiger Brokers: CCB, Aktien nach der Platzierung 2025",
+      "url": "https://www.itiger.com/news/1178478996"
+    },
+    {
+      "id": "ah-ccb-shares-2",
+      "title": "Tiger Brokers: CCB, Aktien 2026",
+      "url": "https://www.itiger.com/news/1106448532"
+    },
+    {
+      "id": "ah-boc-shares-1",
+      "title": "Tiger Brokers: BOC, Aktien nach der Platzierung 2025",
+      "url": "https://www.itiger.com/news/1195640433"
+    },
+    {
+      "id": "ah-boc-shares-2",
+      "title": "HKEXnews: Bank of China, Meldung vom 03.08.2026",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0803/2026080301386.pdf"
     }
   ]
 }

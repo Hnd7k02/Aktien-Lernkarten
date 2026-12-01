@@ -7,7 +7,8 @@ import { describe, expect, it } from 'vitest';
 import { DECK_ANCHORS } from '@/config';
 import { COMPANIES, META, companiesOf, companyById, sizeUsdBn } from '@/lib/data';
 import { errorsOf, formatIssue, warningsOf } from '@/lib/data/issues';
-import { checkShape } from '@/lib/data/schema';
+import type { AhListings } from '@/lib/data/ah';
+import { checkAhShape, checkShape } from '@/lib/data/schema';
 import { DECK_IDS } from '@/lib/data/types';
 import { readmeAsOfDates, toJson } from '@/lib/data/update';
 import { validateData } from '@/lib/data/validate';
@@ -15,6 +16,8 @@ import { fmtDate } from '@/lib/format';
 
 const read = (path: string): string =>
   readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+
+const AH = JSON.parse(read('data/ah-listings.json')) as AhListings;
 
 describe('data files', () => {
   it('have the shape of data/README.md', () => {
@@ -26,7 +29,7 @@ describe('data files', () => {
   });
 
   it('are consistent: ids, ranks, groups, keys, sources, anchors', () => {
-    const issues = validateData(COMPANIES, META, { anchors: DECK_ANCHORS });
+    const issues = validateData(COMPANIES, META, { anchors: DECK_ANCHORS, ah: AH });
     for (const w of warningsOf(issues)) console.warn(formatIssue(w));
     expect(errorsOf(issues).map(formatIssue)).toEqual([]);
   });
@@ -34,6 +37,13 @@ describe('data files', () => {
   it('are stored in the canonical JSON format', () => {
     expect(read('data/companies.json')).toBe(toJson(COMPANIES));
     expect(read('data/meta.json')).toBe(toJson(META));
+    expect(read('data/ah-listings.json')).toBe(toJson(AH));
+  });
+
+  it('include valid A+H inputs (D-16) that match companies.json', () => {
+    expect(checkAhShape(AH).map(formatIssue)).toEqual([]);
+    // validateData with { ah } above checks date, ids, sources and every value.
+    expect(AH.companies.map((c) => c.id).sort()).toEqual(['abc', 'boc', 'ccb', 'icbc']);
   });
 
   it('keep the file order deck → group → rank', () => {

@@ -4823,32 +4823,38 @@
     "sources": []
   },
   {
-    "id": "ccb",
+    "id": "icbc",
     "deck": "world",
     "group": "ranked",
     "rank": 6,
-    "name": "China Construction Bank",
+    "name": "ICBC",
     "aliases": [
-      "CCB"
+      "Industrial and Commercial Bank"
     ],
-    "ticker": "601939 · Shanghai / 0939 · HK",
+    "ticker": "1398 · HKEX / 601398 · Shanghai",
     "hq": "Peking",
     "country": "CN",
     "sector": "fin",
-    "marketCapUsdBn": 485.7,
+    "marketCapUsdBn": 447,
     "valuation": null,
     "revenueNote": null,
     "badge": null,
     "listingNote": null,
-    "summary": "Zweitgrösste Bank der Welt nach Bilanzsumme – staatlich kontrolliert, stark bei Hypotheken und Infrastrukturkrediten.",
+    "summary": "Grösste Bank der Welt nach Bilanzsumme (rund USD 7 Bio.) – staatlich kontrolliert.",
     "facts": [
-      "Eine der «Big Four» der chinesischen Staatsbanken.",
-      "Finanziert Infrastruktur und Wohnungsbau.",
-      "Mehrheitseigner ist der Staatsfonds Central Huijin."
+      "Industrial and Commercial Bank of China: Firmen- und Privatkunden.",
+      "Riesig, aber tief bewertet (Kurs-Buchwert-Verhältnis unter 1).",
+      "Teil der «Big Four»."
     ],
     "ai": null,
-    "mnemonic": null,
-    "sources": []
+    "mnemonic": "ICBC = grösste Bilanz der Welt",
+    "sources": [
+      "ah-a-icbc",
+      "ah-h-icbc",
+      "ah-icbc-shares",
+      "ah-icbc-abc-placement",
+      "ah-fx-cfets"
+    ]
   },
   {
     "id": "cxmt",
@@ -4931,7 +4937,7 @@
     "hq": "Peking",
     "country": "CN",
     "sector": "fin",
-    "marketCapUsdBn": 405.3,
+    "marketCapUsdBn": 391.8,
     "valuation": null,
     "revenueNote": null,
     "badge": null,
@@ -4944,20 +4950,60 @@
     ],
     "ai": null,
     "mnemonic": null,
-    "sources": []
+    "sources": [
+      "ah-a-abc",
+      "ah-h-abc",
+      "ah-abc-shares",
+      "ah-icbc-abc-placement",
+      "ah-fx-cfets"
+    ]
+  },
+  {
+    "id": "ccb",
+    "deck": "world",
+    "group": "ranked",
+    "rank": 10,
+    "name": "China Construction Bank",
+    "aliases": [
+      "CCB"
+    ],
+    "ticker": "601939 · Shanghai / 0939 · HK",
+    "hq": "Peking",
+    "country": "CN",
+    "sector": "fin",
+    "marketCapUsdBn": 351.1,
+    "valuation": null,
+    "revenueNote": null,
+    "badge": null,
+    "listingNote": null,
+    "summary": "Zweitgrösste Bank der Welt nach Bilanzsumme – staatlich kontrolliert, stark bei Hypotheken und Infrastrukturkrediten.",
+    "facts": [
+      "Eine der «Big Four» der chinesischen Staatsbanken.",
+      "Finanziert Infrastruktur und Wohnungsbau.",
+      "Mehrheitseigner ist der Staatsfonds Central Huijin."
+    ],
+    "ai": null,
+    "mnemonic": null,
+    "sources": [
+      "ah-a-abc",
+      "ah-h-ccb",
+      "ah-ccb-shares-1",
+      "ah-ccb-shares-2",
+      "ah-fx-cfets"
+    ]
   },
   {
     "id": "boc",
     "deck": "world",
     "group": "ranked",
-    "rank": 10,
+    "rank": 11,
     "name": "Bank of China",
     "aliases": [],
     "ticker": "601988 · Shanghai",
     "hq": "Peking",
     "country": "CN",
     "sector": "fin",
-    "marketCapUsdBn": 353.7,
+    "marketCapUsdBn": 324.4,
     "valuation": null,
     "revenueNote": null,
     "badge": null,
@@ -4970,35 +5016,13 @@
     ],
     "ai": null,
     "mnemonic": null,
-    "sources": []
-  },
-  {
-    "id": "icbc",
-    "deck": "world",
-    "group": "ranked",
-    "rank": 11,
-    "name": "ICBC",
-    "aliases": [
-      "Industrial and Commercial Bank"
-    ],
-    "ticker": "1398 · HKEX / 601398 · Shanghai",
-    "hq": "Peking",
-    "country": "CN",
-    "sector": "fin",
-    "marketCapUsdBn": 350,
-    "valuation": null,
-    "revenueNote": null,
-    "badge": null,
-    "listingNote": null,
-    "summary": "Grösste Bank der Welt nach Bilanzsumme (rund USD 7 Bio.) – staatlich kontrolliert.",
-    "facts": [
-      "Industrial and Commercial Bank of China: Firmen- und Privatkunden.",
-      "Riesig, aber tief bewertet (Kurs-Buchwert-Verhältnis unter 1).",
-      "Teil der «Big Four»."
-    ],
-    "ai": null,
-    "mnemonic": "ICBC = grösste Bilanz der Welt",
-    "sources": []
+    "sources": [
+      "ah-a-abc",
+      "ah-h-boc",
+      "ah-boc-shares-1",
+      "ah-boc-shares-2",
+      "ah-fx-cfets"
+    ]
   },
   {
     "id": "astrazeneca",
