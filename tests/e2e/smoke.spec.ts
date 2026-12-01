@@ -1,7 +1,7 @@
 /**
  * Smoke tests of the built app under the GitHub Pages base path (DECISIONS D-05, D-12, D-17):
- * the card mode with flip and sheet, the styleguide, the disclaimer with the data date, fonts,
- * no horizontal scroll, axe (WCAG 2.2 AA).
+ * the card mode with flip and sheet, swiping and keys, the styleguide, the disclaimer with the data
+ * date, fonts, no horizontal scroll, axe (WCAG 2.2 AA).
  */
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
@@ -56,7 +56,12 @@ test.describe('Karten', () => {
   test('turns the card and rates it', async ({ page }) => {
     await page.locator('.face-front').click();
     await expect(page.locator('.flip')).toHaveAttribute('data-flipped', 'true');
-    await expect(page.locator('.face-back .value-main')).toHaveText('USD 391 Mrd.');
+    // Screen readers get the value as text; the visible digits roll up to it (ticker).
+    await expect(page.locator('.face-back .value-main .sr-only')).toHaveText('USD 391 Mrd.');
+    await expect(page.locator('.face-back .value-main .tk-strip').first()).toHaveAttribute(
+      'style',
+      /translateY\(-30%\)/,
+    );
     await expect(page.locator('.face-back figure.sizebar svg')).toHaveAttribute(
       'aria-label',
       /Roche/,
@@ -131,6 +136,56 @@ test.describe('Runde (Lernlogik)', () => {
     await page.getByRole('button', { name: 'Neue Runde mit 4 Karten' }).click();
     // Leitner: the cards known twice are mastered and come last; the others first
     await expect(page.locator('.progress-count')).toHaveText('0 / 4');
+  });
+});
+
+test.describe('Wischen (Karten-Stapel)', () => {
+  /** Drags the top card by dx with the mouse; `hold` waits before letting go (no flick). */
+  async function drag(page: Page, dx: number, hold = 0): Promise<void> {
+    const box = (await page.locator('.stack-top').boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + Math.min(box.height / 2, 220);
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx, y, { steps: 12 });
+    if (hold > 0) await page.waitForTimeout(hold);
+    await page.mouse.up();
+  }
+
+  test('right = gewusst, left = nochmal, short drags spring back; keys and undo', async ({
+    page,
+  }) => {
+    await page.goto('./');
+    const name = page.locator('.face-front .card-name');
+    const count = page.locator('.progress-count');
+    await expect(name).toHaveText('Roche');
+
+    // A short, slow drag is no rating and no tap: the card springs back, unturned.
+    await drag(page, 50, 250);
+    await expect(count).toHaveText('0 / 54');
+    await expect(page.locator('.flip')).toHaveAttribute('data-flipped', 'false');
+    await expect(page.locator('.stack-top')).not.toHaveAttribute('style', /translate3d/);
+
+    await drag(page, 220);
+    await expect(name).toHaveText('Novartis');
+    await expect(count).toHaveText('1 / 54');
+    await drag(page, -220);
+    await expect(name).toHaveText('Nestlé');
+    await expect(page.locator('.progress')).toHaveAttribute('aria-label', /1 gewusst, 1 nochmal/);
+    // The leaving cards fly out and are gone.
+    await expect(page.locator('.flights')).toHaveCount(0);
+
+    // Keys: space turns, → rates, Z takes it back (the card returns).
+    await page.keyboard.press(' ');
+    await expect(page.locator('.flip')).toHaveAttribute('data-flipped', 'true');
+    await page.keyboard.press('ArrowRight');
+    await expect(count).toHaveText('3 / 54');
+    await page.keyboard.press('z');
+    await expect(count).toHaveText('2 / 54');
+    await expect(name).toHaveText('Nestlé');
+    await expect(page.locator('.stack-top')).not.toHaveAttribute('style', /translate3d/);
+    await noHorizontalScroll(page);
+    await axe(page);
   });
 });
 
