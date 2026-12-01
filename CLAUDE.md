@@ -12,7 +12,7 @@ Eine Lern-Web-App fürs iPhone, mit der man ein Gefühl für die grössten Firme
 
 - **Öffentliches Repo (D-02).** Keine Logos, Farben oder Schriften von Banken, keine internen Infos, keine persönlichen Daten: keine Namen von Personen in Code, Doku, Commits oder Screenshots. UBS kommt nur als eine der Schweizer Firmen und als Vergleichsanker vor.
 - **Lernhilfe, keine Anlageberatung.** Footer und README: «Lernhilfe, keine Anlageberatung. Börsenwerte Stand …». Das Datum kommt immer aus `data/meta.json` (`asOf`), nie von Hand (D-06).
-- **Daten sind Eingabe (D-08).** `data/companies.json` und `data/meta.json` sind die einzige Quelle. Texte nicht umformulieren. Fehler oder Veraltetes in `PROGRESS.md` melden, mit Quelle, nicht still ändern. Neue Firmen nur als Vorschlag mit Quelle in `PROGRESS.md`. Börsenwerte, Ränge und `asOf` ändert nur `npm run data:update` (D-10).
+- **Daten sind Eingabe (D-08).** `data/companies.json` und `data/meta.json` sind die einzige Quelle, dazu `data/ah-listings.json` für die A+H-Bewertung (D-16). Texte nicht umformulieren. Fehler oder Veraltetes in `PROGRESS.md` melden, mit Quelle, nicht still ändern. Neue Firmen nur als Vorschlag mit Quelle in `PROGRESS.md`. Börsenwerte, Ränge und `asOf` ändert nur `npm run data:update` (D-10), bei A+H-Firmen `npm run data:ah` (D-16).
 - **Zahlen de-CH:** ’ als Tausendertrennzeichen, Punkt als Dezimalzeichen, typografisches Minus, «USD 391 Mrd.», «USD 5.14 Bio.», «8 %». Immer über `src/lib/format.ts`, nie von Hand.
 - **Sprache:** Deutsch, Schweizer Schreibweise (ss statt ß), Du-Form, kurze Sätze.
 - **Design:** Tokens von Forward First 1:1 (`src/styles/tokens.css`): hell (Fläche `#f4f5f7`), weisse Karten, feine Linien, Radius 24 px, schwarze Pill-Buttons, Plus Jakarta Sans für Text, JetBrains Mono für Zahlen und Ticker, Farben nur zum Hervorheben. Akzente: Schweiz teal, USA blau, Welt violett, KI-Kette orange; gewusst grün, nochmal amber. Einen Tick futuristischer als Forward First (Ticker-Zahlen, Federn statt linearer Übergänge, leichte Glasflächen für Kopf- und Tab-Leiste), aber kein Neon und keine Effekte ohne Zweck. Kein Dark Mode in V1.
@@ -30,6 +30,7 @@ Astro 7 (static) · TypeScript strict · Preact-Islands · Vitest · Playwright 
 - `npm run e2e` = Playwright gegen `astro preview` (braucht vorher `npm run build`): WebKit iPhone 390 × 844, WebKit iPad 820 × 1180, Chromium 1440 × 900 und Chromium 390 × 844 mit Touch, jeweils mit axe. Die Sandbox hat kein WebKit: lokal `npm run e2e -- --project=chromium-390 --project=chromium-1440`; WebKit läuft in CI.
 - `npm run data:update -- <export.csv> [weitere.csv] [--as-of=JJJJ-MM-TT] [--usd-chf=0.84] [--dry-run] [--verbose] [--accept-jumps]` liest CSV-Exporte von companiesmarketcap.com, aktualisiert `marketCapUsdBn`, Ränge, `asOf` und das Datum im README und meldet, was nicht passt (D-10). Kein Netz. Exit-Code 0 = geschrieben oder Probelauf ohne Sperre, 1 = gesperrt, 2 = falscher Aufruf. `--root=<ordner>` nur für Tests.
 - `npm run data:normalize -- [--dry-run]` gleicht die Typografie aller Textfelder in `data/` an (’ zwischen Ziffern, geschütztes Leerzeichen vor %) und zeigt alt → neu (D-15). `npm run check` scheitert, solange «\d%» oder «\d'\d» in einem Text steht.
+- `npm run data:ah -- [--dry-run]` rechnet die A+H-Firmen aus `data/ah-listings.json` (A-Aktien × A-Kurs + H-Aktien × H-Kurs, in USD zu CFETS-Mittelkursen), zeigt die Rechnung und ordnet neu (D-16). Der Stand der Datei muss `meta.asOf` entsprechen; `data:update` übernimmt diese Firmen nie aus der CSV.
 - CI: `.github/workflows/ci.yml` auf `ubuntu-24.04` bei jedem Push auf `main` und `claude/**`.
 
 Kein Netz im Build: Astro-Telemetrie ist in `astro.config.mjs` aus (D-14). Astro 7 startet `astro preview` und `astro dev` sonst im Hintergrund; die Playwright-Config setzt darum `ASTRO_PREVIEW_BACKGROUND=0`. Ein verwaister Hintergrund-Server stoppt mit `npx astro preview stop`.
@@ -38,12 +39,12 @@ Sandbox-Hinweis: Node 24 liegt in `/opt/node24/bin`; vor den vorinstallierten No
 
 ## Wo was liegt
 
-- `data/` Eingabedaten (JSON, kanonisch formatiert, Prettier ignoriert sie) und ihre Beschreibung `data/README.md`.
+- `data/` Eingabedaten (JSON, kanonisch formatiert, Prettier ignoriert sie) und ihre Beschreibung `data/README.md`; `data/ah-listings.json` Eingaben der A+H-Bewertung (D-16).
 - `docs/MASTER_PROMPT.md` Auftrag · `docs/prototype/` Prototyp v1 (nur Logik-Referenz, Design nicht übernehmen) · `docs/feedback/` Screenshots zum Wiederholungs-Bug von v1.
 - `src/config.ts` alle änderbaren Entscheidungen an einem Ort (Anker pro Deck, Skalen, `data:update`).
-- `src/lib/format.ts` Zahlen und Daten de-CH · `src/lib/data/` Typen (`types.ts`), Zugriff (`index.ts`), Schema- und Konsistenzprüfung (`schema.ts`, `validate.ts`), Typografie der Texte (`text.ts`), CSV-Update (`csv.ts`, `update.ts`).
+- `src/lib/format.ts` Zahlen und Daten de-CH · `src/lib/data/` Typen (`types.ts`), Zugriff (`index.ts`), Schema- und Konsistenzprüfung (`schema.ts`, `validate.ts`), Typografie der Texte (`text.ts`), A+H-Bewertung (`ah.ts`), CSV-Update (`csv.ts`, `update.ts`).
 - `src/styles/` Tokens und Basis-CSS · `src/layouts/` · `src/components/` · `src/pages/`.
-- `scripts/data-update.ts` und `scripts/normalize-text.ts`: Kommandozeilen für `npm run data:update` und `npm run data:normalize`.
+- `scripts/data-update.ts`, `scripts/normalize-text.ts` und `scripts/ah-update.ts`: Kommandozeilen für `npm run data:update`, `data:normalize` und `data:ah`.
 - `tests/unit` Vitest · `tests/e2e` Playwright + axe · `tests/fixtures` Test-CSV.
 
 ## Phasen und Modelle
