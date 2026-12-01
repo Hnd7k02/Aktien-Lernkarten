@@ -49,6 +49,8 @@ function store(request, response) {
 
 async function page(request) {
   const network = fetch(request).then((response) => store(request, response));
+  // Offline the request fails after the stored copy has answered: not an error worth logging.
+  network.catch(() => undefined);
   const late = new Promise((resolve) => setTimeout(resolve, PAGE_TIMEOUT_MS, null));
   const first = await Promise.race([network.catch(() => null), late]);
   if (first) return first;
