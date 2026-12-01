@@ -8,14 +8,18 @@ import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/600.css';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
+import '@/styles/app.css';
 import Footer from '@/components/layout/Footer.astro';
 
 interface Props {
   title: string;
   description?: string;
+  /** «app»: the page is the app shell (own header, main and footer); «page»: plain page. */
+  shell?: 'app' | 'page';
 }
 
 const {
+  shell = 'page',
   title,
   description = 'Lernkarten zu den grössten Firmen der Schweiz, der USA und der Welt: was sie machen, wie gross sie sind und wo sie in der KI-Kette sitzen.',
 } = Astro.props;
@@ -39,9 +43,15 @@ const icon = `${import.meta.env.BASE_URL}favicon.svg`;
     <a class="skip-link" href="#main">
       Zum Inhalt springen
     </a>
-    <main id="main" tabindex="-1">
+    {shell === 'app' ? (
       <slot />
-    </main>
-    <Footer />
+    ) : (
+      <>
+        <main id="main" tabindex="-1">
+          <slot />
+        </main>
+        <Footer />
+      </>
+    )}
   </body>
 </html>
