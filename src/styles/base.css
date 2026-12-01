@@ -1,0 +1,170 @@
+/* Börsen-Atlas – base styles, from Forward First's base.css (reset, type, focus, buttons).
+   All values come from tokens.css. The design system of phase 1 builds on top of this. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ff-plane);
+  color: var(--ff-ink);
+  font-family: var(--ff-font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: var(--ff-linear-text);
+  text-decoration: none;
+}
+a:hover {
+  color: #1e40af;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ff-long);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.mono {
+  font-family: var(--ff-font-mono);
+  font-weight: 600;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: var(--ff-container);
+  margin: 0 auto;
+  padding-left: max(var(--ff-gutter), env(safe-area-inset-left));
+  padding-right: max(var(--ff-gutter), env(safe-area-inset-right));
+}
+
+@media (max-width: 640px) {
+  :root {
+    --ff-gutter: 16px;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--ff-touch);
+  padding: 0 20px;
+  border-radius: var(--ff-r-pill);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-dark {
+  background: var(--ff-ink);
+  color: #fff;
+}
+.btn-dark:hover {
+  background: #262b33;
+  color: #fff;
+}
+.btn-light {
+  background: var(--ff-surface);
+  color: var(--ff-ink);
+  border: 1px solid var(--ff-line-strong);
+}
+.btn-light:hover {
+  background: var(--ff-chip);
+  color: var(--ff-ink);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--ff-surface);
+  border: 1px solid var(--ff-line);
+  border-radius: var(--ff-r-card);
+}
+
+/* ---------- Accessibility ---------- */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--ff-r-control);
+  background: var(--ff-ink);
+  color: #fff;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 12px;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
