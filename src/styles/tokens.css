@@ -150,6 +150,7 @@
 
   /* Glas: Kopf- und Tab-Leiste */
   --glass-bg: rgba(244, 245, 247, 0.78);
+  --glass-bg-strong: rgba(244, 245, 247, 0.95);
   --glass-line: rgba(14, 17, 22, 0.08);
   --glass-blur: saturate(180%) blur(18px);
 

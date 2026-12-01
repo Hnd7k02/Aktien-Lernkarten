@@ -85,12 +85,17 @@ function linearStep(max: number, count: number): number {
   return niceCeil(max / count);
 }
 
+/** Approximate width of a tick label in px (JetBrains Mono 10 px: about 6.2 px per character). */
+export function labelWidth(label: string): number {
+  return label.length * 6.2;
+}
+
 /**
- * Ticks of a scale for a bar of `widthPx` pixels. Labels go to the major ticks (powers of ten and
- * the ends for log, every tick for linear) and are dropped where they would come closer than
- * `minGapPx`; the ends win.
+ * Ticks of a scale for a bar of `widthPx` pixels. Every tick at 1-2-5 gets a label where there is
+ * space (Schweiz: 5 · 10 · 20 · 50 · 100 · 200 · 500); labels that would touch their neighbour are
+ * dropped, the ends and the powers of ten first. Linear: a 1-2-5 step, every tick labelled.
  */
-export function ticks(scale: SizeScale, widthPx: number, minGapPx = 34): Tick[] {
+export function ticks(scale: SizeScale, widthPx: number, gapPx = 6): Tick[] {
   const out: Tick[] = [];
   if (scale.kind === 'log') {
     const first = Math.floor(Math.log10(scale.min));
@@ -99,11 +104,9 @@ export function ticks(scale: SizeScale, widthPx: number, minGapPx = 34): Tick[] 
       STEPS.forEach((step, i) => {
         const v = step * 10 ** exp;
         if (v < scale.min * (1 - 1e-9) || v > scale.max * (1 + 1e-9)) return;
-        out.push({ value: v, pos: position(scale, v), major: i === 0, label: null });
+        out.push({ value: v, pos: position(scale, v), major: i === 0, label: tickLabel(v) });
       });
     }
-    const ends = new Set([out[0], out.at(-1)]);
-    for (const t of out) if (t.major || ends.has(t)) t.label = tickLabel(t.value);
   } else {
     const step = linearStep(scale.max, 5);
     for (let k = 0; k * step <= scale.max * (1 + 1e-9); k++) {
@@ -111,19 +114,16 @@ export function ticks(scale: SizeScale, widthPx: number, minGapPx = 34): Tick[] 
       out.push({ value: v, pos: position(scale, v), major: true, label: tickLabel(v) });
     }
   }
-  // Drop labels that would collide: both ends stay, inner labels left to right.
-  const labelled = out.filter((t) => t.label !== null);
-  const left = labelled[0]!;
-  const right = labelled.at(-1)!;
-  const kept = new Set<Tick>([left, right]);
-  let prevX = left.pos * widthPx;
-  for (const t of labelled.slice(1, -1)) {
-    const x = t.pos * widthPx;
-    if (x - prevX >= minGapPx && right.pos * widthPx - x >= minGapPx) {
-      kept.add(t);
-      prevX = x;
-    }
+  // Ends and powers of ten get their label first, then the 2s and 5s where they still fit.
+  const x = (t: Tick): number => t.pos * widthPx;
+  const ends = new Set([out[0], out.at(-1)]);
+  const rank = (t: Tick): number => (ends.has(t) ? 0 : t.major ? 1 : 2);
+  const kept: Tick[] = [];
+  for (const t of [...out].sort((a, b) => rank(a) - rank(b) || a.pos - b.pos)) {
+    const w = labelWidth(t.label!);
+    const fits = kept.every((k) => Math.abs(x(k) - x(t)) >= (w + labelWidth(k.label!)) / 2 + gapPx);
+    if (fits || ends.has(t)) kept.push(t);
   }
-  for (const t of out) if (!kept.has(t)) t.label = null;
+  for (const t of out) if (!kept.includes(t)) t.label = null;
   return out;
 }

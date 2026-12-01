@@ -21,10 +21,14 @@ import SizeBar from './SizeBar';
 
 const DECK_LABEL = (c: Company): string => META.decks[c.deck].label;
 
-/** «#5 Schweiz», «Privat · USA» or «KI-Bonus · Welt», in the colour of the deck. */
-export function DeckBadge({ company }: { company: Company }) {
-  const label =
-    company.group === 'ranked'
+/**
+ * Deck badge in the colour of the deck. The back says «#5 Schweiz», «Privat · USA» or
+ * «KI-Bonus · Welt»; the front only names the deck, so the size is not given away.
+ */
+export function DeckBadge({ company, detail = true }: { company: Company; detail?: boolean }) {
+  const label = !detail
+    ? DECK_LABEL(company)
+    : company.group === 'ranked'
       ? `#${company.rank} ${DECK_LABEL(company)}`
       : `${company.group === 'private' ? 'Privat' : 'KI-Bonus'} · ${DECK_LABEL(company)}`;
   return (
@@ -40,7 +44,7 @@ export function CardFront({ company, onFlip }: { company: Company; onFlip?: () =
   return (
     <div class="card card-front">
       <div class="card-top">
-        <DeckBadge company={company} />
+        <DeckBadge company={company} detail={false} />
         <span class="card-place">{placeText(company)}</span>
       </div>
       <div>
@@ -119,6 +123,12 @@ export function CardBack({ company, deck, scaleKind, onFlip }: BackProps) {
       {kind !== 'none' && <SizeBar company={company} scale={scale} anchors={anchors} />}
 
       <p class="what">{company.summary}</p>
+      {company.mnemonic && (
+        <p class="mnemonic">
+          <span class="block-label">Merke</span>
+          {company.mnemonic}
+        </p>
+      )}
       <ul class="facts">
         {company.facts.map((f) => (
           <li key={f}>{f}</li>
@@ -137,13 +147,6 @@ export function CardBack({ company, deck, scaleKind, onFlip }: BackProps) {
           </div>
           <p>{company.ai.role}</p>
         </div>
-      )}
-
-      {company.mnemonic && (
-        <p class="mnemonic">
-          <span class="block-label">Merke</span>
-          {company.mnemonic}
-        </p>
       )}
 
       {onFlip && (

@@ -612,6 +612,8 @@
 
 /* ---------- Tab bar ---------- */
 .tabbar {
+  /* More opaque than the header: card text must not shine through (feedback phase 1). */
+  background: var(--glass-bg-strong);
   position: fixed;
   left: 0;
   right: 0;
