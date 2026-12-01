@@ -151,9 +151,18 @@ export const MODES: readonly { id: Mode; label: string; title: string; Icon: typ
     { id: 'chain', label: 'KI-Kette', title: 'KI-Kette', Icon: IconChain },
   ];
 
-export function TabBar({ mode, onChange }: { mode: Mode; onChange: (mode: Mode) => void }) {
+export function TabBar({
+  mode,
+  onChange,
+  inert = false,
+}: {
+  mode: Mode;
+  onChange: (mode: Mode) => void;
+  /** Behind an open sheet. */
+  inert?: boolean;
+}) {
   return (
-    <nav class="tabbar glass" aria-label="Modi">
+    <nav class="tabbar glass" aria-label="Modi" inert={inert}>
       <div class="tabbar-inner">
         {MODES.map(({ id, label, title, Icon }) => (
           <button

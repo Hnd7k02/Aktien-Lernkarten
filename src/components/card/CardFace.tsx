@@ -40,6 +40,13 @@ export function DeckBadge({ company, detail = true }: { company: Company; detail
   );
 }
 
+/** Class of a big company name: long single words get a smaller size instead of breaking. */
+export function nameClass(name: string): string {
+  const longest = Math.max(...name.split(/[\s-]+/).map((w) => w.length));
+  if (longest >= 16) return 'card-name is-xlong';
+  return longest >= 12 ? 'card-name is-long' : 'card-name';
+}
+
 export function CardFront({ company, onFlip }: { company: Company; onFlip?: () => void }) {
   const sector = META.sectors[company.sector] ?? company.sector;
   return (
@@ -49,7 +56,7 @@ export function CardFront({ company, onFlip }: { company: Company; onFlip?: () =
         <span class="card-place">{placeText(company)}</span>
       </div>
       <div>
-        <h2 class="card-name">{company.name}</h2>
+        <h2 class={nameClass(company.name)}>{company.name}</h2>
         <p class="card-ticker">{company.ticker}</p>
       </div>
       <div class="card-bottom">

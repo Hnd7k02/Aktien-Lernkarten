@@ -25,6 +25,7 @@ import {
   newRound,
   orderForRound,
   rate,
+  record,
   startRepetition,
   tally,
   undo,
@@ -41,7 +42,14 @@ import {
 } from '@/lib/learn/storage';
 import CardStack, { type Dir, type Entry, type Flight, type StackApi } from './card/CardStack';
 import Flights, { type FlightItem } from './card/Flights';
+import CardSheet from './CardSheet';
 import FilterSheet from './FilterSheet';
+import Chain from './modes/Chain';
+import Duel from './modes/Duel';
+import Overview from './modes/Overview';
+import { NO_SCORE, scored, type Score } from './modes/parts';
+import Quiz from './modes/Quiz';
+import Who from './modes/Who';
 import RoundEnd from './RoundEnd';
 import {
   DeckSwitch,
@@ -111,6 +119,12 @@ export default function App() {
   const [entry, setEntry] = useState<Entry | null>(null);
   const [flights, setFlights] = useState<FlightItem[]>([]);
   const [announce, setAnnounce] = useState('');
+  // Card opened from a mode («Karte ansehen», overview, treemap, KI-Kette).
+  const [detailId, setDetailId] = useState<string | null>(null);
+  // Scores of this visit (not stored); the record of «Grösser?» is stored.
+  const [whoScore, setWhoScore] = useState<Score>(NO_SCORE);
+  const [quizScore, setQuizScore] = useState<Score>(NO_SCORE);
+  const [duelStreak, setDuelStreak] = useState(0);
   const flightNo = useRef(0);
   const stack = useRef<StackApi | null>(null);
 
@@ -141,9 +155,15 @@ export default function App() {
     store.current.save({ deck, filters, settings, progress, round, duelBest });
   }, [loaded, deck, filters, settings, progress, round, duelBest]);
 
-  const poolSize = useMemo(
-    () => pool(COMPANIES, deck, filters, progress).length,
+  const selection = useMemo(
+    () => pool(COMPANIES, deck, filters, progress),
     [deck, filters, progress],
+  );
+  const poolSize = selection.length;
+  // Wrong answers in the quiz modes come from the whole deck (v1).
+  const reference = useMemo(
+    () => (deck === 'all' ? COMPANIES : COMPANIES.filter((c) => c.deck === deck)),
+    [deck],
   );
   const company = (i: number): Company | null => {
     const cid = round.pass.ids[i];
@@ -220,7 +240,7 @@ export default function App() {
   // Keys (as in v1): → gewusst, ← nochmal, space or enter turns the card, Z or ⌫ undoes.
   const onKey = useRef<(e: KeyboardEvent) => void>(() => undefined);
   onKey.current = (e) => {
-    if (mode !== 'cards' || sheetOpen || !current) return;
+    if (mode !== 'cards' || sheetOpen || detailId !== null || !current) return;
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const { field, control } = keyTarget(e);
     if (field) return;
@@ -243,10 +263,28 @@ export default function App() {
 
   const title = MODES.find((m) => m.id === mode)?.title ?? '';
   const showRating = mode === 'cards' && current !== null;
+  const modal = sheetOpen || detailId !== null;
+  const detail = detailId ? (companyById(detailId) ?? null) : null;
+  const clearFilters = filtersActive(filters) ? () => select(deck, NO_FILTERS) : null;
+  const modeKey = `${mode}|${roundKey(deck, filters)}`;
+  const changeMode = (m: Mode): void => {
+    setMode(m);
+    setFlights([]);
+    scrollToTop();
+  };
+  const onWho = (cid: string, ok: boolean): void => {
+    setWhoScore((s) => scored(s, ok));
+    setProgress((p) => record(p, cid, ok ? 'known' : 'again'));
+  };
+  const onDuel = (ok: boolean): void => {
+    const streak = ok ? duelStreak + 1 : 0;
+    setDuelStreak(streak);
+    if (streak > duelBest) setDuelBest(streak);
+  };
 
   return (
     <div class={`app${showRating ? ' has-rating' : ''}`} data-deck={deck}>
-      <header class="app-header glass">
+      <header class="app-header glass" inert={modal}>
         <div class="app-header-inner">
           <h1 class="sr-only">Börsen-Atlas: {title}</h1>
           <div class="app-header-row">
@@ -267,7 +305,7 @@ export default function App() {
         </div>
       </header>
 
-      <main class="app-main" id="main" tabIndex={-1}>
+      <main class="app-main" id="main" tabIndex={-1} inert={modal}>
         {mode === 'cards' &&
           (current ? (
             <div class="stage">
@@ -300,12 +338,46 @@ export default function App() {
               onClearFilters={() => select(deck, NO_FILTERS)}
             />
           ))}
-        {mode !== 'cards' && (
-          <div class="card placeholder">
-            <h2>{title}</h2>
-            <p>Dieser Modus folgt in Phase 4.</p>
-          </div>
+        {mode === 'who' && (
+          <Who
+            key={modeKey}
+            pool={selection}
+            reference={reference}
+            score={whoScore}
+            onAnswer={onWho}
+            onOpen={setDetailId}
+            onClearFilters={clearFilters}
+            keysOn={!modal}
+          />
         )}
+        {mode === 'duel' && (
+          <Duel
+            key={modeKey}
+            pool={selection}
+            streak={duelStreak}
+            best={duelBest}
+            onAnswer={onDuel}
+            onOpen={setDetailId}
+            onClearFilters={clearFilters}
+            keysOn={!modal}
+          />
+        )}
+        {mode === 'quiz' && (
+          <Quiz
+            key={modeKey}
+            pool={selection}
+            reference={reference}
+            score={quizScore}
+            onAnswer={(ok) => setQuizScore((s) => scored(s, ok))}
+            onOpen={setDetailId}
+            onClearFilters={clearFilters}
+            keysOn={!modal}
+          />
+        )}
+        {mode === 'overview' && (
+          <Overview key={modeKey} pool={selection} progress={progress} onOpen={setDetailId} />
+        )}
+        {mode === 'chain' && <Chain pool={selection} onOpen={setDetailId} />}
         <Disclaimer />
       </main>
 
@@ -321,7 +393,7 @@ export default function App() {
         {announce}
       </p>
 
-      {showRating && (
+      {showRating && !modal && (
         <RatingBar
           onAgain={() => stack.current?.fling(-1)}
           onKnown={() => stack.current?.fling(1)}
@@ -331,8 +403,16 @@ export default function App() {
           browseOnly={settings.browseOnly}
         />
       )}
-      <TabBar mode={mode} onChange={setMode} />
+      <TabBar mode={mode} onChange={changeMode} inert={modal} />
 
+      {detail && (
+        <CardSheet
+          company={detail}
+          deck={deck}
+          scaleKind={settings.scaleKind}
+          onClose={() => setDetailId(null)}
+        />
+      )}
       {sheetOpen && (
         <FilterSheet
           filters={filters}

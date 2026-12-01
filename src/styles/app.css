@@ -392,6 +392,12 @@
   line-height: 1.04;
   overflow-wrap: anywhere;
 }
+.card-name.is-long {
+  font-size: clamp(26px, 8vw, 38px);
+}
+.card-name.is-xlong {
+  font-size: clamp(22px, 6.4vw, 32px);
+}
 .card-back .card-name {
   font-size: 26px;
   letter-spacing: -0.025em;
@@ -820,6 +826,10 @@
   gap: 12px;
   margin-bottom: 8px;
 }
+/* With a hidden title, the close button still sits on the right. */
+.sheet-head .icon-btn {
+  margin-left: auto;
+}
 .sheet-title {
   font-size: 20px;
   font-weight: 800;
@@ -945,17 +955,519 @@ kbd {
   cursor: pointer;
 }
 
-/* ---------- Placeholder for modes of later phases ---------- */
-.placeholder {
-  padding: 28px 22px;
-  text-align: center;
+/* ---------- Modes: shared ---------- */
+.mode {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.score-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-family: var(--ff-font-mono);
+  font-size: 13px;
+  font-weight: 600;
   color: var(--ff-ink-2);
 }
-.placeholder h2 {
+.mode-q {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.mode-lead,
+.mode-note {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ff-muted);
+}
+.mode-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 20px;
+}
+.mode-empty h2 {
+  font-size: 22px;
+  font-weight: 800;
+}
+.qcard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+}
+.qtype {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--deck-text, var(--ff-muted));
+}
+.qcard .seg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--ff-r-pill);
+  background: var(--deck);
+  flex: 0 0 auto;
+}
+.qsize {
+  font-family: var(--ff-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ff-ink-2);
+}
+
+/* Answer buttons: two columns for names and places, one for descriptions. */
+.opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.opts.is-long {
+  grid-template-columns: minmax(0, 1fr);
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid var(--ff-line);
+  border-radius: var(--ff-r-box);
+  background: var(--ff-surface);
+  color: var(--ff-ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--ff-shadow-control);
+  transition:
+    transform var(--gentle-ms) var(--gentle),
+    background-color var(--gentle-ms) var(--gentle);
+}
+.opts.is-long .opt {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.opt:hover:not(:disabled) {
+  border-color: var(--ff-line-strong);
+}
+.opt:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.opt kbd {
+  flex: 0 0 auto;
+}
+.opt-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.opt:disabled {
+  cursor: default;
+}
+.opt.is-right {
+  border-color: var(--known);
+  background: var(--known-soft);
+  color: var(--known-text);
+}
+.opt.is-wrong {
+  border-color: var(--again);
+  background: var(--again-soft);
+  color: var(--again-text);
+}
+.opt.is-other {
+  color: var(--ff-muted);
+  box-shadow: none;
+}
+/* Key numbers only where there is a keyboard (fine pointer with hover). */
+.opt kbd,
+.duel-tile kbd {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .opt kbd,
+  .duel-tile kbd {
+    display: inline-block;
+  }
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--ff-r-box);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.feedback.is-ok {
+  background: var(--known-soft);
+  color: var(--known-text);
+}
+.feedback.is-no {
+  background: var(--again-soft);
+  color: var(--again-text);
+}
+.feedback p {
+  font-weight: 600;
+}
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ---------- Grösser? ---------- */
+.duel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.duel-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 210px;
+  padding: 16px 14px;
+  border: 1px solid var(--ff-line);
+  border-radius: var(--ff-r-card);
+  background: var(--ff-surface);
+  color: var(--ff-ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition:
+    transform var(--gentle-ms) var(--gentle),
+    border-color var(--gentle-ms) var(--gentle);
+}
+.duel-tile:active {
+  transform: scale(0.98);
+}
+.duel-tile kbd {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.duel-name {
   font-size: 20px;
   font-weight: 800;
-  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.duel-meta {
+  font-size: 12px;
+  color: var(--ff-muted);
+}
+.duel-value {
+  margin-top: auto;
+  font-family: var(--ff-font-mono);
+  font-size: 18px;
+  font-weight: 600;
+}
+.duel-kind {
+  font-size: 11px;
+  color: var(--ff-muted);
+}
+.duel-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--ff-r-pill);
+  background: var(--ff-chip);
+  overflow: hidden;
+}
+.duel-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--deck);
+  transition: width var(--spring-ms) var(--spring);
+}
+.duel-tile.is-win {
+  border: 2px solid var(--known);
+}
+.duel-tile.is-lose {
+  box-shadow: none;
+}
+
+/* ---------- Übersicht ---------- */
+.seg-wide {
+  flex: 0 0 auto;
+}
+.treemap {
+  margin: 0;
+}
+.treemap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+.tm-tile rect {
+  fill: var(--deck-soft);
+  stroke: var(--deck);
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+  transition: fill var(--gentle-ms) var(--gentle);
+}
+.tm-tile.is-valuation rect {
+  stroke-opacity: 1;
+  stroke-dasharray: 4 3;
+}
+.tm-tile:hover rect {
+  fill: var(--ff-surface);
+  stroke-opacity: 1;
+}
+.tm-name {
+  font-weight: 800;
+  fill: var(--ff-ink);
+}
+.tm-value {
+  font-family: var(--ff-font-mono);
+  font-weight: 600;
+  fill: var(--deck-text);
+}
+.treemap figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ff-muted);
+}
+
+.list-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.search input {
+  width: 100%;
+  min-height: var(--ff-touch);
+  padding: 0 16px;
+  border: 1px solid var(--ff-line-strong);
+  border-radius: var(--ff-r-pill);
+  background: var(--ff-surface);
   color: var(--ff-ink);
+  font: inherit;
+  font-size: 16px;
+}
+.list-count {
+  font-size: 13px;
+  color: var(--ff-muted);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ff-line);
+  border-radius: var(--ff-r-card);
+  background: var(--ff-surface);
+  overflow: hidden;
+}
+.list li + li {
+  border-top: 1px solid var(--ff-row);
+}
+.row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'rank main value'
+    'rank main box';
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ff-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.row:hover {
+  background: var(--ff-surface-2);
+}
+.row-rank {
+  grid-area: rank;
+  font-family: var(--ff-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--deck-text);
+}
+.row-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.row-name {
+  font-size: 15px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-main small {
+  font-size: 12px;
+  color: var(--ff-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-value {
+  grid-area: value;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--ff-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.row-value small {
+  font-family: var(--ff-font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ff-muted);
+}
+.row-box {
+  grid-area: box;
+  justify-self: end;
+  font-size: 11px;
+  font-weight: 800;
+}
+.row-box.is-known {
+  color: var(--known-text);
+}
+.row-box.is-near,
+.row-box.is-gap {
+  color: var(--again-text);
+}
+
+/* ---------- KI-Kette ---------- */
+.stations {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.station {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 22px;
+}
+/* The line that links the stations. */
+.station::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 34px;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ai-soft);
+}
+.station:last-child::before {
+  display: none;
+}
+.station-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--ff-r-pill);
+  background: var(--ai-soft);
+  color: var(--ai-text);
+  font-family: var(--ff-font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+.station-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.station-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.station-title small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ff-muted);
+}
+.station-text,
+.station-empty {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ff-ink-2);
+}
+.station-empty {
+  color: var(--ff-muted);
+}
+.station-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.co-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--ff-touch);
+  padding: 0 14px;
+  border: 1.5px solid var(--deck);
+  border-radius: var(--ff-r-pill);
+  background: var(--ff-surface);
+  color: var(--ff-ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.co-chip small {
+  font-family: var(--ff-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ff-muted);
+}
+.co-chip.is-main {
+  border-color: transparent;
+  background: var(--deck-soft);
+  color: var(--deck-text);
+}
+.co-chip.is-main small {
+  color: var(--deck-text);
+}
+
+/* ---------- Card in a sheet ---------- */
+.sheet-card .card-back {
+  padding: 4px 0 0;
+  border: 0;
+  box-shadow: none;
 }
 
 /* ---------- Wide screens ---------- */
