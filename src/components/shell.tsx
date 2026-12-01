@@ -103,12 +103,15 @@ export function RatingBar({
   onKnown,
   onUndo,
   canUndo,
+  canAgain = true,
   browseOnly,
 }: {
   onAgain: () => void;
   onKnown: () => void;
   onUndo: () => void;
   canUndo: boolean;
+  /** While browsing, «Zurück» on the first card has nowhere to go. */
+  canAgain?: boolean;
   browseOnly: boolean;
 }) {
   return (
@@ -123,7 +126,7 @@ export function RatingBar({
         >
           <IconUndo size={20} />
         </button>
-        <button type="button" class="rate rate-again" onClick={onAgain}>
+        <button type="button" class="rate rate-again" onClick={onAgain} disabled={!canAgain}>
           <IconArrowLeft size={18} />
           {browseOnly ? 'Zurück' : 'Nochmal'}
         </button>

@@ -4,6 +4,8 @@
 /* ---------- Shell ---------- */
 .app {
   min-height: 100dvh;
+  /* A dragged card must not widen the page (no horizontal scroll); clip keeps sticky working. */
+  overflow-x: clip;
   padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 24px);
 }
 .app.has-rating {
@@ -226,20 +228,97 @@
   position: relative;
   isolation: isolate;
 }
+/* The card on top: vertical pans scroll the page, horizontal drags swipe the card. */
+.stack-top {
+  position: relative;
+  z-index: 2;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.stack-top.is-dragging {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.stack-top.is-dragging .card {
+  box-shadow: var(--card-shadow-lift);
+}
+/* The next card lies behind it, lower and smaller; it comes up while the top card is dragged. */
 .stack-peek {
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
   transform: translateY(12px) scale(0.94);
   transform-origin: 50% 100%;
-  border-radius: var(--ff-r-card);
-  background: var(--ff-surface);
-  border: 1px solid var(--ff-line);
-  opacity: 0.75;
+  pointer-events: none;
 }
+.stack-peek .card {
+  box-shadow: none;
+}
+
+/* Labels while dragging: they stay in view below the header, even on a long back. */
+.swipe-labels {
+  position: sticky;
+  /* Below the header and the deck badge of the card. */
+  top: calc(env(safe-area-inset-top) + 180px);
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.swipe-label {
+  position: absolute;
+  top: 0;
+  padding: 6px 16px;
+  border: 2px solid currentColor;
+  border-radius: var(--ff-r-pill);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  box-shadow: var(--ff-shadow-card);
+}
+.swipe-label.is-right {
+  --label-rot: -8deg;
+  left: 20px;
+  background: var(--known-soft);
+  color: var(--known-text);
+  transform-origin: 0 50%;
+}
+.swipe-label.is-left {
+  --label-rot: 8deg;
+  right: 20px;
+  background: var(--again-soft);
+  color: var(--again-text);
+  transform-origin: 100% 50%;
+}
+.swipe-labels.is-browse .swipe-label {
+  background: var(--ff-surface);
+  color: var(--ff-ink);
+}
+
+/* Cards that leave fly out on their own layer, under the bars. */
+.flights {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flight {
+  position: absolute;
+  will-change: transform;
+}
+.flight .card {
+  box-shadow: var(--card-shadow-lift);
+}
+
 .flip {
   position: relative;
   perspective: 1600px;
+  /* Look at the upper part of the card, where the eye is, also on a long back. */
+  perspective-origin: 50% 280px;
 }
 .flip-inner {
   position: relative;
@@ -838,6 +917,23 @@
 .sheet-note {
   font-size: 13px;
   color: var(--ff-muted);
+}
+.keys-note {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .keys-note {
+    display: block;
+  }
+}
+kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--ff-line);
+  border-radius: 6px;
+  background: var(--ff-surface);
+  font-family: var(--ff-font-mono);
+  font-size: 12px;
+  color: var(--ff-ink-2);
 }
 .btn-text {
   min-height: var(--ff-touch);

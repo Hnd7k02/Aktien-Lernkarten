@@ -184,6 +184,11 @@ export default function FilterSheet({
               </button>
             ))}
           </div>
+          {/* Only where there is a keyboard (CSS: fine pointer with hover). */}
+          <p class="sheet-note keys-note">
+            Tastatur: <kbd>→</kbd> gewusst · <kbd>←</kbd> nochmal · <kbd>Leertaste</kbd> umdrehen ·{' '}
+            <kbd>Z</kbd> rückgängig
+          </p>
         </div>
 
         <div class="sheet-foot">
