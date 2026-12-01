@@ -146,3 +146,21 @@ Format: `D-xx · Datum · Herkunft`, dann Frage, Entscheid und Grund. Herkunft i
 - **Reduzierte Bewegung:** Die Karte folgt dem Finger, aber ohne Federn, Flug und Rollen.
   Alle Zahlen stehen in `SWIPE` (`src/config.ts`).
   **Grund:** Auftrag (Feedback 1, Design: Federn statt linearer Übergänge, Ticker, Marker). Die fliegende Kopie trennt Zustand und Animation: kein verschluckter Doppeltipp, keine verlorene Bewertung.
+
+## D-22 · 2026-12-01 · Auftrag, Details Claude
+
+**Frage:** Wie funktionieren die übrigen Modi (Phase 4)?
+**Entscheid:**
+
+- **Auswahl:** Alle Modi zeigen die Auswahl aus Deck und Filtern, auch Übersicht und KI-Kette. Falsche Antworten kommen aus dem ganzen Deck (bei «Alle» aus allen Decks), wie in v1.
+- **Wer bin ich?:** Beschreibung und Fakten mit geschwärztem Namen, dazu Branche, Land und Grösse; vier Namen, aus derselben Branche zuerst. Geschwärzt werden Name und Aliasse als ganze Wörter, auch im Genitiv («Roches»); Kürzel bis drei Zeichen nur in genau dieser Schreibweise. In v1 schwärzte «ST» auch «Chiphersteller». Die Antwort verschiebt die Leitner-Box wie eine Bewertung (v1).
+- **Grösser?:** Zwei Firmen mit Börsenwert oder Bewertung, 1.2× bis 40× auseinander (v1). Die Kacheln zeigen das Deck, aber keinen Rang, der die Antwort verriete. Danach rollen die Werte hoch, zwei Balken zeigen das Verhältnis, und eine Kachel öffnet ihre Karte. Die Serie gilt pro Besuch, der Rekord wird gespeichert.
+- **Quiz:** Was macht …? (Gewicht 2), Hauptsitz oder bei Welt-Firmen Land (1), Grösse (2, falls bekannt), KI-Rolle (2, falls vorhanden); Gewichte aus v1. Grössen-Antworten stehen aufsteigend und sind auf zwei Stellen gerundet; v1 zeigte exakte Vielfache, die die Antwort verrieten.
+- **Wiederholung:** Eine Firma kommt erst wieder, wenn acht andere dran waren, sofern genug da sind.
+- **Übersicht:** Grössen-Karte als Treemap (squarified; Fläche = Börsenwert, gestrichelt = letzte Bewertung, Tippen öffnet die Karte; Firmen ohne Bewertung stehen darunter) und Liste mit Suche (ohne Akzente, alle Wörter), Sortierung nach Rang, Wert oder Name und dem Stand der Box (Lücke, Fast, Sitzt). Die Treemap ist ein Bild mit Beschreibung; mit Tastatur und Screenreader öffnet die Liste jede Karte.
+- **KI-Kette:** Die 13 Stationen aus `meta.aiChain` als Weg, die Firmen als Chips nach Grösse; voll = Hauptrolle (erste Station), Umriss = weitere Rolle.
+- **Karte ansehen:** Sheet mit der Rückseite; der Hintergrund ist inert, der Fokus geht danach zurück.
+- **Tasten wie in v1:** 1–4 antworten, Enter oder → geht weiter.
+- **Was gespeichert wird:** Punkte («Richtig 3 von 5», Serie) gelten pro Besuch; gespeichert wird nur der Rekord. Der Modus wird nicht gespeichert, die App startet immer mit den Karten.
+  Zahlen in `DUEL` und `QUIZ` (`src/config.ts`).
+  **Grund:** Auftrag («Modi»), Logik aus v1 mit zwei Korrekturen (Schwärzen, Grössen-Antworten). Eine Auswahl für alle Modi ist leichter zu verstehen als Ausnahmen pro Modus.

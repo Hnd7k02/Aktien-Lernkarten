@@ -8,13 +8,20 @@ Arbeitsbranch: `claude/boersen-atlas-redesign-5411kd`. Auftrag: `docs/MASTER_PRO
 | 1     | Design-System: Tokens, Karte (Vorder- und Rückseite), Grössenbalken, Fortschritt, Navigation, Styleguide-Seite. **Stopp:** Screenshots bei 390 px, OK abwarten | Fable 5.2 · high | erledigt (OK) |
 | 2     | Lernlogik: Runden, Leitner-Boxen, Undo, Filter, Speicher; Unit-Tests                                                                                           | Opus 5.5 · high  | erledigt      |
 | 3     | Karten-Stapel mit Wischen, Flip, Ticker-Zahlen, Marker-Animation                                                                                               | Fable 5.2 · high | erledigt      |
-| 4     | Übrige Modi, Übersicht mit Treemap, KI-Kette                                                                                                                   | Fable 5.2 · high | offen         |
+| 4     | Übrige Modi, Übersicht mit Treemap, KI-Kette                                                                                                                   | Fable 5.2 · high | erledigt      |
 | 5     | PWA, GitHub-Pages-Workflow, README mit Screenshots, Lizenzen                                                                                                   | Opus 5.5 · high  | offen         |
 | 6     | Prüfung: `npm run check`, Playwright 390 (WebKit), 820 und 1440 inkl. axe und Wisch-Test, Daten-Konsistenz, Screenshots                                        | Opus 5.5 · xhigh | offen         |
 
 ## Nächster Schritt
 
-Phasen 2–5 am Stück, ohne Zwischenstopp und ohne Modellwechsel (D-17); diese Sitzung läuft durchgehend mit Opus 5.5. Als Nächstes Phase 4: übrige Modi, Übersicht mit Treemap, KI-Kette.
+Phasen 2–5 am Stück, ohne Zwischenstopp und ohne Modellwechsel (D-17); diese Sitzung läuft durchgehend mit Opus 5.5. Als Nächstes Phase 5: PWA, GitHub-Pages-Workflow, README.
+
+## Stand Phase 4 (01.12.2026)
+
+- Modi (D-22): Wer bin ich?, Grösser? (Serie, Rekord), Quiz (vier Fragearten), Übersicht mit Grössen-Karte (Treemap) und Liste (Suche, Sortierung, Box-Stand), KI-Kette mit 13 Stationen; jede Firma öffnet ihre Karte in einem Sheet.
+- Korrekturen gegenüber v1: Schwärzen nur ganzer Wörter («ST» schwärzte «Chiphersteller»), Grössen-Antworten gerundet statt exakte Vielfache.
+- Behoben: Eine Bewertung kurz vor dem Neuladen ging verloren (CI, WebKit iPad); das Filter-Sheet setzte den Fokus bei jedem Neuzeichnen auf «Schliessen».
+- Prüfungen: `npm run check` grün (156 Tests); Playwright in Chromium 390 und 1440 grün, ein Smoke-Test pro Modus mit axe.
 
 ## Stand Phase 3 (01.12.2026)
 
