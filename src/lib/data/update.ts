@@ -560,10 +560,18 @@ export function renderReport(plan: UpdatePlan, info: ReportInfo): string {
   if (plan.match.missing.length > 0) {
     out.push('', `Nicht gefunden (${plan.match.missing.length}); Symbol in src/config.ts → DATA_UPDATE.symbols eintragen:`);
     out.push(
-      ...plan.match.missing.map(
-        (c) => `  ${c.id}: ${c.name} (${c.ticker}), bisher ${fmtUsdBn(c.marketCapUsdBn ?? 0)}`,
+      ...limited(
+        plan.match.missing.map(
+          (c) => `  ${c.id}: ${c.name} (${c.ticker}), bisher ${fmtUsdBn(c.marketCapUsdBn ?? 0)}`,
+        ),
+        30,
       ),
     );
+    if (plan.match.missing.length > listed / 2) {
+      out.push(
+        '  Fehlt mehr als die Hälfte? Dann enthält die CSV nur einen Teil (z.B. ein Land): die globale Liste nehmen oder weitere CSV-Dateien angeben.',
+      );
+    }
   }
   if (plan.match.ambiguous.length > 0) {
     out.push('', `Mehrdeutig (${plan.match.ambiguous.length}):`);
