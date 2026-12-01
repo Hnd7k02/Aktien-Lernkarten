@@ -79,3 +79,9 @@ Format: `D-xx · Datum · Herkunft`, dann Frage, Entscheid und Grund. Herkunft i
 **Frage:** Was prüft die CI?
 **Entscheid:** `.github/workflows/ci.yml` auf `ubuntu-24.04`: Node aus `.nvmrc`, `npm ci`, `npm run check`, `npm run build`, Playwright mit Chromium und WebKit, Testergebnisse als Artefakt bei Fehlern. Läuft bei jedem Push auf `main` und `claude/**`, bei Pull Requests und von Hand. Netz nur für `npm ci` und den Browser-Download von Playwright.
 **Grund:** Wie Forward First. Ubuntu 24.04, weil die Playwright-Browser dort sicher verfügbar sind.
+
+## D-14 · 2026-12-01 · Claude
+
+**Frage:** Astro schickt beim Build anonyme Nutzungsdaten (Telemetrie), auch in CI. Passt das zu «keine Netzaufrufe im Build oder in CI»?
+**Entscheid:** Nein, die Telemetrie ist aus: `astro.config.mjs` setzt `ASTRO_TELEMETRY_DISABLED=1`, bevor Astro etwas senden kann (gilt für build, preview, sync, dev und check, lokal und in CI); die CI setzt die Variable zusätzlich. Netz gibt es nur für `npm ci` und den Browser-Download von Playwright in CI.
+**Grund:** Auftrag («Keine Netzaufrufe im Build oder in CI»). Astro sendet die Daten erst, nachdem es die Config geladen hat; darum genügt die Zeile dort.
