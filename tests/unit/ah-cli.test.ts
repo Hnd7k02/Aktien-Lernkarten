@@ -11,7 +11,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { COMPANIES } from '@/lib/data';
 import type { AhListings } from '@/lib/data/ah';
 import type { Company } from '@/lib/data/types';
-import { toJson } from '@/lib/data/update';
+import { rerank, toJson } from '@/lib/data/update';
 import { ahFixture } from './helpers/ah';
 import { syntheticCsv } from './helpers/market';
 
@@ -19,14 +19,19 @@ const repo = fileURLToPath(new URL('../../', import.meta.url));
 const tsx = join(repo, 'node_modules', '.bin', 'tsx');
 let dir: string;
 
-/** Temporary project; the banks get the old one-class values back, so data:ah has work. */
+/**
+ * Temporary project with the old one-class bank values and their ranks (as before D-16), so
+ * data:ah has work whatever the state of the real data.
+ */
 function project(ah: AhListings | null): string {
   const root = mkdtempSync(join(dir, 'project-'));
   mkdirSync(join(root, 'data'));
   const old: Record<string, number> = { ccb: 485.7, abc: 405.3, boc: 353.7, icbc: 350 };
-  const companies = (
-    JSON.parse(readFileSync(join(repo, 'data', 'companies.json'), 'utf8')) as Company[]
-  ).map((c) => (c.id in old ? { ...c, marketCapUsdBn: old[c.id]! } : c));
+  const companies = rerank(
+    (JSON.parse(readFileSync(join(repo, 'data', 'companies.json'), 'utf8')) as Company[]).map(
+      (c) => (c.id in old ? { ...c, marketCapUsdBn: old[c.id]! } : c),
+    ),
+  );
   writeFileSync(join(root, 'data', 'companies.json'), toJson(companies));
   cpSync(join(repo, 'data', 'meta.json'), join(root, 'data', 'meta.json'));
   cpSync(join(repo, 'README.md'), join(root, 'README.md'));
