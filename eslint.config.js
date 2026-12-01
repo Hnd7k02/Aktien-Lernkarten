@@ -34,4 +34,9 @@ export default [
       ],
     },
   },
+  {
+    // The service worker runs in its own global scope (DECISIONS D-23).
+    files: ['src/pwa/**/*.js'],
+    languageOptions: { globals: { ...globals.serviceworker } },
+  },
 ];
