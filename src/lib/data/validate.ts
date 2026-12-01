@@ -3,6 +3,7 @@
  * Errors fail the unit tests and block data:update; warnings are content questions for a human.
  */
 import { error, warning, type Issue } from './issues';
+import { forEachText, rawTypography } from './text';
 import { DECK_IDS, type Company, type DeckId, type Meta } from './types';
 
 export interface ValidateOptions {
@@ -187,6 +188,16 @@ function checkSpelling(companies: readonly Company[], meta: Meta, out: Issue[]):
   if (JSON.stringify(meta).includes('ß')) out.push(error('meta', 'ß statt ss (Schweizer Schreibweise)'));
 }
 
+/** «20%» or «100'000» left in a text field (D-15); npm run data:normalize fixes it. */
+function checkTypography(companies: readonly Company[], meta: Meta, out: Issue[]): void {
+  const check = (text: string, path: string): void => {
+    const raw = rawTypography(text);
+    if (raw !== null) out.push(error(path, `Typografie «${raw}»; npm run data:normalize`));
+  };
+  for (const c of companies) forEachText(c, c.id, check);
+  forEachText(meta, 'meta', check);
+}
+
 function checkAnchors(
   companies: readonly Company[],
   anchors: Readonly<Record<DeckId, readonly string[]>>,
@@ -218,6 +229,7 @@ export function validateData(
   checkRanks(companies, meta, out);
   checkKeys(companies, meta, out);
   checkSpelling(companies, meta, out);
+  checkTypography(companies, meta, out);
   if (options.anchors) checkAnchors(companies, options.anchors, out);
   if (meta.fx.usdChf < 0.5 || meta.fx.usdChf > 1.5) {
     out.push(warning('meta.fx.usdChf', `ungewöhnlicher Kurs ${meta.fx.usdChf}`));

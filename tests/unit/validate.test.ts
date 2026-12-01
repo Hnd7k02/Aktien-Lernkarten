@@ -149,6 +149,20 @@ describe('validateData', () => {
     expect(p).toContain('Fehler · meta: ß statt ss (Schweizer Schreibweise)');
   });
 
+  it('rejects raw typography in text fields, not in URLs (D-15)', () => {
+    const d = data();
+    d.get('roche').facts = ['Rund 20% Marge.', ...d.get('roche').facts.slice(1)];
+    d.get('ubs').summary = "Über 100'000 Kunden.";
+    d.meta.sources[0]!.title = 'Up 5%';
+    d.meta.sources[1]!.url = 'https://example.com/a5%20b';
+    const p = problems(d.companies, d.meta);
+    expect(p).toEqual([
+      'Fehler · roche.facts[0]: Typografie «0%»; npm run data:normalize',
+      "Fehler · ubs.summary: Typografie «0'0»; npm run data:normalize",
+      'Fehler · meta.sources[0].title: Typografie «5%»; npm run data:normalize',
+    ]);
+  });
+
   it('checks the size anchors', () => {
     const d = data();
     const anchors = { ch: ['ubs', 'nope'], us: ['nestle'], world: ['bytedance'] };
