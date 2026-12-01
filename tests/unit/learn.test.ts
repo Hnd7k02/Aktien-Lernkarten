@@ -12,6 +12,7 @@ import {
   nextBox,
   orderForRound,
   rate,
+  record,
   startRepetition,
   tally,
   undo,
@@ -118,6 +119,17 @@ describe('Leitner boxes 1–3', () => {
       'd',
       'a',
     ]);
+  });
+});
+
+describe('answers outside the card mode', () => {
+  it('move the box like a rating (Wer bin ich?)', () => {
+    let p: Progress = {};
+    p = record(p, 'a', 'known');
+    p = record(p, 'a', 'known');
+    expect(p.a).toEqual({ box: 3, seen: 2, known: 2, again: 0 });
+    p = record(p, 'a', 'again');
+    expect(p.a).toEqual({ box: 1, seen: 3, known: 2, again: 1 });
   });
 });
 

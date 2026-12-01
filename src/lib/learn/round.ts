@@ -89,6 +89,18 @@ export function isPassDone(round: Round): boolean {
   return round.pos >= round.pass.ids.length;
 }
 
+/** Progress after one result for a card: box and counters (also used by «Wer bin ich?»). */
+export function record(progress: Progress, id: string, result: Result): Progress {
+  const before = progress[id];
+  const card: CardProgress = {
+    box: nextBox(before?.box ?? 0, result),
+    seen: (before?.seen ?? 0) + 1,
+    known: (before?.known ?? 0) + (result === 'known' ? 1 : 0),
+    again: (before?.again ?? 0) + (result === 'again' ? 1 : 0),
+  };
+  return { ...progress, [id]: card };
+}
+
 /** Rates the current card: stores the result, moves its box, goes to the next card. */
 export function rate(
   round: Round,
@@ -98,13 +110,6 @@ export function rate(
   const id = currentId(round);
   if (id === null) return { round, progress };
   const before = progress[id];
-  const box = nextBox(before?.box ?? 0, result);
-  const card: CardProgress = {
-    box,
-    seen: (before?.seen ?? 0) + 1,
-    known: (before?.known ?? 0) + (result === 'known' ? 1 : 0),
-    again: (before?.again ?? 0) + (result === 'again' ? 1 : 0),
-  };
   const results = [...round.pass.results];
   results[round.pos] = result;
   return {
@@ -114,7 +119,7 @@ export function rate(
       pos: round.pos + 1,
       undo: [...round.undo, { pos: round.pos, id, before }],
     },
-    progress: { ...progress, [id]: card },
+    progress: record(progress, id, result),
   };
 }
 

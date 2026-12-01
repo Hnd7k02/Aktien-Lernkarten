@@ -48,6 +48,20 @@ export const SWIPE = {
   peekScale: 0.94,
 };
 
+/** Quiz modes (D-22). */
+export const DUEL = {
+  /** «Grösser?» pairs differ by at least 1.2× and at most 40× (v1). */
+  minRatio: 1.2,
+  maxRatio: 40,
+};
+export const QUIZ = {
+  /** Wrong size answers: these multiples of the real value, between 1 Mrd. and 9 Bio. (v1). */
+  sizeFactors: [0.1, 0.2, 0.33, 3, 5, 10],
+  sizeRange: [1, 9000] as [number, number],
+  /** A company asked in the last n questions is not asked again while others are left. */
+  recent: 8,
+};
+
 /** Settings of `npm run data:update` (D-10). */
 export const DATA_UPDATE: UpdateConfig = {
   columns: {
