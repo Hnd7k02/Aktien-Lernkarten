@@ -189,6 +189,114 @@ test.describe('Wischen (Karten-Stapel)', () => {
   });
 });
 
+test.describe('Modi', () => {
+  const openTab = (page: Page, name: RegExp) =>
+    page.locator('.tabbar').getByRole('button', { name }).click();
+
+  /** Opens a card in the sheet, checks it and closes it with Escape. */
+  async function cardSheet(page: Page, name: string | RegExp): Promise<void> {
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.card-name')).toHaveText(name);
+    await axe(page);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  }
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('./');
+  });
+
+  test('Wer bin ich?: four names, feedback, the card, keys for the next question', async ({
+    page,
+  }) => {
+    await openTab(page, /Wer bin ich/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Börsen-Atlas: Wer bin ich?');
+    const opts = page.locator('.opts .opt');
+    await expect(opts).toHaveCount(4);
+    await opts.first().click();
+    await expect(page.locator('.feedback')).toContainText(/Richtig|Leider nein/);
+    await expect(page.locator('.score-line')).toContainText('von 1');
+    await axe(page);
+    const answer = (await page.locator('.feedback p').innerText()).match(
+      /(?:Richtig: |war )(.+)\.$/,
+    )![1]!;
+    await page.getByRole('button', { name: 'Karte ansehen' }).click();
+    await cardSheet(page, answer);
+    // Enter on the focused «Weiter», then «2» answers the next question.
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await page.keyboard.press('2');
+    await expect(page.locator('.score-line')).toContainText('von 2');
+    await noHorizontalScroll(page);
+  });
+
+  test('Grösser?: two companies, the values, the series', async ({ page }) => {
+    await openTab(page, /Grösser/);
+    const tiles = page.locator('.duel-tile');
+    await expect(tiles).toHaveCount(2);
+    await expect(page.locator('.duel-value').first()).toContainText('?');
+    await tiles.first().click();
+    await expect(page.locator('.feedback')).toContainText(/so viel wert wie/);
+    await expect(page.locator('.duel-value .sr-only').first()).toContainText('USD');
+    await expect(page.locator('.score-line')).toContainText(/Serie [01]/);
+    await axe(page);
+    await page.getByRole('button', { name: 'Weiter' }).click();
+    await expect(page.locator('.feedback')).toHaveCount(0);
+    await noHorizontalScroll(page);
+  });
+
+  test('Quiz: a question with four answers, feedback and the card', async ({ page }) => {
+    await openTab(page, /^Quiz$/);
+    await expect(page.locator('.opts .opt')).toHaveCount(4);
+    const name = await page.locator('.qcard .card-name').innerText();
+    await page.locator('.opts .opt').first().click();
+    await expect(page.locator('.feedback')).toContainText(/Richtig|Nicht ganz/);
+    await axe(page);
+    await page.getByRole('button', { name: 'Karte ansehen' }).click();
+    await cardSheet(page, name);
+    await page.getByRole('button', { name: 'Weiter' }).click();
+    await expect(page.locator('.score-line')).toContainText('von 1');
+    await noHorizontalScroll(page);
+  });
+
+  test('Übersicht: treemap opens a card; the list searches and sorts', async ({ page }) => {
+    await openTab(page, /Übersicht/);
+    // Schweiz: 54 companies, 50 with a size (Rolex, MSC, Vitol, Trafigura without)
+    await expect(page.locator('.tm-tile')).toHaveCount(50);
+    await expect(page.locator('.treemap figcaption')).toContainText('Rolex');
+    await axe(page);
+    await page.locator('.tm-tile[data-id="roche"] rect').click();
+    await cardSheet(page, 'Roche');
+
+    await page.getByRole('button', { name: 'Liste' }).click();
+    await expect(page.locator('.list .row')).toHaveCount(54);
+    await page.getByRole('searchbox', { name: 'Suchen' }).fill('vevey');
+    await expect(page.locator('.list .row')).toHaveCount(1);
+    await expect(page.locator('.list-count')).toHaveText('1 Firma');
+    await page.getByRole('searchbox', { name: 'Suchen' }).fill('');
+    await page.getByRole('button', { name: 'Name', exact: true }).click();
+    await expect(page.locator('.row-name').first()).toHaveText('ABB');
+    await axe(page);
+    await page.locator('.list .row').first().click();
+    await cardSheet(page, 'ABB');
+    await noHorizontalScroll(page);
+  });
+
+  test('KI-Kette: 13 stations, companies as chips that open their card', async ({ page }) => {
+    await openTab(page, /KI-Kette/);
+    await expect(page.locator('.station')).toHaveCount(13);
+    await expect(page.locator('.co-chip')).toHaveCount(3);
+    await axe(page);
+    await page.locator('.co-chip', { hasText: 'VAT Group' }).click();
+    await cardSheet(page, 'VAT Group');
+    await page.getByRole('button', { name: 'Alle', exact: true }).click();
+    await expect(page.locator('.co-chip').first()).toBeVisible();
+    expect(await page.locator('.co-chip').count()).toBeGreaterThan(60);
+    await noHorizontalScroll(page);
+  });
+});
+
 test('styleguide renders without horizontal scroll or axe violations', async ({ page }) => {
   await page.goto('./styleguide/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Styleguide');
