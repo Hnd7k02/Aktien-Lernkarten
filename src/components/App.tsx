@@ -138,7 +138,6 @@ export default function App() {
     setSettings(saved.settings);
     setProgress(saved.progress);
     setDuelBest(saved.duelBest);
-    setRoundNo(1);
     const key = roundKey(saved.deck, saved.filters);
     setRound(
       saved.round && saved.round.key === key
