@@ -1,6 +1,6 @@
 # Entscheidungen
 
-Format: `D-xx · Datum · Herkunft`, dann Frage, Entscheid und Grund. Herkunft ist «Auftrag» (aus `docs/MASTER_PROMPT.md`), «Claude» oder «Claude, bestätigt» (vom Auftraggeber bestätigt). Was änderbar sein soll, steht in `src/config.ts`.
+Format: `D-xx · Datum · Herkunft`, dann Frage, Entscheid und Grund. Herkunft ist «Auftrag» (aus `docs/MASTER_PROMPT.md`), «Auftraggeber» (spätere Anweisung), «Claude» oder «Claude, bestätigt» (vom Auftraggeber bestätigt). Was änderbar sein soll, steht in `src/config.ts`.
 
 ## D-01 · 2026-12-01 · Auftrag
 
@@ -85,3 +85,15 @@ Format: `D-xx · Datum · Herkunft`, dann Frage, Entscheid und Grund. Herkunft i
 **Frage:** Astro schickt beim Build anonyme Nutzungsdaten (Telemetrie), auch in CI. Passt das zu «keine Netzaufrufe im Build oder in CI»?
 **Entscheid:** Nein, die Telemetrie ist aus: `astro.config.mjs` setzt `ASTRO_TELEMETRY_DISABLED=1`, bevor Astro etwas senden kann (gilt für build, preview, sync, dev und check, lokal und in CI); die CI setzt die Variable zusätzlich. Netz gibt es nur für `npm ci` und den Browser-Download von Playwright in CI.
 **Grund:** Auftrag («Keine Netzaufrufe im Build oder in CI»). Astro sendet die Daten erst, nachdem es die Config geladen hat; darum genügt die Zeile dort.
+
+## D-15 · 2026-12-01 · Auftraggeber
+
+**Frage:** Die Texte in `data/` schreiben «20%» und «100'000», die App «20 %» und «100’000». Angleichen beim Anzeigen oder in den Daten?
+**Entscheid:** Einmal in den Daten. `normalizeText` (`src/lib/data/text.ts`) macht aus einem Apostroph zwischen Ziffern ein ’ und setzt vor ein % nach einer Ziffer ein geschütztes Leerzeichen (U+00A0), wie in Forward First. Es ersetzt nur vorhandene Zeichen, fügt keine Tausendertrennzeichen ein und lässt IDs, Ticker, Codes, URLs und Daten in Ruhe. `npm run data:normalize` wendet die Funktion auf alle Textfelder an (erster Lauf: 35 Texte); `data:update` wendet dieselbe Funktion auf die CSV-Namen und auf alles an, was es schreibt. `npm run check` endet mit Exit ≠ 0, solange «\d%» oder «\d'\d» in einem Textfeld steht.
+**Grund:** Öffentliche JSON-Daten und App stimmen überein, und Fehler fallen beim Build auf statt beim Lernen.
+
+## D-16 · 2026-12-01 · Auftraggeber
+
+**Frage:** companiesmarketcap.com rechnet die chinesischen Grossbanken uneinheitlich (ICBC über `1398.HK`, CCB über `601939.SS`); bei uns ist ICBC dadurch die kleinste der vier. Wie werden ICBC, CCB, ABC und BOC bewertet?
+**Entscheid:** Alle vier einheitlich: A-Aktien × A-Kurs + H-Aktien × H-Kurs, in USD, Stichtag 30.11.2026. Danach die Ränge im Welt-Deck nachziehen. Keine Kartenaussage «grösste Bank der Welt» nach Börsenwert; belegt ist nur, dass ABC am 4.9.2025 ICBC erstmals überholte und die Führung danach wechselte. **Umsetzung offen:** Die Build-Sandbox erreicht keine Kursdaten; die Aktienzahlen stehen in `PROGRESS.md`, die Kurse liefert der Auftraggeber nach. Bis dahin gelten die bisherigen Werte. Mit der Umsetzung muss auch `data:update` diese vier Werte nach derselben Methode rechnen (oder sie sperren), statt die uneinheitlichen CSV-Werte zu übernehmen.
+**Grund:** Ein Vergleich ist nur fair, wenn alle Banken mit allen Aktienklassen zum gleichen Stichtag gerechnet werden.

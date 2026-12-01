@@ -29,6 +29,7 @@ Astro 7 (static) · TypeScript strict · Preact-Islands · Vitest · Playwright 
 - `npm run build` = Astro-Build nach `dist/`, mit Basis-Pfad `/Aktien-Lernkarten/` (D-05).
 - `npm run e2e` = Playwright gegen `astro preview` (braucht vorher `npm run build`): WebKit iPhone 390 × 844, WebKit iPad 820 × 1180, Chromium 1440 × 900 und Chromium 390 × 844 mit Touch, jeweils mit axe. Die Sandbox hat kein WebKit: lokal `npm run e2e -- --project=chromium-390 --project=chromium-1440`; WebKit läuft in CI.
 - `npm run data:update -- <export.csv> [weitere.csv] [--as-of=JJJJ-MM-TT] [--usd-chf=0.84] [--dry-run] [--verbose] [--accept-jumps]` liest CSV-Exporte von companiesmarketcap.com, aktualisiert `marketCapUsdBn`, Ränge, `asOf` und das Datum im README und meldet, was nicht passt (D-10). Kein Netz. Exit-Code 0 = geschrieben oder Probelauf ohne Sperre, 1 = gesperrt, 2 = falscher Aufruf. `--root=<ordner>` nur für Tests.
+- `npm run data:normalize -- [--dry-run]` gleicht die Typografie aller Textfelder in `data/` an (’ zwischen Ziffern, geschütztes Leerzeichen vor %) und zeigt alt → neu (D-15). `npm run check` scheitert, solange «\d%» oder «\d'\d» in einem Text steht.
 - CI: `.github/workflows/ci.yml` auf `ubuntu-24.04` bei jedem Push auf `main` und `claude/**`.
 
 Kein Netz im Build: Astro-Telemetrie ist in `astro.config.mjs` aus (D-14). Astro 7 startet `astro preview` und `astro dev` sonst im Hintergrund; die Playwright-Config setzt darum `ASTRO_PREVIEW_BACKGROUND=0`. Ein verwaister Hintergrund-Server stoppt mit `npx astro preview stop`.
@@ -40,9 +41,9 @@ Sandbox-Hinweis: Node 24 liegt in `/opt/node24/bin`; vor den vorinstallierten No
 - `data/` Eingabedaten (JSON, kanonisch formatiert, Prettier ignoriert sie) und ihre Beschreibung `data/README.md`.
 - `docs/MASTER_PROMPT.md` Auftrag · `docs/prototype/` Prototyp v1 (nur Logik-Referenz, Design nicht übernehmen) · `docs/feedback/` Screenshots zum Wiederholungs-Bug von v1.
 - `src/config.ts` alle änderbaren Entscheidungen an einem Ort (Anker pro Deck, Skalen, `data:update`).
-- `src/lib/format.ts` Zahlen und Daten de-CH · `src/lib/data/` Typen (`types.ts`), Zugriff (`index.ts`), Schema- und Konsistenzprüfung (`schema.ts`, `validate.ts`), CSV-Update (`csv.ts`, `update.ts`).
+- `src/lib/format.ts` Zahlen und Daten de-CH · `src/lib/data/` Typen (`types.ts`), Zugriff (`index.ts`), Schema- und Konsistenzprüfung (`schema.ts`, `validate.ts`), Typografie der Texte (`text.ts`), CSV-Update (`csv.ts`, `update.ts`).
 - `src/styles/` Tokens und Basis-CSS · `src/layouts/` · `src/components/` · `src/pages/`.
-- `scripts/data-update.ts` Kommandozeile für `npm run data:update`.
+- `scripts/data-update.ts` und `scripts/normalize-text.ts`: Kommandozeilen für `npm run data:update` und `npm run data:normalize`.
 - `tests/unit` Vitest · `tests/e2e` Playwright + axe · `tests/fixtures` Test-CSV.
 
 ## Phasen und Modelle
@@ -55,6 +56,6 @@ Stand und nächster Schritt in `PROGRESS.md`. Zu Beginn jeder Phase sagen, welch
 ## Arbeitsweise
 
 - Kleine Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `data:`, `chore:`, `ci:`), Commit-Texte auf Englisch wie in Forward First (D-07).
-- Jede Entscheidung in `DECISIONS.md`: `D-xx · Datum · Herkunft`, dann Frage, Entscheid, Grund. Herkunft ist «Auftrag» (aus `docs/MASTER_PROMPT.md`), «Claude» oder «Claude, bestätigt» (vom Auftraggeber bestätigt). `PROGRESS.md` aktuell halten.
+- Jede Entscheidung in `DECISIONS.md`: `D-xx · Datum · Herkunft`, dann Frage, Entscheid, Grund. Herkunft ist «Auftrag» (aus `docs/MASTER_PROMPT.md`), «Auftraggeber» (spätere Anweisung), «Claude» oder «Claude, bestätigt» (vom Auftraggeber bestätigt). `PROGRESS.md` aktuell halten.
 - Exit-Codes prüfen, nicht Zusammenfassungen.
 - Unsicher? Entscheiden, die Wahl in `src/config.ts` änderbar halten und in `DECISIONS.md` notieren.
