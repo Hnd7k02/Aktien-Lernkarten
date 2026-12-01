@@ -1,7 +1,8 @@
 # Checks every push: types, lint, format, unit tests with coverage, the build, and the end-to-end
 # tests in WebKit (iPhone 390 × 844, iPad 820 × 1180) and Chromium (1440 × 900, 390 × 844), each
-# with axe (DECISIONS D-12, D-13). No network besides npm ci and the Playwright browser download;
-# Astro telemetry is off (D-14). Deployment to GitHub Pages comes in phase 5.
+# with axe (DECISIONS D-12, D-13), plus the offline test of the home screen app (D-23). No network
+# besides npm ci and the Playwright browser download; Astro telemetry is off (D-14). Deployment to
+# GitHub Pages: pages.yml.
 # Runner pinned to Ubuntu 24.04, where the Playwright browsers are known to be available.
 name: CI
 
