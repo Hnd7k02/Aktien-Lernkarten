@@ -482,6 +482,42 @@
   font-size: 11px;
   font-weight: 800;
   fill: var(--deck-text);
+  transition: opacity var(--gentle-ms) var(--gentle) calc(var(--spring-ms) * 0.6);
+}
+.sb-marker-label[data-shown='false'] {
+  opacity: 0;
+}
+/* The marker glides to its place once the back is in view (the flip is past half-way). */
+.sb-move {
+  transition: transform var(--spring-ms) var(--spring) calc(var(--spring-ms) * 0.3);
+}
+
+/* Ticker figures: digit columns roll up to their value. */
+.ticker {
+  --tk-delay: calc(var(--spring-ms) * 0.3);
+  --tk-step: calc(var(--spring-ms) * 0.066);
+  white-space: nowrap;
+}
+.ticker-vis {
+  white-space: pre;
+}
+.tk-c,
+.tk-d {
+  display: inline-block;
+  height: 1.15em;
+  line-height: 1.15em;
+  vertical-align: top;
+}
+.tk-d {
+  overflow: hidden;
+}
+.tk-strip {
+  display: block;
+  transition: transform var(--spring-ms) var(--spring);
+}
+.tk-strip > span {
+  display: block;
+  height: 1.15em;
 }
 
 /* Text blocks on the back */

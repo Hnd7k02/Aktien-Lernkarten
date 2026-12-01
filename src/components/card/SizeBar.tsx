@@ -2,8 +2,10 @@
  * Size bar (MASTER_PROMPT «Grössenbalken»): the company on the scale of its deck, with the
  * anchors of its deck. Log with 1-2-5 ticks or linear; a private valuation is a dashed marker
  * with its date. Hand-written SVG drawn at the real pixel width, so labels never collide.
+ * When the card is turned, the marker glides from the left end to its place (spring), the fill
+ * follows it; switching log ↔ linear moves it the same way.
  */
-import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { sizeUsdBn } from '@/lib/data';
 import type { Company } from '@/lib/data/types';
 import { fmtUsdBn } from '@/lib/format';
@@ -14,6 +16,8 @@ interface Props {
   company: Company;
   scale: SizeScale;
   anchors: readonly Company[];
+  /** false: marker waits at the left end; true: at its place (glides there when it turns true). */
+  revealed?: boolean;
 }
 
 const H = 78;
@@ -39,8 +43,9 @@ function spread(xs: number[], widths: number[], lo: number, hi: number): number[
   return out;
 }
 
-export default function SizeBar({ company, scale, anchors }: Props) {
+export default function SizeBar({ company, scale, anchors, revealed = true }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const clipId = `sb-clip-${useId()}`;
   const [width, setWidth] = useState(320);
 
   useLayoutEffect(() => {
@@ -59,6 +64,9 @@ export default function SizeBar({ company, scale, anchors }: Props) {
   const isValuation = company.marketCapUsdBn === null;
   const x = (v: number): number => PAD + position(scale, v) * (width - 2 * PAD);
   const mx = x(value);
+  // Marker and fill are drawn at x = 0 and moved by a transform, so CSS can glide them.
+  const at = revealed ? mx : PAD;
+  const move = { transform: `translateX(${at}px)` };
   const tickList = ticks(scale, width - 2 * PAD);
 
   const shownAnchors = anchors
@@ -86,8 +94,15 @@ export default function SizeBar({ company, scale, anchors }: Props) {
   return (
     <figure class="sizebar" ref={ref}>
       <svg viewBox={`0 0 ${width} ${H}`} width={width} height={H} role="img" aria-label={aria}>
+        <defs>
+          <clipPath id={clipId}>
+            <rect x={PAD - 3} y={0} width={width} height={H} />
+          </clipPath>
+        </defs>
         <line class="sb-track" x1={PAD} x2={width - PAD} y1={TRACK_Y} y2={TRACK_Y} />
-        <line class="sb-fill" x1={PAD} x2={mx} y1={TRACK_Y} y2={TRACK_Y} />
+        <g clip-path={`url(#${clipId})`}>
+          <line class="sb-fill sb-move" x1={-width} x2={0} y1={TRACK_Y} y2={TRACK_Y} style={move} />
+        </g>
         {tickList.map((t) => {
           const tx = PAD + t.pos * (width - 2 * PAD);
           return (
@@ -120,15 +135,23 @@ export default function SizeBar({ company, scale, anchors }: Props) {
             </text>
           </g>
         ))}
-        <circle class="sb-marker-ring" cx={mx} cy={TRACK_Y} r={13} />
-        <circle
-          class={`sb-marker${isValuation ? ' is-valuation' : ''}`}
-          cx={mx}
-          cy={TRACK_Y}
-          r={8}
-        />
+        <g class="sb-move" style={move}>
+          <circle class="sb-marker-ring" cx={0} cy={TRACK_Y} r={13} />
+          <circle
+            class={`sb-marker${isValuation ? ' is-valuation' : ''}`}
+            cx={0}
+            cy={TRACK_Y}
+            r={8}
+          />
+        </g>
         {markerLabel && (
-          <text class="sb-marker-label" x={markerLabelX} y={11} text-anchor="middle">
+          <text
+            class="sb-marker-label"
+            x={markerLabelX}
+            y={11}
+            text-anchor="middle"
+            data-shown={String(revealed)}
+          >
             {markerLabel}
           </text>
         )}

@@ -18,6 +18,7 @@ import {
 } from '@/lib/size';
 import { IconFlip } from '../icons';
 import SizeBar from './SizeBar';
+import Ticker from './Ticker';
 
 const DECK_LABEL = (c: Company): string => META.decks[c.deck].label;
 
@@ -72,9 +73,11 @@ interface BackProps {
   /** Deck chosen in the app: «all» uses the global scale. */
   deck: DeckChoice;
   scaleKind: ScaleKind;
+  /** false until the card is turned: figures at 0, marker at the left end; then they move. */
+  revealed?: boolean;
 }
 
-export function CardBack({ company, deck, scaleKind, onFlip }: BackProps) {
+export function CardBack({ company, deck, scaleKind, onFlip, revealed = true }: BackProps) {
   const kind = sizeKind(company);
   const value = sizeUsdBn(company);
   const anchors = anchorsFor(company);
@@ -105,10 +108,14 @@ export function CardBack({ company, deck, scaleKind, onFlip }: BackProps) {
         </div>
       ) : (
         <div>
-          <p class="value-main">{fmtUsdBn(value!)}</p>
+          <p class="value-main">
+            <Ticker text={fmtUsdBn(value!)} run={revealed} />
+          </p>
           <p class="value-sub">
             {company.deck === 'ch' && (
-              <span class="mono">≈ {fmtChfBn(value!, META.fx.usdChf)}</span>
+              <span class="mono">
+                ≈ <Ticker text={fmtChfBn(value!, META.fx.usdChf)} run={revealed} />
+              </span>
             )}
             <span>
               {kind === 'valuation' ? `Bewertung · ${company.valuation!.note}` : 'Börsenwert'}
@@ -120,7 +127,9 @@ export function CardBack({ company, deck, scaleKind, onFlip }: BackProps) {
           </div>
         </div>
       )}
-      {kind !== 'none' && <SizeBar company={company} scale={scale} anchors={anchors} />}
+      {kind !== 'none' && (
+        <SizeBar company={company} scale={scale} anchors={anchors} revealed={revealed} />
+      )}
 
       <p class="what">{company.summary}</p>
       {company.mnemonic && (
