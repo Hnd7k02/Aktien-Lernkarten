@@ -179,8 +179,13 @@
     },
     {
       "id": "openai",
-      "title": "Dealroom: OpenAI $7B tender at $852B (Aug. 2026)",
-      "url": "https://dealroom.co/news/144430-openai-self-funds-7b-employee-buyback-freezes-valuation-at-852b/"
+      "title": "OpenAI: Accelerating the next phase of AI (31.03.2026)",
+      "url": "https://openai.com/en-US/index/accelerating-the-next-phase-ai/"
+    },
+    {
+      "id": "openai-1-25t",
+      "title": "SiliconANGLE: OpenAI reportedly raises $11B in new funding at $1.25T valuation (06.11.2026)",
+      "url": "https://siliconangle.com/2026/11/06/openai-reportedly-raises-11b-in-new-funding-at-1-25t-valuation/"
     },
     {
       "id": "databricks",

@@ -4332,8 +4332,8 @@
     "sector": "tech",
     "marketCapUsdBn": null,
     "valuation": {
-      "usdBn": 852,
-      "note": "Finanzierungsrunde März 2026 (USD 122 Mrd.)"
+      "usdBn": 1250,
+      "note": "Finanzierungsrunde November 2026 (erste Tranche; Runde noch offen)"
     },
     "revenueNote": null,
     "badge": null,
@@ -4341,7 +4341,7 @@
     "summary": "Erfinder von ChatGPT – das wertvollste nicht börsenkotierte Unternehmen der Welt.",
     "facts": [
       "ChatGPT hat rund 900 Mio. wöchentliche Nutzer; dazu GPT-Modelle, Sora (Video) und Codex.",
-      "Bewertung USD 852 Mrd. nach der Rekordrunde im März 2026; vertraulicher IPO-Antrag seit Juni 2026.",
+      "Bewertung USD 852 Mrd. nach der Rekordrunde im März 2026 (November 2026: USD 1.25 Bio.); vertraulicher IPO-Antrag seit Juni 2026.",
       "Vom Non-Profit zur gewinnorientierten Struktur; CEO Sam Altman, Grossinvestoren Microsoft und SoftBank."
     ],
     "ai": {
@@ -4352,7 +4352,8 @@
     },
     "mnemonic": "OpenAI = ChatGPT, wartet noch auf den IPO",
     "sources": [
-      "openai"
+      "openai",
+      "openai-1-25t"
     ]
   },
   {
