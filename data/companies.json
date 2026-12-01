@@ -5992,12 +5992,14 @@
     "summary": "Grösster Batteriehersteller der Welt – liefert Akkus für Tesla, BMW, VW & Co.; rund 38% Marktanteil.",
     "facts": [
       "Auch Batteriespeicher für Stromnetze und Rechenzentren.",
-      "Zweitkotierung in Hongkong 2025 – grösster IPO jenes Jahres (USD 4.6 Mrd.).",
+      "Zweitkotierung in Hongkong im Mai 2025 (rund USD 5.3 Mrd.) – bis Dezember der grösste Börsengang des Jahres, dann von Medline (USD 6.26 Mrd.) übertroffen.",
       "Baut Werke in Ungarn, Deutschland und Spanien."
     ],
     "ai": null,
     "mnemonic": "CATL = die Batterie fast jedes E-Autos",
-    "sources": []
+    "sources": [
+      "medline-ipo"
+    ]
   },
   {
     "id": "pingan",
