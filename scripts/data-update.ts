@@ -6,13 +6,14 @@
  * date in README.md (DECISIONS D-10). No network. Writes only if nothing blocks; prints a report.
  * Exit code: 0 written or dry run without blockers, 1 blocked, 2 wrong call.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { DATA_UPDATE, DECK_ANCHORS } from '../src/config';
 import { parseIsoDate } from '../src/lib/format';
-import { checkShape } from '../src/lib/data/schema';
+import type { AhListings } from '../src/lib/data/ah';
+import { checkAhShape, checkShape } from '../src/lib/data/schema';
 import { errorsOf, formatIssue } from '../src/lib/data/issues';
 import type { Company, Meta } from '../src/lib/data/types';
 import {
@@ -75,6 +76,7 @@ const root = args.values.root
 const paths = {
   companies: new URL('data/companies.json', root),
   meta: new URL('data/meta.json', root),
+  ah: new URL('data/ah-listings.json', root),
   readme: new URL('README.md', root),
 };
 
@@ -93,7 +95,12 @@ if (args.values['usd-chf'] !== undefined) {
 
 const rawCompanies: unknown = JSON.parse(readFileSync(paths.companies, 'utf8'));
 const rawMeta: unknown = JSON.parse(readFileSync(paths.meta, 'utf8'));
-const shapeErrors = errorsOf(checkShape(rawCompanies, rawMeta));
+// A+H companies (D-16) are valued from data/ah-listings.json, never from the CSV.
+const rawAh: unknown = existsSync(paths.ah) ? JSON.parse(readFileSync(paths.ah, 'utf8')) : null;
+const shapeErrors = errorsOf([
+  ...checkShape(rawCompanies, rawMeta),
+  ...(rawAh === null ? [] : checkAhShape(rawAh)),
+]);
 if (shapeErrors.length > 0) {
   console.error('Die Datendateien sind schon vor dem Update fehlerhaft:');
   for (const i of shapeErrors) console.error(`  ${formatIssue(i)}`);
@@ -126,6 +133,7 @@ const plan = planUpdate(
   { asOf, usdChf, acceptJumps: args.values['accept-jumps'] ?? false },
   DATA_UPDATE,
   { anchors: DECK_ANCHORS },
+  rawAh as AhListings | null,
 );
 
 const dryRun = args.values['dry-run'] ?? false;

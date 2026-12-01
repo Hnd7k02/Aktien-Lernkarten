@@ -23,6 +23,7 @@ import {
   type UpdateConfig,
 } from '@/lib/data/update';
 import { fmtPct, fmtUsdBn, NBSP } from '@/lib/format';
+import { ahFixture } from './helpers/ah';
 import { syntheticCsv } from './helpers/market';
 
 const config: UpdateConfig = DATA_UPDATE;
@@ -442,5 +443,48 @@ describe('typography on import (D-15)', () => {
   it('normalises company names read from the CSV', () => {
     const csv = 'Name,Symbol,marketcap\n"Firma 100\'000",F1,5000000000\n';
     expect(rowsOf(csv)[0]?.name).toBe('Firma 100’000');
+  });
+});
+
+describe('A+H companies in data:update (D-16)', () => {
+  const ahIds = ['icbc', 'abc', 'ccb', 'boc'];
+
+  it('values them from data/ah-listings.json, never from the CSV, if the date matches', () => {
+    // The CSV doubles the banks: those rows must be ignored.
+    const factors = Object.fromEntries(ahIds.map((id) => [id, 2]));
+    const csv = syntheticCsv(COMPANIES, { factors });
+    const ah = ahFixture({ asOf: '2027-03-01' });
+    const plan = planUpdate(COMPANIES, META, rowsOf(csv), { asOf: '2027-03-01' }, config, {}, ah);
+    expect(plan.blocking).toEqual([]);
+    expect(ahIds.map((id) => byId(plan.companies, id).marketCapUsdBn)).toEqual([
+      447, 391.8, 351.1, 324.4,
+    ]);
+    expect(plan.changes.map((c) => c.company.id)).not.toContain('icbc');
+    expect(plan.ah?.applied).toBe(true);
+    expect(plan.candidates).toEqual([]);
+    const report = renderReport(plan, info);
+    expect(report).toContain(`Zuordnung: ${LISTED - 4} von ${LISTED - 4} kotierten Firmen`);
+    expect(report).toContain(
+      'A+H (D-16): ICBC, Agricultural Bank of China, China Construction Bank, Bank of China aus data/ah-listings.json gerechnet',
+    );
+  });
+
+  it('blocks the update if the A+H prices have another date', () => {
+    const plan = planUpdate(
+      COMPANIES,
+      META,
+      rowsOf(syntheticCsv(COMPANIES)),
+      { asOf: '2027-03-01' },
+      config,
+      {},
+      ahFixture(),
+    );
+    expect(plan.blocking).toEqual([
+      '4 A+H-Firmen (D-16): Kurse vom 2027-03-01 fehlen in data/ah-listings.json (dort Stand 2026-11-30)',
+    ]);
+    expect(plan.ah?.applied).toBe(false);
+    expect(renderReport(plan, info)).toContain(
+      'gesperrt; data/ah-listings.json hat Stand 30.11.2026',
+    );
   });
 });

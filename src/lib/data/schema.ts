@@ -131,6 +131,30 @@ const meta = shape({
   sources: listOf(shape({ id: text, title: text, url: httpsUrl })),
 });
 
+const ahListings = shape({
+  asOf: isoDate,
+  note: text,
+  fx: shape({ usdCny: positive, hkdCny: positive, note: text, sources: listOf(text) }),
+  companies: listOf(
+    shape({
+      id: text,
+      aShares: positiveInt,
+      aPriceCny: positive,
+      hShares: positiveInt,
+      hPriceHkd: positive,
+      note: nullable(text),
+      sources: listOf(text),
+    }),
+  ),
+});
+
+/** Structural problems of data/ah-listings.json (D-16); empty if the shape is right. */
+export function checkAhShape(raw: unknown): Issue[] {
+  const out: Issue[] = [];
+  ahListings(raw, 'ah', out);
+  return out;
+}
+
 /** Path prefix of a company: its id if it has one, else its position. */
 function companyPath(c: unknown, index: number): string {
   return isRecord(c) && typeof c.id === 'string' && c.id !== '' ? c.id : `companies[${index}]`;

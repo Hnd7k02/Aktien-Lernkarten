@@ -2,6 +2,7 @@
  * Consistency rules of the data set (DECISIONS D-09). Expects data that passed checkShape().
  * Errors fail the unit tests and block data:update; warnings are content questions for a human.
  */
+import { ahValues, type AhListings } from './ah';
 import { error, warning, type Issue } from './issues';
 import { forEachText, rawTypography } from './text';
 import { DECK_IDS, type Company, type DeckId, type Meta } from './types';
@@ -9,6 +10,8 @@ import { DECK_IDS, type Company, type DeckId, type Meta } from './types';
 export interface ValidateOptions {
   /** Size anchors per deck (src/config.ts); each must be a listed company of that deck. */
   anchors?: Readonly<Record<DeckId, readonly string[]>>;
+  /** Inputs of the A+H valuation (data/ah-listings.json, D-16). */
+  ah?: AhListings;
 }
 
 /** Country rule per deck: ch = CH, us = US, world = neither. */
@@ -217,6 +220,44 @@ function checkAnchors(
   }
 }
 
+/**
+ * A+H companies (D-16): each entry names a listed company once, cites known sources, has the
+ * date of meta.asOf, and companies.json holds exactly the value computed from the inputs.
+ */
+function checkAh(companies: readonly Company[], meta: Meta, ah: AhListings, out: Issue[]): void {
+  const byId = new Map(companies.map((c) => [c.id, c]));
+  const sources = new Set(meta.sources.map((s) => s.id));
+  const values = ahValues(ah);
+  if (ah.asOf !== meta.asOf) {
+    out.push(error('ah.asOf', `Stand ${ah.asOf} passt nicht zu meta.asOf ${meta.asOf}`));
+  }
+  for (const s of ah.fx.sources) {
+    if (!sources.has(s)) out.push(error('ah.fx.sources', `unbekannte Quelle «${s}»`));
+  }
+  for (const id of duplicates(ah.companies.map((c) => c.id))) {
+    out.push(error('ah.companies', `Firma «${id}» doppelt`));
+  }
+  for (const entry of ah.companies) {
+    const p = `ah.${entry.id}`;
+    for (const s of entry.sources) {
+      if (!sources.has(s)) out.push(error(`${p}.sources`, `unbekannte Quelle «${s}»`));
+    }
+    const c = byId.get(entry.id);
+    if (c === undefined) {
+      out.push(error(p, 'Firma gibt es nicht in companies.json'));
+    } else if (c.marketCapUsdBn === null) {
+      out.push(error(p, 'Firma ohne Börsenwert (nicht kotiert)'));
+    } else if (c.marketCapUsdBn !== values.get(entry.id)) {
+      out.push(
+        error(
+          `${entry.id}.marketCapUsdBn`,
+          `${c.marketCapUsdBn} statt ${values.get(entry.id)} aus A+H (D-16); npm run data:ah`,
+        ),
+      );
+    }
+  }
+}
+
 /** Consistency problems of the data set; an empty list means everything is in order. */
 export function validateData(
   companies: readonly Company[],
@@ -231,6 +272,7 @@ export function validateData(
   checkSpelling(companies, meta, out);
   checkTypography(companies, meta, out);
   if (options.anchors) checkAnchors(companies, options.anchors, out);
+  if (options.ah) checkAh(companies, meta, options.ah, out);
   if (meta.fx.usdChf < 0.5 || meta.fx.usdChf > 1.5) {
     out.push(warning('meta.fx.usdChf', `ungewöhnlicher Kurs ${meta.fx.usdChf}`));
   }

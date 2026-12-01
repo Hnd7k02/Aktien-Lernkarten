@@ -4,6 +4,7 @@
  * No file access and no network here; scripts/data-update.ts does the I/O.
  */
 import { fmtDate, fmtFactor, fmtNumber, fmtPct, fmtUsdBn, parseIsoDate } from '../format';
+import { ahValues, type AhListings } from './ah';
 import { parseCsv } from './csv';
 import { errorsOf, formatIssue, warningsOf, type Issue } from './issues';
 import { checkShape } from './schema';
@@ -303,6 +304,17 @@ export function rerank(companies: readonly Company[]): Company[] {
     .map(({ c }) => c);
 }
 
+/** Companies with the A+H values of data/ah-listings.json (D-16), re-ranked per deck. */
+export function applyAh(companies: readonly Company[], ah: AhListings): Company[] {
+  const values = ahValues(ah);
+  return rerank(
+    companies.map((c) => {
+      const value = values.get(c.id);
+      return value === undefined ? c : { ...c, marketCapUsdBn: value };
+    }),
+  );
+}
+
 export interface Candidate {
   row: MarketRow;
   deck: DeckId;
@@ -384,6 +396,11 @@ export interface UpdatePlan {
   candidates: Candidate[];
   /** Text fields whose typography the update aligned (D-15). */
   typography: TextChange[];
+  /**
+   * A+H companies (D-16): valued from data/ah-listings.json, never from the CSV. `applied` is false
+   * when the inputs have another date than the update; the update is then blocked.
+   */
+  ah: { asOf: string; applied: boolean; values: { company: Company; from: number; to: number }[] } | null;
   /** checkShape and validateData of the result. */
   issues: Issue[];
   /** Reasons not to write anything; empty if the update may be written. */
@@ -412,17 +429,27 @@ export function planUpdate(
   options: UpdateOptions,
   config: UpdateConfig,
   validateOptions: ValidateOptions = {},
+  ah: AhListings | null = null,
 ): UpdatePlan {
-  const match = matchCompanies(companies, rows, config);
+  // A+H companies never take a value from the CSV (D-16): their inputs must have the new date.
+  const ahIds = new Set(ah?.companies.map((c) => c.id) ?? []);
+  const ahApplied = ah !== null && ah.asOf === options.asOf;
+  const ahNext = ahApplied ? ahValues(ah) : new Map<string, number>();
+  const match = matchCompanies(
+    companies.filter((c) => !ahIds.has(c.id)),
+    rows,
+    config,
+  );
   const changes: ValueChange[] = match.matches.map(({ company, row, via }) => {
     const from = company.marketCapUsdBn ?? 0;
     const to = round1(row.capUsdBn);
     const factor = from > 0 && to > 0 ? Math.max(to / from, from / to) : Infinity;
     return { company, from, to, factor, jump: factor > config.maxJumpFactor, via, row };
   });
-  const next = new Map(
-    changes.filter((c) => !c.jump || options.acceptJumps).map((c) => [c.company.id, c.to]),
-  );
+  const next = new Map([
+    ...changes.filter((c) => !c.jump || options.acceptJumps).map((c) => [c.company.id, c.to] as const),
+    ...ahNext,
+  ]);
   const updated = companies.map((c) => {
     const value = next.get(c.id);
     return value === undefined ? c : { ...c, marketCapUsdBn: value };
@@ -456,7 +483,7 @@ export function planUpdate(
   const nextMeta = normalizeTexts(rawMeta);
   const issues = [
     ...checkShape(nextCompanies, nextMeta),
-    ...validateData(nextCompanies, nextMeta, validateOptions),
+    ...validateData(nextCompanies, nextMeta, ahApplied ? { ...validateOptions, ah } : validateOptions),
   ];
   const candidates = findCandidates(nextCompanies, rows, match, config);
 
@@ -476,6 +503,11 @@ export function planUpdate(
       `${jumps.length} Werte ändern sich um mehr als Faktor ${config.maxJumpFactor} (prüfen, dann --accept-jumps)`,
     );
   }
+  if (ah !== null && !ahApplied) {
+    blocking.push(
+      `${ahIds.size} A+H-Firmen (D-16): Kurse vom ${options.asOf} fehlen in data/ah-listings.json (dort Stand ${ah.asOf})`,
+    );
+  }
   const errors = errorsOf(issues);
   if (errors.length > 0) blocking.push(`${errors.length} Datenfehler nach dem Update`);
   if (options.asOf < meta.asOf) {
@@ -489,6 +521,20 @@ export function planUpdate(
     rankChanges,
     candidates,
     typography,
+    ah:
+      ah === null
+        ? null
+        : {
+            asOf: ah.asOf,
+            applied: ahApplied,
+            values: nextCompanies
+              .filter((c) => ahIds.has(c.id))
+              .map((c) => ({
+                company: c,
+                from: companies.find((x) => x.id === c.id)?.marketCapUsdBn ?? 0,
+                to: c.marketCapUsdBn ?? 0,
+              })),
+          },
     issues,
     blocking,
   };
@@ -553,6 +599,14 @@ export function renderReport(plan: UpdatePlan, info: ReportInfo): string {
     `Zuordnung: ${plan.changes.length} von ${listed} kotierten Firmen (Ticker ${via('ticker')}, Name ${via('name')}, fest ${via('config')})`,
   );
 
+  if (plan.ah !== null) {
+    const names = plan.ah.values.map((v) => v.company.name).join(', ');
+    out.push(
+      plan.ah.applied
+        ? `A+H (D-16): ${names} aus data/ah-listings.json gerechnet, nicht aus der CSV`
+        : `A+H (D-16): ${names} gesperrt; data/ah-listings.json hat Stand ${dateText(plan.ah.asOf)}`,
+    );
+  }
   if (info.problems.length > 0) {
     out.push('', `Nicht lesbare Zeilen (${info.problems.length}):`);
     out.push(...limited(info.problems.map((p) => `  ${p}`)));

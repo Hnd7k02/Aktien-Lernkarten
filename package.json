@@ -21,7 +21,8 @@
     "check": "npm run typecheck && npm run lint && npm run test:coverage",
     "e2e": "playwright test",
     "data:update": "tsx scripts/data-update.ts",
-    "data:normalize": "tsx scripts/normalize-text.ts"
+    "data:normalize": "tsx scripts/normalize-text.ts",
+    "data:ah": "tsx scripts/ah-update.ts"
   },
   "dependencies": {
     "@astrojs/preact": "6.1.1",
