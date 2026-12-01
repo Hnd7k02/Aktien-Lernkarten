@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Börsen-Atlas Lernkarten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool: calm, precise, a bit of fun in the games
+   IDEA a pocket atlas of companies – each card a map legend, company size read off a map scale bar
+   PICTURE the flashcard itself, large and centred; on the back a log scale bar from $1 Mrd to $10 Bio
+   COLOUR sea #bfe3ee ground, land #fbfbf2 cards, ink #13242e, contour brown #a8551b, route magenta #d6127e for KI
+   TYPE Overpass 800 for names and figures, Overpass for text
+   LAYOUT title and region switch in a band, modes as one tab row, card centred; phone: same order stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#bfe3ee,#0d1c24);
+--land:light-dark(#fbfbf2,#132c37);
+--land2:light-dark(#f1f4ea,#18343f);
+--ink:light-dark(#13242e,#e8f1f4);
+--mute:light-dark(#465a63,#a5bcc5);
+--line:light-dark(rgba(19,36,46,.18),rgba(232,241,244,.16));
+--brown:light-dark(#a8551b,#e39d66);
+--mag:light-dark(#d6127e,#ff62b1);
+--good:light-dark(#0f6f4b,#5bd6a1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+header{padding-top:clamp(18px,3vw,34px)}
+.head{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0}
+.sub{margin:6px 0 0;color:var(--mute);font-size:15px}
+.prog{min-width:200px;font-size:14px;color:var(--mute)}
+.prog b{color:var(--ink);font-weight:800;font-size:18px}
+.meter{height:8px;border-radius:8px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink);border-radius:8px;transition:width .3s}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.seg button{border:1.5px solid var(--ink);background:transparent;border-radius:999px;min-height:44px;padding:0 16px;font-weight:600}
+.seg button small{font-weight:400;opacity:.7;margin-left:4px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.modes{display:flex;gap:4px;margin:14px 0 0;overflow-x:auto;scrollbar-width:none;border-bottom:1.5px solid var(--line)}
+.modes::-webkit-scrollbar{display:none}
+.modes button{flex:none;border:0;background:none;min-height:46px;padding:0 12px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.modes button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mag)}
+.fdet{margin:14px 0 18px}
+.fdet summary{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--land);font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+.fdet summary::-webkit-details-marker{display:none}
+.fdet summary::after{content:"▾";margin-left:8px;font-size:13px}
+.fdet[open] summary::after{content:"▴"}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+.filters select{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--land);padding:0 10px;font-size:16px;max-width:100%}
+.tog{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--land);padding:0 12px;font-size:15px}
+.tog[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.stage{max-width:580px;margin:0 auto}
+.count{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin:0 2px 8px}
+.count b{color:var(--ink)}
+.card{perspective:1600px;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;border-radius:20px;cursor:pointer}
+.face{background:var(--land);border:1.5px solid var(--line);border-radius:20px;padding:20px 22px 22px;display:flex;flex-direction:column}
+.face.enter{animation:flipin .38s cubic-bezier(.3,.7,.2,1)}
+@keyframes flipin{from{transform:rotateY(-75deg);opacity:.35}to{transform:none;opacity:1}}
+.front{min-height:360px;justify-content:space-between}
+.ftop{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:14px;color:var(--mute)}
+.badge{font-weight:800;color:var(--ink);font-size:14px}
+.badge.priv{color:var(--brown)}
+.badge.bonus{color:var(--mag)}
+.fname{font-size:clamp(32px,7.5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.tick{font-size:14px;color:var(--mute);margin-top:6px}
+.fbot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap}
+.chip.k{border-color:var(--mag);color:var(--mag)}
+.chip.x{border-color:var(--brown);color:var(--brown)}
+.tap{margin-left:auto;font-size:13px;color:var(--mute)}
+.bname{font-size:26px;line-height:1.1;font-weight:800;margin:6px 0 0;letter-spacing:-.01em}
+.val{margin:16px 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.val .big{font-size:clamp(30px,6vw,40px);font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.val .lab{font-size:14px;color:var(--mute)}
+.val .chf{font-size:15px;font-weight:600;white-space:nowrap}
+.size{font-size:16px;font-weight:600;margin:16px 0 4px}
+.scale{position:relative;margin:30px 0 4px;height:52px}
+.bar{display:flex;height:10px;border:1.5px solid var(--ink);border-radius:2px;overflow:hidden}
+.bar i{flex:1}
+.bar i:nth-child(odd){background:var(--ink)}
+.mk{position:absolute;top:-22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.mk b{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--mag)}
+.mk span{font-size:12px;font-weight:800;color:var(--mag);line-height:1;margin-bottom:2px;white-space:nowrap}
+.ref{position:absolute;top:-4px;height:21px;width:3px;background:var(--brown);transform:translateX(-1.5px)}
+.ref span{position:absolute;top:40px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--brown);white-space:nowrap}
+.sl{position:relative;height:16px;font-size:12px;color:var(--mute);margin-top:4px}
+.sl span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.sl span:first-child{transform:none}
+.sl span:last-child{transform:translateX(-100%)}
+.cmp{font-size:14px;color:var(--mute);margin:18px 0 0}
+.what{font-size:17px;font-weight:600;line-height:1.45;margin:14px 0 6px}
+.facts{margin:0;padding-left:18px;font-size:15.5px}
+.facts li{margin:4px 0}
+.ai{margin:14px 0 0;padding:12px 14px;border-radius:14px;border:1.5px solid var(--mag)}
+.ai .h{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:800;color:var(--mag)}
+.ai p{margin:6px 0 0;font-size:15px}
+.mem{margin:12px 0 0;font-size:15px;color:var(--brown)}
+.acts{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin:14px 0 0}
+.b{min-height:50px;border-radius:14px;border:1.5px solid var(--ink);background:var(--land);font-weight:800;padding:0 16px;font-size:16px}
+.b.know{background:var(--ink);color:var(--bg)}
+.b.again{border-color:var(--brown);color:var(--brown)}
+.b.ghost{border-color:var(--line);font-weight:600}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin:12px 0 0}
+.qcard{background:var(--land);border:1.5px solid var(--line);border-radius:20px;padding:20px 22px}
+.qtype{font-size:14px;font-weight:800;color:var(--mag);margin:0 0 6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.opts.col{grid-template-columns:minmax(0,1fr)}
+.opt{min-height:56px;border-radius:14px;border:1.5px solid var(--ink);background:var(--land);padding:10px 14px;text-align:left;font-weight:600;font-size:15.5px;line-height:1.35}
+.opt.ok{background:var(--good);border-color:var(--good);color:var(--land)}
+.opt.no{border-color:var(--brown);color:var(--brown);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{min-height:24px;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fb p{margin:0;font-weight:600;flex:1 1 220px}
+.fb .good{color:var(--good)}
+.fb .bad{color:var(--brown)}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin-top:12px}
+.duo{border:1.5px solid var(--ink);border-radius:18px;background:var(--land);padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.duo .n{font-size:clamp(20px,4.5vw,28px);font-weight:800;line-height:1.1;letter-spacing:-.01em;overflow-wrap:anywhere}
+.duo .m{font-size:13px;color:var(--mute)}
+.duo .v{margin-top:auto;font-size:22px;font-weight:800;min-height:30px}
+.duo .rb{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.duo .rb i{display:block;height:100%;background:var(--ink)}
+.duo.win{border-color:var(--good);box-shadow:inset 0 0 0 2px var(--good)}
+.vs{align-self:center;font-weight:800;color:var(--mute)}
+.qh{font-size:clamp(24px,4vw,32px);line-height:1.1;font-weight:800;margin:0;letter-spacing:-.01em}
+.listbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.listbar input{flex:1 1 240px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--land);padding:0 14px;font-size:16px}
+.list{background:var(--land);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto 28px;gap:10px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:10px 14px;text-align:left;min-height:56px}
+.row:first-child{border-top:0}
+.row .rk{font-weight:800;color:var(--mute);font-size:14px}
+.row .nm{font-weight:800;line-height:1.2}
+.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+.row .vv{font-weight:800;white-space:nowrap;text-align:right}
+.row .ok{color:var(--good);font-weight:800;text-align:center}
+.row .ok.re{color:var(--brown)}
+.lead{font-size:17px;max-width:62ch;margin:0 0 18px}
+.route{list-style:none;margin:0 0 0 10px;padding:0 0 0 26px;border-left:4px solid var(--mag)}
+.stn{position:relative;padding:0 0 26px}
+.stn::before{content:"";position:absolute;left:-37px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--land);border:4px solid var(--mag)}
+.stn h3{margin:0;font-size:20px;line-height:1.2;font-weight:800}
+.stn h3 small{font-size:13px;color:var(--mute);font-weight:600;margin-left:6px}
+.stn p{margin:2px 0 8px;color:var(--mute);font-size:15px}
+.cps{display:flex;flex-wrap:wrap;gap:6px}
+.cp{border:1.5px solid var(--line);background:var(--land);border-radius:999px;min-height:36px;padding:0 12px;font-size:14px;font-weight:600}
+.cp small{color:var(--mute);font-weight:400;margin-left:4px}
+.empty{background:var(--land);border:1.5px solid var(--line);border-radius:18px;padding:26px;text-align:center}
+.empty h2{margin:0 0 6px;font-size:24px}
+.modal{position:fixed;inset:0;background:rgba(6,20,28,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal[hidden]{display:none}
+.sheet{background:var(--land);border-radius:20px;max-width:580px;width:100%;max-height:min(88vh,900px);overflow:auto;padding:20px 22px 22px;position:relative;border:1.5px solid var(--line)}
+.sheet>#mbody>.ftop{padding-right:52px}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--land);font-size:22px;line-height:1}
+.macts{display:flex;gap:10px;margin-top:16px}
+.macts .b{flex:1}
+footer{margin:44px auto 36px;font-size:14px;color:var(--mute)}
+footer p{margin:6px 0;max-width:80ch}
+footer a{color:inherit}
+.reset{margin-top:14px}
+@media(max-width:600px){
+header{padding-top:14px}
+.head{gap:8px}
+.sub{font-size:14px;margin-top:4px}
+.prog{width:100%}
+.meter{margin-top:4px;height:6px}
+.fdet{margin:10px 0 12px}
+.modes{margin-top:8px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg button{border-radius:14px;min-height:52px;padding:4px 2px;line-height:1.15}
+.seg button small{display:block;margin:0}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;overflow:visible}
+.modes button{padding:0 4px;font-size:15px;min-height:42px}
+.seg{margin-top:12px}
+.front{min-height:250px}
+.face,.qcard{padding:18px}
+.acts{grid-template-columns:1fr 1fr}
+.acts .flipb{grid-column:1/-1;grid-row:1}
+.duel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.vs{display:none}
+.duo{min-height:180px;padding:14px}
+.opts{grid-template-columns:minmax(0,1fr)}
+.row{grid-template-columns:40px minmax(0,1fr) auto 22px;padding:10px 12px}
+.modal{align-items:flex-end;padding:0}
+.sheet{border-radius:20px 20px 0 0;max-height:92vh}
+}
+@media(prefers-reduced-motion:reduce){.face.enter{animation:none}.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div>
+      <h1>Börsen-Atlas</h1>
+      <p class="sub">Die grössten Firmen der Schweiz, der USA und der Welt plus private Schwergewichte · Börsenwerte Ende Nov. 2026</p>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+  <div class="wrap">
+    <div class="seg" id="decks" aria-label="Region"></div>
+    <nav class="modes" id="modes" role="tablist" aria-label="Lernmodus"></nav>
+  </div>
+</header>
+<main class="wrap">
+  <details class="fdet" id="fdet"><summary>Filter &amp; Optionen</summary>
+  <div class="filters" id="filters">
+    <select id="fsec" aria-label="Branche"></select>
+    <select id="fgrp" aria-label="Gruppe">
+      <option value="all">Alle Karten</option>
+      <option value="top">Nur Rangliste</option>
+      <option value="priv">Nur private Firmen</option>
+      <option value="bonus">Nur KI-Bonus</option>
+    </select>
+    <button class="tog" id="fai" aria-pressed="false">Nur KI-Firmen</button>
+    <button class="tog" id="fopen" aria-pressed="false">Nur noch nicht gewusste</button>
+    <button class="tog" id="fshuf" aria-pressed="false">Gemischt</button>
+  </div>
+  </details>
+  <section id="view" aria-live="polite"></section>
+</main>
+<footer class="wrap">
+  <p>Börsenwerte: companiesmarketcap.com, Stand ca. 20.–30. November 2026, gerundet und in USD. Franken-Werte zu 1 USD = 0.84 CHF. Ranglisten schwanken täglich.</p>
+  <p>Schweiz-Liste: Firmen mit Sitz in der Schweiz, auch wenn sie im Ausland kotiert sind (z.B. Chubb, Glencore, On). Private Firmen: letzte bekannte Bewertung aus Finanzierungsrunden oder Aktienverkäufen; familieneigene Firmen ohne Bewertung mit Umsatz. KI-Bonus: wichtige KI-Firmen ausserhalb der Ranglisten.</p>
+  <p>Lernhilfe, keine Anlageberatung. Dein Lernstand wird nur in diesem Browser gespeichert.</p>
+</footer>
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Firmenkarte">
+    <button class="x" id="mx" aria-label="Schliessen">×</button>
+    <div id="mbody"></div>
+    <div class="macts"><button class="b again" id="magain">Nochmal üben</button><button class="b know" id="mknow">Gewusst</button></div>
+  </div>
+</div>
+<script>
+const CH=[
+{i:"roche",d:"ch",g:"top",r:1,n:"Roche",t:"ROG · SIX",h:"Basel",c:"CH",s:"health",m:390.5,
+w:"Grösster Pharmakonzern der Schweiz: Krebs-, MS- und Augenmedikamente plus Weltmarktführer in der Labordiagnostik.",
+f:["Zwei Standbeine: Pharma (inkl. Genentech in den USA) und Diagnostics (Labortests, Analysegeräte).","Bestseller u.a. Ocrevus (MS), Vabysmo (Augen), Krebsmittel wie Tecentriq und Phesgo.","Die Gründerfamilien Hoffmann/Oeri halten die Stimmenmehrheit; an der Börse dreht sich alles um den Genussschein."],
+e:"Roche = Basel, Pharma + Diagnostik, Familienkontrolle"},
+{i:"novartis",d:"ch",g:"top",r:2,n:"Novartis",t:"NOVN · SIX",h:"Basel",c:"CH",s:"health",m:284.4,
+w:"Reiner Pharmakonzern aus Basel – patentgeschützte Medikamente für Herz, Krebs, Immunologie und Neurologie.",
+f:["Seit den Abspaltungen von Alcon (2019) und Sandoz (2023) voll auf «Innovative Medicine» fokussiert.","Wichtige Produkte: Entresto (Herz), Kisqali (Brustkrebs), Cosentyx (Schuppenflechte), Pluvicto (Prostatakrebs).","Entstand 1996 aus der Fusion von Ciba-Geigy und Sandoz."],
+e:"Novartis = Basler Pharma ohne Generika und Augen"},
+{i:"nestle",d:"ch",g:"top",r:3,n:"Nestlé",t:"NESN · SIX",h:"Vevey",c:"CH",s:"cons",m:265.5,
+w:"Grösster Nahrungsmittelkonzern der Welt – von Nespresso über KitKat bis Purina-Tierfutter.",
+f:["Über 2000 Marken: Nescafé, Nespresso, Maggi, Vittel, Gerber, Purina, Nestlé Health Science.","Umsatz rund CHF 90 Mrd., die Aktie steht aber seit 2022 unter Druck (Wachstumsschwäche, CEO-Wechsel 2024 und 2025).","Hält rund 20% an L'Oréal."],
+e:"Nestlé = Kaffee, Tierfutter, Babynahrung aus Vevey"},
+{i:"abb",d:"ch",g:"top",r:4,n:"ABB",t:"ABBN · SIX",h:"Zürich",c:"CH",s:"ind",m:145.0,
+w:"Elektrotechnik- und Automationskonzern – Stromverteilung, Motoren und Steuerungen für Industrie und Rechenzentren.",
+f:["Geschäfte: Electrification, Motion (Motoren/Antriebe), Process Automation; die Robotik-Sparte geht an SoftBank (Deal 2025).","Profitiert stark vom Ausbau der Stromnetze und von KI-Rechenzentren – 2026 erstmals unter den 100 wertvollsten Firmen der Welt.","Entstand 1988 aus ASEA (Schweden) und BBC Brown Boveri (Baden AG)."],
+k:["power"],a:"Stromverteilung, Schaltanlagen und Antriebe für Rechenzentren",
+e:"ABB = Elektrifizierung, schwedisch-schweizerisch"},
+{i:"chubb",d:"ch",g:"top",r:5,n:"Chubb",t:"CB · NYSE",h:"Zürich",c:"CH",s:"fin",m:144.1,x:"Rechtssitz Zürich, Börse New York",
+w:"Einer der grössten Sach- und Haftpflichtversicherer der Welt – juristisch in Zürich, geführt aus New York.",
+f:["Versichert Firmen, sehr vermögende Privatpersonen und Konsumenten in über 50 Ländern.","Berkshire Hathaway ist Grossaktionär.","Entstand 2016, als ACE die US-Firma Chubb übernahm und deren Namen behielt."],
+e:"Chubb = Schweizer Pass, amerikanisches Herz"},
+{i:"ubs",d:"ch",g:"top",r:6,n:"UBS",t:"UBSG · SIX",h:"Zürich",c:"CH",s:"fin",m:138.2,
+w:"Grösste Bank der Schweiz und weltgrösster Vermögensverwalter für Reiche (Global Wealth Management).",
+f:["Übernahm 2023 in einer Notrettung die Credit Suisse – Integration bis Ende 2026.","Sparten: Global Wealth Management, Personal & Corporate Banking (Schweiz), Asset Management, Investment Bank.","Politische Debatte über deutlich höhere Eigenkapitalvorgaben für die «too big to fail»-Bank."],
+e:"UBS = Wealth-Management-Weltmeister"},
+{i:"richemont",d:"ch",g:"top",r:7,n:"Richemont",t:"CFR · SIX",h:"Bellevue GE",c:"CH",s:"cons",m:122.6,
+w:"Luxusgüterkonzern mit Fokus auf Schmuck und edle Uhren – Cartier ist die Perle.",
+f:["Marken: Cartier, Van Cleef & Arpels, Buccellati (Schmuck); IWC, Jaeger-LeCoultre, Vacheron Constantin, Panerai (Uhren).","Schmuck bringt über zwei Drittel des Umsatzes – deutlich krisenfester als Uhren.","Kontrolliert vom Südafrikaner Johann Rupert."],
+e:"Richemont = der Cartier-Konzern"},
+{i:"zurich",d:"ch",g:"top",r:8,n:"Zurich Insurance",al:["Zurich"],t:"ZURN · SIX",h:"Zürich",c:"CH",s:"fin",m:115.8,
+w:"Grösster Versicherer der Schweiz – Sach-, Unfall- und Lebensversicherungen in über 200 Ländern und Gebieten.",
+f:["Stark im Firmenkundengeschäft und in Nordamerika.","Bekannt als verlässlicher Dividendenzahler.","Gegründet 1872 in Zürich."]},
+{i:"glencore",d:"ch",g:"top",r:9,n:"Glencore",t:"GLEN · London",h:"Baar ZG",c:"CH",s:"energy",m:70.6,x:"Sitz Baar, Börse London",
+w:"Rohstoffriese aus Baar: eigene Minen (Kupfer, Kobalt, Kohle, Zink) plus einer der grössten Rohstoffhändler der Welt.",
+f:["Doppelmodell: Bergwerke (Industrial) und Handel (Marketing) mit Metallen, Öl und Gas.","Kotiert in London und Johannesburg, nicht an der SIX.","Wichtiger Lieferant von Energiewende-Metallen wie Kupfer und Kobalt."],
+e:"Glencore = Zuger Rohstoff-Drehscheibe"},
+{i:"lonza",d:"ch",g:"top",r:10,n:"Lonza",t:"LONN · SIX",h:"Basel",c:"CH",s:"health",m:55.8,
+w:"Auftragsproduzent der Pharmaindustrie (CDMO) – stellt Biologika, Zell- und Gentherapien für andere Firmen her.",
+f:["Grösster Standort in Visp VS; kaufte 2024 das Genentech-Werk in Vacaville (USA).","Kunden sind Pharma- und Biotechfirmen, die ihre Produktion auslagern.","Profitiert vom Biotech-Boom und vom Wunsch nach Produktion in den USA."],
+e:"Lonza = die Fabrik hinter fremden Medikamenten"},
+{i:"garmin",d:"ch",g:"top",r:11,n:"Garmin",t:"GRMN · NYSE",h:"Schaffhausen",c:"CH",s:"tech",m:55.3,x:"Rechtssitz Schaffhausen, operativ in Kansas",
+w:"GPS- und Sportuhren-Hersteller – Rechtssitz in Schaffhausen, operatives Zentrum in Kansas (USA).",
+f:["Segmente: Fitness, Outdoor (Fenix, Forerunner), Luftfahrt-Avionik, Marine, Auto.","Sehr profitabel dank Premium-Sportuhren.","Gegründet 1989 von Gary Burrell und Min Kao."],
+e:"GARMIN = GARy + MIN"},
+{i:"swissre",d:"ch",g:"top",r:12,n:"Swiss Re",t:"SREN · SIX",h:"Zürich",c:"CH",s:"fin",m:54.8,
+w:"Einer der grössten Rückversicherer der Welt – versichert die Versicherer gegen Grossschäden.",
+f:["Deckt Naturkatastrophen, Pandemien und Lebensrisiken anderer Versicherer ab.","Gewinne schwanken mit Hurrikan- und Erdbebenjahren.","Gegründet 1863 nach dem Stadtbrand von Glarus."],
+e:"Swiss Re = Versicherung für Versicherungen"},
+{i:"galderma",d:"ch",g:"top",r:13,n:"Galderma",t:"GALD · SIX",h:"Zug",c:"CH",s:"health",m:51.6,
+w:"Reiner Dermatologie-Konzern – Hautpflege (Cetaphil), Ästhetik (Restylane, Dysport) und Hautmedikamente.",
+f:["Börsengang an der SIX im März 2024 – einer der grössten in Europa seit Jahren.","Ehemalige Nestlé-Tochter, 2019 an ein Konsortium um EQT verkauft.","Wachstumstreiber: Neurotoxin Dysport, Filler und das Neurodermitis-Mittel Nemluvio."]},
+{i:"holcim",d:"ch",g:"top",r:14,n:"Holcim",t:"HOLN · SIX",h:"Zug",c:"CH",s:"ind",m:50.2,
+w:"Baustoffkonzern (Zement, Beton, Dämmstoffe) – seit der Abspaltung von Amrize ohne Nordamerika.",
+f:["Brachte 2025 das Nordamerika-Geschäft als Amrize separat an die Börse.","Investiert in CO₂-ärmeren Zement und Recycling-Baustoffe.","Hiess früher Holderbank (AG); 2015 Fusion mit Lafarge."]},
+{i:"givaudan",d:"ch",g:"top",r:15,n:"Givaudan",t:"GIVN · SIX",h:"Vernier GE",c:"CH",s:"cons",m:44.9,
+w:"Weltmarktführer für Aromen und Duftstoffe – steckt in Parfums, Getränken und Fertigessen.",
+f:["Zwei Divisionen: Taste & Wellbeing (Aromen) und Fragrance & Beauty (Düfte).","Kunden sind Konsumgüterriesen wie Nestlé, Unilever oder L'Oréal – Endkunden kennen den Namen kaum.","Gilt als defensiver Qualitätstitel."],
+e:"Givaudan = der Geschmack und Duft hinter den Marken"},
+{i:"swisscom",d:"ch",g:"top",r:16,n:"Swisscom",t:"SCMN · SIX",h:"Ittigen BE",c:"CH",s:"telco",m:43.0,
+w:"Grösster Telekomanbieter der Schweiz – Mobilfunk, Internet, TV und IT-Services; der Bund hält die Mehrheit.",
+f:["Besitzt in Italien Fastweb und Vodafone Italia (Kauf 2024 für rund EUR 8 Mrd.).","Der Bund muss gesetzlich die Mehrheit halten (rund 51%).","Klassischer Dividendentitel."]},
+{i:"sandoz",d:"ch",g:"top",r:17,n:"Sandoz",t:"SDZ · SIX",h:"Basel",c:"CH",s:"health",m:41.4,
+w:"Generika- und Biosimilar-Spezialist – günstige Nachahmer-Medikamente, 2023 von Novartis abgespalten.",
+f:["Biosimilars (Nachbauten biologischer Medikamente) sind der Wachstumsmotor.","Einer der grössten Generikahersteller der Welt.","Starke Produktion in Europa, z.B. im österreichischen Kundl."]},
+{i:"schindler",d:"ch",g:"top",r:18,n:"Schindler",t:"SCHN · SIX",h:"Ebikon LU",c:"CH",s:"ind",m:37.3,
+w:"Zweitgrösster Lift- und Rolltreppenhersteller der Welt – verdient vor allem mit Wartung.",
+f:["Hinter Otis die Nummer 2; Konkurrenten sind Kone und TK Elevator.","Service und Modernisierung bringen den Grossteil des Gewinns.","Kontrolliert von den Familien Schindler und Bonnard."]},
+{i:"stmicro",d:"ch",g:"top",r:19,n:"STMicroelectronics",al:["STMicro","ST"],t:"STM · Paris/NYSE",h:"Genf",c:"CH",s:"semi",m:37.2,x:"Sitz Genf, Börsen Paris, Mailand, New York",
+w:"Französisch-italienischer Chiphersteller mit Hauptsitz in Genf – Mikrocontroller, Leistungs- und Sensorchips.",
+f:["Grosse Kunden: Autoindustrie (Elektromobilität), Industrie und Apple (Sensoren).","Rechtlich eine niederländische N.V.; Hauptaktionäre sind Frankreich und Italien.","Nicht an der SIX kotiert."]},
+{i:"sika",d:"ch",g:"top",r:20,n:"Sika",t:"SIKA · SIX",h:"Baar ZG",c:"CH",s:"ind",m:37.0,
+w:"Bauchemie-Weltmarktführer – Klebstoffe, Dichtstoffe, Betonzusätze und Bodenbeläge.",
+f:["Produkte stecken in Gebäuden, Tunneln, Brücken und Autos.","Wächst stark über Zukäufe (z.B. MBCC 2023).","Bekannt für den Übernahmekampf mit Saint-Gobain (2014–2018)."]},
+{i:"alcon",d:"ch",g:"top",r:21,n:"Alcon",t:"ALC · SIX/NYSE",h:"Genf",c:"CH",s:"health",m:36.6,
+w:"Weltmarktführer der Augenheilkunde – Kontaktlinsen, Augentropfen und Geräte für Katarakt-Operationen.",
+f:["2019 von Novartis abgespalten.","Bekannte Produkte: Dailies- und Total30-Kontaktlinsen, Systane-Tropfen, Kunstlinsen.","Sitz in Genf, operatives Zentrum in Fort Worth (Texas)."]},
+{i:"swisslife",d:"ch",g:"top",r:22,n:"Swiss Life",t:"SLHN · SIX",h:"Zürich",c:"CH",s:"fin",m:32.3,
+w:"Grösster Lebensversicherer der Schweiz – Vorsorge, Pensionskassen-Lösungen und Vermögensverwaltung.",
+f:["Stark in der beruflichen Vorsorge (BVG) für KMU.","Grosser Immobilienbesitzer und Asset Manager (Swiss Life Asset Managers).","Auch in Frankreich und Deutschland aktiv."]},
+{i:"kuehne",d:"ch",g:"top",r:23,n:"Kühne+Nagel",al:["Kühne + Nagel","Kuehne+Nagel"],t:"KNIN · SIX",h:"Schindellegi SZ",c:"CH",s:"ind",m:31.4,
+w:"Einer der grössten Logistiker der Welt – Nummer 1 bei der Seefracht-Spedition, stark in der Luftfracht.",
+f:["Organisiert Transporte, besitzt aber kaum eigene Schiffe oder Flugzeuge (asset-light).","Gewinne schwanken stark mit den Frachtraten (Corona-Boom 2021/22).","Mehrheitsaktionär ist Klaus-Michael Kühne."]},
+{i:"dsmfirmenich",d:"ch",g:"top",r:24,n:"DSM-Firmenich",al:["Firmenich","DSM"],t:"DSFIR · Amsterdam",h:"Kaiseraugst AG",c:"CH",s:"cons",m:28.5,x:"Sitz Kaiseraugst, Börse Amsterdam",
+w:"Schweizerisch-niederländischer Konzern für Duftstoffe, Aromen, Vitamine und Nährstoffe.",
+f:["Entstand 2023 aus der Fusion von DSM (Niederlande) und Firmenich (Genf).","Rechtssitz in Kaiseraugst AG, kotiert in Amsterdam.","Direkter Konkurrent von Givaudan bei Parfums und Aromen."]},
+{i:"helvetiabaloise",d:"ch",g:"top",r:25,n:"Helvetia Baloise",al:["Helvetia","Baloise"],t:"HBAN · SIX",h:"Basel",c:"CH",s:"fin",m:26.3,
+w:"Zweitgrösste Versicherungsgruppe der Schweiz – entstand Ende 2025 aus der Fusion von Helvetia und Baloise.",
+f:["Sach-, Lebens- und Vorsorgeversicherungen für Private und KMU.","Stark in der Schweiz, in Deutschland, Belgien, Spanien und Italien.","Sitz in Basel."]},
+{i:"sgs",d:"ch",g:"top",r:26,n:"SGS",t:"SGSN · SIX",h:"Genf",c:"CH",s:"ind",m:24.3,
+w:"Weltmarktführer im Prüfen, Testen und Zertifizieren – kontrolliert Rohstoffe, Lebensmittel und Industrieprodukte.",
+f:["Rund 100'000 Mitarbeitende in Labors und Büros weltweit.","Wiederkehrendes, wenig konjunkturabhängiges Geschäft.","Gegründet 1878 in Rouen, um Getreidelieferungen zu prüfen."]},
+{i:"amrize",d:"ch",g:"top",r:27,n:"Amrize",t:"AMRZ · NYSE/SIX",h:"Zug / Chicago",c:"CH",s:"ind",m:23.4,
+w:"Grösster Baustoffanbieter Nordamerikas (Zement, Beton, Dachsysteme) – 2025 von Holcim abgespalten.",
+f:["Seit Juni 2025 an NYSE und SIX kotiert.","Profitiert von US-Infrastrukturausgaben und neuen Fabriken in den USA.","Hauptsitze in Chicago und Zug."]},
+{i:"ems",d:"ch",g:"top",r:28,n:"EMS-Chemie",al:["EMS"],t:"EMSN · SIX",h:"Domat/Ems GR",c:"CH",s:"ind",m:22.6,
+w:"Bündner Spezialchemie – Hochleistungskunststoffe, die in Autos Metall ersetzen.",
+f:["Produkte machen Autos leichter (z.B. Grivory-Polyamide).","Die Familie Blocher (Magdalena Martullo-Blocher) hält die Mehrheit.","Sehr hohe Margen und grosszügige Ausschüttungen."],
+e:"EMS = Graubünden, Kunststoff statt Metall"},
+{i:"geberit",d:"ch",g:"top",r:29,n:"Geberit",t:"GEBN · SIX",h:"Rapperswil-Jona SG",c:"CH",s:"ind",m:22.3,
+w:"Europas Marktführer für Sanitärtechnik – Unterputz-Spülkästen, Rohrsysteme und WCs.",
+f:["Verkauft, was hinter der Wand steckt – Installateure sind die wichtigsten Kunden.","Sehr hohe Margen dank starker Marke bei Handwerkern.","Übernahm 2015 den Keramikhersteller Sanitec."]},
+{i:"lindt",d:"ch",g:"top",r:30,n:"Lindt & Sprüngli",al:["Lindt"],t:"LISN · SIX",h:"Kilchberg ZH",c:"CH",s:"cons",m:21.9,
+w:"Premium-Schokolade – Lindor-Kugeln, Goldhase, dazu Ghirardelli und Russell Stover in den USA.",
+f:["Die Namenaktie kostet rund CHF 100'000 – eine der teuersten Einzelaktien der Welt.","Betreibt das «Lindt Home of Chocolate» in Kilchberg.","Der Kakaopreis-Schock 2024/25 belastete die Margen."]},
+{i:"cchbc",d:"ch",g:"top",r:31,n:"Coca-Cola HBC",al:["Coca-Cola"],t:"CCH · London",h:"Steinhausen ZG",c:"CH",s:"cons",m:21.5,x:"Sitz Zug, Börsen London und Athen",
+w:"Abfüller von Coca-Cola-Getränken in rund 30 Ländern Europas und Afrikas – Sitz im Kanton Zug.",
+f:["Produziert und vertreibt Coca-Cola, Fanta, Sprite, Monster und Partnermarken.","Griechische Wurzeln (Hellenic Bottling); kotiert in London und Athen.","Wächst durch Expansion in Afrika."]},
+{i:"straumann",d:"ch",g:"top",r:32,n:"Straumann",t:"STMN · SIX",h:"Basel",c:"CH",s:"health",m:21.2,
+w:"Weltmarktführer für Zahnimplantate – dazu durchsichtige Zahnspangen (Aligner) und digitale Zahnmedizin.",
+f:["Premium (Straumann) und günstige Implantate (Neodent, Anthogyr).","Wachstum in China und Schwellenländern.","Wurzeln in Waldenburg BL (Uhrenfedern), heute in Basel."]},
+{i:"amcor",d:"ch",g:"top",r:33,n:"Amcor",t:"AMCR · NYSE",h:"Zürich",c:"CH",s:"ind",m:21.0,x:"Sitz Zürich, Börsen New York und Sydney",
+w:"Einer der grössten Verpackungshersteller der Welt – Folien, Flaschen und Becher für Lebensmittel und Medizin.",
+f:["Australische Wurzeln, Hauptsitz heute in Zürich.","Fusionierte 2025 mit der US-Firma Berry Global.","Kunden: Nestlé, PepsiCo, Unilever, Pharmafirmen."]},
+{i:"sonova",d:"ch",g:"top",r:34,n:"Sonova",t:"SOON · SIX",h:"Stäfa ZH",c:"CH",s:"health",m:20.4,
+w:"Weltmarktführer bei Hörgeräten (Phonak) – dazu Cochlea-Implantate und Hörakustik-Geschäfte.",
+f:["Marken: Phonak, Unitron, Advanced Bionics, AudioNova; übernahm 2022 Sennheisers Consumer-Audio.","Alternde Bevölkerung als langfristiger Treiber.","Gegründet als Phonak in Stäfa ZH."]},
+{i:"partners",d:"ch",g:"top",r:35,n:"Partners Group",t:"PGHN · SIX",h:"Baar ZG",c:"CH",s:"fin",m:19.9,
+w:"Private-Markets-Investor aus Zug – weit über USD 150 Mrd. in Private Equity, Infrastruktur, Immobilien und Private Credit.",
+f:["Verdient an Verwaltungs- und Erfolgsgebühren (Performance Fees).","Gegründet 1996 von Marcel Erni, Alfred Gantner und Urs Wietlisbach.","Der Kurs reagiert stark auf Exit-Klima und Zinsen."],
+e:"Partners Group = Private Markets made in Zug"},
+{i:"vat",d:"ch",g:"top",r:36,n:"VAT Group",al:["VAT"],t:"VACN · SIX",h:"Haag SG",c:"CH",s:"semi",m:17.7,
+w:"Weltmarktführer für Vakuumventile – ohne sie läuft keine Chipfabrik.",
+f:["Der Grossteil des Umsatzes kommt aus der Halbleiterindustrie (Kunden: Hersteller von Chipmaschinen).","Hauptsitz in Haag im St. Galler Rheintal.","Profitiert von jeder neuen Chipfabrik weltweit."],
+k:["equip"],a:"Vakuumventile für Chip-Fertigungsanlagen (Zulieferer der Ausrüster)",
+e:"VAT = KI-Zulieferer aus dem Rheintal"},
+{i:"baer",d:"ch",g:"top",r:37,n:"Julius Bär",al:["Bär"],t:"BAER · SIX",h:"Zürich",c:"CH",s:"fin",m:15.3,
+w:"Reine Privatbank für vermögende Kunden – grösster «Pure Play» Wealth Manager der Schweiz.",
+f:["Kein Investment Banking, Fokus auf Private Banking in Europa, Asien und Lateinamerika.","Das Signa-Kreditdebakel (2023) kostete den CEO den Job und löste eine Neuausrichtung aus.","Verwaltet rund CHF 500 Mrd. Kundenvermögen."]},
+{i:"logitech",d:"ch",g:"top",r:38,n:"Logitech",t:"LOGN · SIX/Nasdaq",h:"Lausanne",c:"CH",s:"tech",m:13.8,
+w:"Hersteller von Mäusen, Tastaturen, Webcams und Gaming-Zubehör – gegründet 1981 in Apples VD.",
+f:["Marken: Logitech, Logitech G (Gaming), Ultimate Ears, Blue.","Profitiert von Homeoffice und Videokonferenzen.","Doppelt kotiert an der SIX und der Nasdaq."]},
+{i:"bcv",d:"ch",g:"top",r:39,n:"Banque Cantonale Vaudoise",al:["BCV"],t:"BCVN · SIX",h:"Lausanne",c:"CH",s:"fin",m:13.5,
+w:"Waadtländer Kantonalbank – zweitgrösste Kantonalbank der Schweiz, mehrheitlich im Besitz des Kantons.",
+f:["Universalbank: Hypotheken, KMU, Private Banking, Trading.","Der Kanton Waadt hält rund zwei Drittel.","Bekannt für hohe Ausschüttungen."]},
+{i:"swatch",d:"ch",g:"top",r:40,n:"Swatch Group",al:["Swatch"],t:"UHR · SIX",h:"Biel BE",c:"CH",s:"cons",m:13.0,
+w:"Grösster Uhrenkonzern der Welt nach Stückzahl – von der Swatch bis zu Omega und Breguet.",
+f:["Marken: Omega, Longines, Tissot, Rado, Breguet, Blancpain, Swatch, Harry Winston.","Die eigene Uhrwerk-Produktion (ETA) beliefert die halbe Branche.","Die Familie Hayek kontrolliert den Konzern; die Aktie leidet unter der Chinaschwäche."]},
+{i:"sps",d:"ch",g:"top",r:41,n:"Swiss Prime Site",t:"SPSN · SIX",h:"Zug",c:"CH",s:"re",m:12.6,
+w:"Grösste börsenkotierte Immobiliengesellschaft der Schweiz – Büros, Läden und der Prime Tower in Zürich.",
+f:["Portfolio im Wert von rund CHF 13 Mrd., dazu ein Asset-Management-Geschäft.","Profitiert von tiefen SNB-Zinsen.","Besitzt u.a. den Prime Tower in Zürich-West."]},
+{i:"verisure",d:"ch",g:"top",r:42,n:"Verisure",t:"VSURE · Stockholm",h:"Versoix GE",c:"CH",s:"ind",m:12.4,x:"Sitz Versoix, Börse Stockholm",
+w:"Europas grösster Anbieter überwachter Alarmanlagen für Wohnungen und Geschäfte.",
+f:["Abo-Modell: Alarmanlage plus Überwachungszentrale rund um die Uhr.","Börsengang in Stockholm im Oktober 2025 – einer der grössten in Europa seit Jahren.","Grossaktionär ist der Finanzinvestor Hellman & Friedman."]},
+{i:"belimo",d:"ch",g:"top",r:43,n:"Belimo",t:"BEAN · SIX",h:"Hinwil ZH",c:"CH",s:"ind",m:11.2,
+w:"Weltmarktführer für Klappen- und Ventilantriebe in Heizung, Lüftung und Klima.",
+f:["Steuert, wie Luft und Wasser in Gebäuden fliessen – zunehmend auch in Rechenzentren.","Hohe Margen, schuldenfrei, stetiges Wachstum.","Sitz in Hinwil im Zürcher Oberland."],
+k:["power"],a:"Antriebe und Ventile für die Kühlung von Rechenzentren"},
+{i:"on",d:"ch",g:"top",r:44,n:"On Holding",al:["On"],t:"ONON · NYSE",h:"Zürich",c:"CH",s:"cons",m:10.3,x:"Sitz Zürich, Börse New York",
+w:"Zürcher Laufschuh- und Sportbekleidungsmarke mit der «CloudTec»-Sohle – Roger Federer ist beteiligt.",
+f:["Gegründet 2010 von Olivier Bernhard, David Allemann und Caspar Coppetti.","Seit 2021 an der NYSE – nicht an der SIX.","Stark gewachsen in den USA und Asien, Premium-Preise."]},
+{i:"vz",d:"ch",g:"top",r:45,n:"VZ Holding",al:["VZ","VermögensZentrum"],t:"VZN · SIX",h:"Zürich",c:"CH",s:"fin",m:8.2,
+w:"Finanzberatung für den Mittelstand – Pensionierungs-, Hypotheken- und Vermögensberatung (VermögensZentrum).",
+f:["Gegründet 1993 von Matthias Reinhart, bis heute Grossaktionär.","Wächst stetig mit Verwaltungsmandaten und eigener Banking-Plattform.","Auch in Deutschland aktiv."]},
+{i:"allwyn",d:"ch",g:"top",r:46,n:"Allwyn",t:"ALWN · Athen",h:"Luzern",c:"CH",s:"cons",m:8.1,x:"Sitz Luzern, Börse Athen",
+w:"Lotterie- und Glücksspielkonzern des Tschechen Karel Komárek – betreibt u.a. die UK National Lottery.",
+f:["Sitz in Luzern; nach dem Zusammenschluss mit der griechischen OPAP in Athen kotiert.","Aktiv in Grossbritannien, Griechenland, Italien, Österreich, Tschechien und den USA.","Lizenzbasiertes, wiederkehrendes Geschäft."]},
+{i:"psp",d:"ch",g:"top",r:47,n:"PSP Swiss Property",al:["PSP"],t:"PSPN · SIX",h:"Zug",c:"CH",s:"re",m:8.1,
+w:"Immobiliengesellschaft mit Büro- und Geschäftshäusern an Toplagen in Zürich, Genf und Basel.",
+f:["Portfolio von rund CHF 10 Mrd.","Konservativ finanziert, stabile Dividende.","Sitz in Zug."]},
+{i:"barry",d:"ch",g:"top",r:48,n:"Barry Callebaut",t:"BARN · SIX",h:"Zürich",c:"CH",s:"cons",m:8.1,
+w:"Grösster Schokoladen- und Kakaoverarbeiter der Welt – produziert für Nestlé, Mondelez & Co.",
+f:["Rund jedes vierte Schokoladenprodukt weltweit enthält Barry-Callebaut-Ware.","Die Kakaopreis-Explosion 2024 belastete Finanzierung und Margen.","Entstand 1996 aus Callebaut (Belgien) und Cacao Barry (Frankreich)."]},
+{i:"avolta",d:"ch",g:"top",r:49,n:"Avolta",t:"AVOL · SIX",h:"Basel",c:"CH",s:"cons",m:7.9,
+w:"Weltgrösster Reisedetailhändler – Duty-Free-Shops und Flughafen-Gastronomie (ehemals Dufry + Autogrill).",
+f:["Über 5000 Verkaufsstellen an Flughäfen, Bahnhöfen und auf Schiffen.","Entstand 2023 aus Dufry und Autogrill.","Hängt stark am Passagierverkehr."]},
+{i:"bkw",d:"ch",g:"top",r:50,n:"BKW",t:"BKW · SIX",h:"Bern",c:"CH",s:"re",m:7.8,
+w:"Berner Energie- und Infrastrukturkonzern – Strom aus Wasserkraft, Netze plus Ingenieur-Dienstleistungen.",
+f:["Der Kanton Bern hält die Mehrheit (rund 52%).","Betrieb das AKW Mühleberg (2019 abgeschaltet).","Wächst mit Gebäudetechnik und Engineering."]},
+{i:"rolex",d:"ch",g:"priv",n:"Rolex",t:"nicht kotiert",h:"Genf",c:"CH",s:"cons",rv:"Umsatz ca. CHF 11 Mrd. (2025, Schätzung Morgan Stanley)",
+w:"Wertvollste Uhrenmarke der Welt – gehört der gemeinnützigen Hans Wilsdorf Stiftung und ist nicht an der Börse.",
+f:["Rund ein Drittel des gesamten Schweizer Uhrenumsatzes (Schätzung).","Schwestermarke Tudor; kaufte 2023 den Händler Bucherer.","Rolex publiziert keine Zahlen – alle Werte sind Schätzungen."],
+e:"Rolex = Stiftung statt Aktionäre"},
+{i:"msc",d:"ch",g:"priv",n:"MSC",al:["Mediterranean Shipping"],t:"nicht kotiert",h:"Genf",c:"CH",s:"ind",rv:"rund 21% der weltweiten Container-Kapazität",
+w:"Grösste Containerreederei der Welt – im Besitz der Familie Aponte, Sitz in Genf.",
+f:["Rund 21% der globalen Container-Kapazität; 2026 als erste Linie mit über 1000 Schiffen.","Dazu MSC Cruises (Kreuzfahrten) sowie Häfen und Logistik.","Gründer Gianluigi Aponte übergab Ende 2025 das Eigentum an seine Kinder Diego und Alexa."],
+e:"MSC = die Schweiz als grösste Containernation ohne Meer"},
+{i:"vitol",d:"ch",g:"priv",n:"Vitol",t:"nicht kotiert",h:"Genf / Rotterdam",c:"CH",s:"energy",rv:"Umsatz ca. USD 343 Mrd. (2025)",
+w:"Grösster unabhängiger Energiehändler der Welt – handelt Öl, Gas und Strom, gehört rund 600 Mitarbeitenden.",
+f:["Umsatz 2025 rund USD 343 Mrd., Gewinn etwa USD 4.5 Mrd. (Reuters).","Steht für Genfs Rolle als Rohstoffhandelsplatz.","Profitiert von Preisschwankungen – etwa der Hormus-Krise 2026."]},
+{i:"trafigura",d:"ch",g:"priv",n:"Trafigura",t:"nicht kotiert",h:"Genf / Singapur",c:"CH",s:"energy",rv:"Umsatz USD 240 Mrd. (Geschäftsjahr 2025)",
+w:"Einer der grössten Rohstoffhändler (Öl, Metalle) – in der Schweiz gegründet, Holding heute in Singapur.",
+f:["Umsatz im Geschäftsjahr 2025: USD 240 Mrd.; im ersten Halbjahr 2026 schon USD 4.1 Mrd. Gewinn.","Gehört seinen Mitarbeitenden (Partnerschaftsmodell).","Gegründet 1993 von Claude Dauphin."]}
+];
+
+const USA=[
+{i:"apple",d:"us",g:"top",r:1,n:"Apple",t:"AAPL · Nasdaq",h:"Cupertino",c:"US",s:"tech",m:5144,
+w:"iPhone-Konzern – Hardware plus ein riesiges Service-Ökosystem (App Store, iCloud, Apple Pay, Music).",
+f:["Das iPhone bringt rund die Hälfte des Umsatzes; Services sind der margenstärkste Teil.","Juli 2026: als zweite Firma über USD 5 Bio. Börsenwert – aktuell die Nummer 1 der Welt.","Hält sich beim teuren KI-Wettrüsten zurück – das honorierte die Börse 2026."],
+e:"Apple = iPhone + Services, aktuell #1 der Welt"},
+{i:"nvidia",d:"us",g:"top",r:2,n:"Nvidia",t:"NVDA · Nasdaq",h:"Santa Clara",c:"US",s:"semi",m:3683,
+w:"Marktführer für KI-Chips (GPUs) – liefert die «Schaufeln» für den KI-Goldrausch.",
+f:["Rechenzentrums-GPUs (Hopper, Blackwell, Rubin), Netzwerktechnik und die Software-Plattform CUDA.","Erste Firma über USD 5 Bio. (Okt. 2025); Rekord bei rund USD 5.8 Bio. am 6. Okt. 2026.","Gründer-CEO Jensen Huang trat am 12. Nov. 2026 zurück; CFO Colette Kress führt interimistisch."],
+k:["chip","network"],a:"GPU-Beschleuniger + Netzwerk (InfiniBand, Spectrum-X) + CUDA-Software",
+e:"Nvidia = Schaufelverkäufer des KI-Goldrauschs"},
+{i:"microsoft",d:"us",g:"top",r:3,n:"Microsoft",t:"MSFT · Nasdaq",h:"Redmond",c:"US",s:"tech",m:3618,
+w:"Software- und Cloudriese – Windows, Microsoft 365, Azure-Cloud, LinkedIn und Xbox.",
+f:["Azure ist nach AWS die zweitgrösste Cloud und der Wachstumstreiber.","Früher Grossinvestor bei OpenAI; die Partnerschaft wurde 2025/26 neu geregelt.","Verkauft KI-Assistenten (Copilot) in Office, GitHub und Windows."],
+k:["cloud","app"],a:"Hyperscaler (Azure) + KI-Software (Copilot), OpenAI-Investor",
+e:"Microsoft = Office + Azure + Copilot"},
+{i:"alphabet",d:"us",g:"top",r:4,n:"Alphabet",al:["Google"],t:"GOOGL · Nasdaq",h:"Mountain View",c:"US",s:"tech",m:3587,
+w:"Mutterkonzern von Google – Suche, YouTube, Android, Google Cloud und das KI-Labor DeepMind (Gemini).",
+f:["Werbung (Suche, YouTube) finanziert alles, die Cloud wächst stark.","Eigene KI-Chips (TPUs) und eigene Modelle (Gemini) – voll integriert.","Mehrheitsbesitzer von Waymo und Grossaktionär von Anthropic."],
+k:["model","cloud","chip"],a:"KI-Modelle (Gemini), eigene Chips (TPU), Google Cloud",
+e:"Alphabet = Google + YouTube + Gemini + TPU"},
+{i:"amazon",d:"us",g:"top",r:5,n:"Amazon",t:"AMZN · Nasdaq",h:"Seattle",c:"US",s:"tech",m:2797,
+w:"Online-Handel, Prime und die grösste Cloud der Welt (AWS) – dazu Werbung und Alexa.",
+f:["AWS (Amazon Web Services) bringt den Grossteil des Gewinns.","Eigene KI-Chips (Trainium) und grösster Geldgeber von Anthropic.","1994 von Jeff Bezos als Online-Buchhandlung gegründet."],
+k:["cloud","chip"],a:"Hyperscaler (AWS) + eigene KI-Chips (Trainium), Anthropic-Partner",
+e:"Amazon = Shop + AWS"},
+{i:"spacex",d:"us",g:"top",r:6,n:"SpaceX",al:["xAI"],t:"SPCX · Nasdaq",h:"Starbase, Texas",c:"US",s:"ind",m:1873,x:"IPO Juni 2026",
+w:"Elon Musks Raumfahrt- und KI-Konglomerat: Raketen, Starlink-Satelliteninternet, xAI (Grok) und X.",
+f:["Börsengang am 12. Juni 2026 (SPCX): USD 75 Mrd. Erlös – damals der grösste IPO der Geschichte.","Starlink verdient das Geld; Starship soll Mond, Mars und Rechenzentren im All ermöglichen.","Fusionierte 2026 mit xAI und kaufte den KI-Coding-Dienst Cursor (USD 60 Mrd. in Aktien)."],
+k:["model"],a:"KI-Modelle (Grok von xAI) + Pläne für Rechenzentren im All",
+e:"SpaceX = Raketen + Starlink + Grok"},
+{i:"tesla",d:"us",g:"top",r:7,n:"Tesla",t:"TSLA · Nasdaq",h:"Austin",c:"US",s:"auto",m:1635,
+w:"Elektroauto-Pionier – an der Börse vor allem als Wette auf Robotaxis, Roboter (Optimus) und Batterien bewertet.",
+f:["Model 3, Y, S, X, Cybertruck; dazu Stromspeicher (Megapack).","Eigene Fahr-KI (FSD) und Robotaxi-Dienst im Aufbau.","Über 6× so viel wert wie Toyota – obwohl Toyota viel mehr Autos verkauft. CEO: Elon Musk."],
+k:["robot"],a:"Autonomes Fahren (FSD/Robotaxi) und humanoide Roboter (Optimus)",
+e:"Tesla = Autos heute, Roboter-Fantasie morgen"},
+{i:"meta",d:"us",g:"top",r:8,n:"Meta Platforms",al:["Meta","Facebook"],t:"META · Nasdaq",h:"Menlo Park",c:"US",s:"tech",m:1619,
+w:"Facebook, Instagram, WhatsApp, Threads – über 3 Mrd. Nutzer, Geld kommt fast nur aus Werbung.",
+f:["Investiert Rekordsummen in KI-Rechenzentren und ein Superintelligenz-Labor.","Eigene Llama-Modelle; KI verbessert das Werbe-Targeting.","Reality Labs (VR-Brillen, Ray-Ban-Smartglasses) macht Milliardenverluste."],
+k:["model","cloud"],a:"KI-Modelle (Llama, Meta AI) und riesige eigene Rechenzentren",
+e:"Meta = Werbung mit 3 Mrd. Nutzern"},
+{i:"broadcom",d:"us",g:"top",r:9,n:"Broadcom",t:"AVGO · Nasdaq",h:"Palo Alto",c:"US",s:"semi",m:1548,
+w:"Chip- und Softwarekonzern – baut massgeschneiderte KI-Chips (ASICs) für Google, Meta, OpenAI & Co. und Netzwerk-Chips.",
+f:["Custom-KI-Beschleuniger (XPUs), u.a. Googles TPU – die Alternative zu Nvidia-GPUs.","Ethernet-Switch-Chips (Tomahawk) für KI-Cluster.","Software-Sparte: VMware (Kauf 2023 für rund USD 69 Mrd.)."],
+k:["chip","network"],a:"Custom-KI-Chips (ASIC/TPU) + Netzwerk-Switch-Chips",
+e:"Broadcom = Massanzug-Chips statt Nvidia von der Stange"},
+{i:"anthropic",d:"us",g:"top",r:10,n:"Anthropic",t:"ANT · Nasdaq",h:"San Francisco",c:"US",s:"tech",m:1422,x:"IPO November 2026",
+w:"KI-Labor hinter Claude (Chatbot, Claude Code, API) – Fokus auf Unternehmenskunden und KI-Sicherheit.",
+f:["IPO am 19. Nov. 2026 an der Nasdaq: Ausgabepreis USD 83 ≈ USD 1.5 Bio. Bewertung; rund USD 81 Mrd. Erlös = grösster Börsengang der Geschichte.","Gegründet 2021 von Ex-OpenAI-Leuten um die Geschwister Dario und Daniela Amodei; rechtlich eine Public Benefit Corporation.","Amazon und Google halten zusammen knapp 30%."],
+k:["model"],a:"Frontier-KI-Modelle (Claude) – vor allem für Firmen und Entwickler",
+e:"Anthropic = Claude, grösster IPO aller Zeiten"},
+{i:"lilly",d:"us",g:"top",r:11,n:"Eli Lilly",al:["Lilly"],t:"LLY · NYSE",h:"Indianapolis",c:"US",s:"health",m:1241,
+w:"Wertvollster Pharmakonzern der Welt dank Abnehm- und Diabetesmitteln (Mounjaro, Zepbound).",
+f:["Die GLP-1-Mittel mit Tirzepatid sind die Umsatzrakete; dazu die Abnehm-Pille Orforglipron.","Erster Pharmakonzern mit über USD 1 Bio. Börsenwert (2025).","Weitere Felder: Alzheimer (Kisunla), Krebs, Immunologie."],
+e:"Lilly = Abnehmspritzen-König"},
+{i:"berkshire",d:"us",g:"top",r:12,n:"Berkshire Hathaway",al:["Berkshire"],t:"BRK.B · NYSE",h:"Omaha",c:"US",s:"fin",m:1219,
+w:"Warren Buffetts Mischkonzern – Versicherungen (GEICO), Eisenbahn (BNSF), Energie und ein Riesen-Aktienportfolio.",
+f:["Grosse Beteiligungen u.a. an Apple, American Express, Coca-Cola, Bank of America und Chubb.","Greg Abel ist seit Anfang 2026 CEO; Buffett bleibt Verwaltungsratspräsident.","Sitzt auf einem Cash-Berg von mehreren hundert Mrd. USD."],
+e:"Berkshire = Buffetts Holding, jetzt unter Greg Abel"},
+{i:"walmart",d:"us",g:"top",r:13,n:"Walmart",t:"WMT · Nasdaq",h:"Bentonville",c:"US",s:"cons",m:1031,
+w:"Grösster Detailhändler der Welt – Supermärkte, Sam's Club und schnell wachsender Online-Handel.",
+f:["Umsatzstärkstes Unternehmen der Welt (rund USD 700 Mrd. pro Jahr).","Grösster privater Arbeitgeber der Welt (rund 2.1 Mio. Mitarbeitende).","Die Familie Walton besitzt fast die Hälfte; 2025 Wechsel von der NYSE an die Nasdaq."],
+e:"Walmart = Umsatz-Weltmeister"},
+{i:"jpm",d:"us",g:"top",r:14,n:"JPMorgan Chase",al:["JPMorgan","J.P. Morgan","Chase"],t:"JPM · NYSE",h:"New York",c:"US",s:"fin",m:855.9,
+w:"Grösste Bank der USA – Investment Banking, Kreditkarten, Vermögensverwaltung, Privat- und Firmenkunden.",
+f:["Bilanzsumme von rund USD 4 Bio.","Prägende Figur: CEO Jamie Dimon, der einflussreichste Banker der Wall Street.","Marken: Chase (Privatkunden), J.P. Morgan (Investment Bank, Private Bank)."],
+e:"JPMorgan = die Bank der Banken in den USA"},
+{i:"visa",d:"us",g:"top",r:15,n:"Visa",t:"V · NYSE",h:"San Francisco",c:"US",s:"fin",m:800.0,
+w:"Grösstes Kartenzahlungsnetz der Welt – verdient an jeder Transaktion mit, ohne selbst Kredite zu vergeben.",
+f:["Netzwerk statt Bank: Banken geben die Karten aus, Visa wickelt ab.","Extrem hohe Margen (Nettomarge rund 50%).","Bildet mit Mastercard ein Duopol."],
+e:"Visa = Mautstelle für Kartenzahlungen"},
+{i:"micron",d:"us",g:"top",r:16,n:"Micron",t:"MU · Nasdaq",h:"Boise",c:"US",s:"semi",m:783.6,
+w:"Grösster US-Speicherchiphersteller – DRAM, NAND und High Bandwidth Memory (HBM) für KI-Beschleuniger.",
+f:["KI-Server brauchen massenhaft HBM – Speicherknappheit und Preisboom 2025/26.","Im Mai 2026 erstmals über USD 1 Bio. wert – ein Jahr zuvor rund USD 100 Mrd.","Konkurrenten: SK Hynix und Samsung."],
+k:["memory"],a:"HBM- und DRAM-Speicher, der neben jeder KI-GPU sitzt",
+e:"Micron = Amerikas Speicher-Champion"},
+{i:"amd",d:"us",g:"top",r:17,n:"AMD",t:"AMD · Nasdaq",h:"Santa Clara",c:"US",s:"semi",m:708.0,
+w:"Nvidias wichtigster GPU-Konkurrent und Intels CPU-Rivale – Instinct-KI-Chips, Ryzen- und EPYC-Prozessoren.",
+f:["Instinct-MI-Beschleuniger für KI-Rechenzentren (Grossdeal mit OpenAI 2025).","EPYC-Serverprozessoren gewinnen Marktanteile von Intel.","Chefin Lisa Su sanierte AMD ab 2014."],
+k:["chip"],a:"GPU-Beschleuniger (Instinct) + Server-CPUs (EPYC)",
+e:"AMD = die Nummer 2 hinter Nvidia"},
+{i:"exxon",d:"us",g:"top",r:18,n:"ExxonMobil",al:["Exxon Mobil","Exxon"],t:"XOM · NYSE",h:"Spring (Houston)",c:"US",s:"energy",m:658.8,
+w:"Grösster westlicher Ölkonzern – Förderung, Raffinerien und Chemie.",
+f:["Wachstum durch die Ölfelder vor Guyana und den Kauf von Pioneer (2024).","Profitiert von hohen Ölpreisen, etwa in der Iran- und Hormus-Krise 2026.","Entstand 1999 aus Exxon und Mobil – Nachfahren von Rockefellers Standard Oil."]},
+{i:"jnj",d:"us",g:"top",r:19,n:"Johnson & Johnson",al:["J&J"],t:"JNJ · NYSE",h:"New Brunswick NJ",c:"US",s:"health",m:652.3,
+w:"Gesundheitskonzern mit zwei Sparten: innovative Medikamente und Medizintechnik.",
+f:["Die Konsumgüter (Band-Aid, Neutrogena) wurden 2023 als Kenvue abgespalten.","Wichtige Mittel: Darzalex (Blutkrebs), Tremfya, Stelara.","Eine von nur zwei US-Firmen mit AAA-Rating (neben Microsoft)."]},
+{i:"mastercard",d:"us",g:"top",r:20,n:"Mastercard",t:"MA · NYSE",h:"Purchase NY",c:"US",s:"fin",m:578.3,
+w:"Zweitgrösstes Kartennetz der Welt – Visas Duopol-Partner, verdient Gebühren pro Transaktion.",
+f:["Wie Visa: kein Kreditrisiko, nur Netzwerk und Datendienste.","Wächst mit dem Abschied vom Bargeld.","Baut Cybersecurity- und Datenanalyse-Dienste aus."]},
+{i:"abbvie",d:"us",g:"top",r:21,n:"AbbVie",t:"ABBV · NYSE",h:"North Chicago",c:"US",s:"health",m:514.6,
+w:"Biopharma-Konzern – Immunologie (Skyrizi, Rinvoq), Botox und Neuro-Medikamente.",
+f:["Der frühere Kassenschlager Humira verlor 2023 den Patentschutz – die Nachfolger haben übernommen.","2020 Kauf von Allergan (Botox).","2013 von Abbott Laboratories abgespalten."]},
+{i:"costco",d:"us",g:"top",r:22,n:"Costco",t:"COST · Nasdaq",h:"Issaquah WA",c:"US",s:"cons",m:478.5,
+w:"Mitgliedschafts-Grosshandel – riesige Lagerhallen, wenige Artikel, tiefe Preise.",
+f:["Verdient vor allem an den Mitgliederbeiträgen, nicht an der Ware.","Über 90% der Mitglieder in USA und Kanada verlängern.","Eigenmarke Kirkland Signature."],
+e:"Costco = Abo-Modell für Einkaufswagen"},
+{i:"chevron",d:"us",g:"top",r:23,n:"Chevron",t:"CVX · NYSE",h:"Houston",c:"US",s:"energy",m:413.6,
+w:"Zweitgrösster US-Ölkonzern – Förderung (Perm-Becken, Kasachstan, Guyana) und Raffinerien.",
+f:["Schloss 2025 die Übernahme von Hess ab (Zugang zu Guyana).","Verlegte den Hauptsitz von Kalifornien nach Houston.","Berkshire Hathaway ist Grossaktionär."]},
+{i:"cocacola",d:"us",g:"top",r:24,n:"Coca-Cola",t:"KO · NYSE",h:"Atlanta",c:"US",s:"cons",m:412.7,
+w:"Grösster Getränkekonzern der Welt – Coca-Cola, Sprite, Fanta, Powerade, Costa Coffee u.v.m.",
+f:["Verkauft vor allem Konzentrat an Abfüller – wenig Kapital, hohe Margen.","Warren Buffetts Berkshire hält seit 1988 rund 9%.","Erhöht die Dividende seit über 60 Jahren."]},
+{i:"palantir",d:"us",g:"top",r:25,n:"Palantir",t:"PLTR · Nasdaq",h:"Denver",c:"US",s:"tech",m:405.7,
+w:"Software für Datenanalyse und KI-Einsatz bei Regierungen, Militär und Konzernen.",
+f:["Plattformen: Gotham (Geheimdienste, Militär), Foundry (Firmen), AIP (KI-Agenten).","Mitgründer Peter Thiel, CEO Alex Karp.","Sehr hohe Bewertung im Verhältnis zum Umsatz – Liebling der Privatanleger."],
+k:["app"],a:"KI-Plattform, die Modelle in Firmen- und Militärprozesse bringt"},
+{i:"pg",d:"us",g:"top",r:26,n:"Procter & Gamble",al:["P&G"],t:"PG · NYSE",h:"Cincinnati",c:"US",s:"cons",m:400.9,
+w:"Grösster Konsumgüterkonzern der Welt – Pampers, Gillette, Ariel, Pantene, Oral-B, Head & Shoulders.",
+f:["Dutzende Milliarden-Marken des täglichen Bedarfs.","Defensiver Klassiker: steigert die Dividende seit fast 70 Jahren.","1837 von einem Kerzen- und einem Seifenmacher gegründet."]},
+{i:"cisco",d:"us",g:"top",r:27,n:"Cisco",t:"CSCO · Nasdaq",h:"San Jose",c:"US",s:"tech",m:386.9,
+w:"Netzwerkausrüster – Router, Switches und Sicherheitssoftware (Splunk) für Firmen und Rechenzentren.",
+f:["Dotcom-Ikone: im März 2000 kurz das wertvollste Unternehmen der Welt.","Kaufte 2024 Splunk für Security und Datenanalyse.","Profitiert vom Ethernet-Ausbau in KI-Rechenzentren."],
+k:["network"],a:"Netzwerk-Switches und Optik für KI-Rechenzentren"},
+{i:"homedepot",d:"us",g:"top",r:28,n:"Home Depot",t:"HD · NYSE",h:"Atlanta",c:"US",s:"cons",m:354.5,
+w:"Grösste Baumarktkette der Welt – Werkzeug, Baumaterial und Garten für Heimwerker und Profis.",
+f:["Rund 2300 Filialen in den USA, Kanada und Mexiko.","Hängt am US-Immobilienmarkt und an den Zinsen.","Hauptkonkurrent: Lowe's."]},
+{i:"merck",d:"us",g:"top",r:29,n:"Merck & Co.",al:["Merck","MSD"],t:"MRK · NYSE",h:"Rahway NJ",c:"US",s:"health",m:350.5,
+w:"US-Pharmakonzern (ausserhalb der USA «MSD») – Krebs-Blockbuster Keytruda, Impfstoffe wie Gardasil.",
+f:["Keytruda ist eines der umsatzstärksten Medikamente der Welt – Patentablauf ab 2028.","Nicht verwechseln mit der deutschen Merck KGaA aus Darmstadt.","Tiermedizin (Animal Health) als zweites Standbein."]},
+{i:"oracle",d:"us",g:"top",r:30,n:"Oracle",t:"ORCL · NYSE",h:"Austin",c:"US",s:"tech",m:344.3,
+w:"Datenbank- und Unternehmenssoftware-Riese – mit der OCI-Cloud zum KI-Rechenzentrumsbauer (u.a. für OpenAI) geworden.",
+f:["Riesige Verträge mit OpenAI («Stargate») trieben die Aktie 2025 auf Rekord – danach starker Absturz wegen Schulden und Risiken.","Gründer Larry Ellison gehört zu den reichsten Menschen der Welt.","Klassiker: Oracle Database, ERP (NetSuite), Java."],
+k:["cloud"],a:"Cloud-Infrastruktur (OCI) – baut Rechenzentren für OpenAI",
+e:"Oracle = Datenbank-Dino wird KI-Vermieter"},
+{i:"geaero",d:"us",g:"top",r:31,n:"GE Aerospace",t:"GE · NYSE",h:"Cincinnati",c:"US",s:"ind",m:342.8,
+w:"Weltgrösster Hersteller von Flugzeugtriebwerken – der Rest des früheren Mischkonzerns General Electric.",
+f:["Triebwerke für Boeing und Airbus (u.a. LEAP, mit Safran über CFM).","Riesiges Wartungs- und Ersatzteilgeschäft.","GE wurde 2023/24 in GE HealthCare, GE Vernova und GE Aerospace aufgeteilt."]},
+{i:"bofa",d:"us",g:"top",r:32,n:"Bank of America",t:"BAC · NYSE",h:"Charlotte",c:"US",s:"fin",m:335.6,
+w:"Zweitgrösste Bank der USA – Privatkunden, Merrill (Vermögensverwaltung) und Investment Banking.",
+f:["Rund 70 Mio. Privatkunden in den USA.","Merrill Lynch (2009 übernommen) ist einer der grössten Wealth Manager.","Berkshire Hathaway ist Grossaktionär."]},
+{i:"panw",d:"us",g:"top",r:33,n:"Palo Alto Networks",t:"PANW · Nasdaq",h:"Santa Clara",c:"US",s:"tech",m:331.7,
+w:"Grösster reiner Cybersecurity-Konzern – Firewalls, Cloud-Security und KI-gestützte Sicherheitsplattformen.",
+f:["Kaufte CyberArk (Identitätsschutz) für rund USD 25 Mrd. (Deal 2025).","Strategie «Plattformisierung»: alles aus einer Hand.","Konkurrenten: CrowdStrike, Fortinet, Zscaler."],
+k:["app"],a:"Cybersecurity – schützt Firmen und ihre KI-Agenten"},
+{i:"unitedhealth",d:"us",g:"top",r:34,n:"UnitedHealth",t:"UNH · NYSE",h:"Minnetonka MN",c:"US",s:"health",m:318.2,
+w:"Grösster Krankenversicherer der USA – plus Optum (Arztpraxen, Apotheken-Dienstleister, Daten).",
+f:["Umsatz über USD 400 Mrd. – einer der grössten Konzerne der USA.","2025 schwere Krise: Kostenexplosion, CEO-Wechsel, Kurssturz.","Optum wächst schneller als die Versicherung."]},
+{i:"intel",d:"us",g:"top",r:35,n:"Intel",t:"INTC · Nasdaq",h:"Santa Clara",c:"US",s:"semi",m:314.6,
+w:"Ehemaliger Chip-König – PC- und Server-Prozessoren plus eigene Chipfabriken (Intel Foundry).",
+f:["Der US-Staat stieg 2025 mit rund 10% ein; auch Nvidia und SoftBank investierten.","Will mit neuer Fertigungstechnik (18A, 14A) zu TSMC aufschliessen.","Verlor Marktanteile an AMD, Arm-Chips und Nvidia."],
+k:["foundry","chip"],a:"Chipfabriken (Foundry) und CPUs – will TSMC Konkurrenz machen",
+e:"Intel = Comeback-Versuch mit Staatshilfe"},
+{i:"pmi",d:"us",g:"top",r:36,n:"Philip Morris International",al:["Philip Morris","PMI"],t:"PM · NYSE",h:"Stamford CT",c:"US",s:"cons",m:285.2,
+w:"Tabakkonzern (Marlboro ausserhalb der USA) – setzt auf rauchfreie Produkte wie IQOS und ZYN.",
+f:["Rauchfreie Produkte bringen schon rund 40% des Umsatzes.","Grosses Operations-Zentrum in Lausanne VD.","ZYN-Nikotinbeutel (Swedish Match, Kauf 2022) sind ein Wachstumshit."]},
+{i:"morganstanley",d:"us",g:"top",r:37,n:"Morgan Stanley",t:"MS · NYSE",h:"New York",c:"US",s:"fin",m:269.0,
+w:"Investmentbank und einer der grössten Vermögensverwalter der Welt (Wealth Management, E*Trade).",
+f:["Wandelte sich von der Trading-Bank zum Wealth-Riesen (Smith Barney, E*Trade, Eaton Vance).","Über USD 8 Bio. Kundenvermögen.","Direkter Konkurrent der UBS im US-Wealth-Management; Japans MUFG hält über 20%."]},
+{i:"rtx",d:"us",g:"top",r:38,n:"RTX",al:["Raytheon"],t:"RTX · NYSE",h:"Arlington VA",c:"US",s:"ind",m:268.6,
+w:"Rüstungs- und Luftfahrtkonzern (früher Raytheon Technologies) – Pratt & Whitney, Collins Aerospace, Raytheon.",
+f:["Raketen und Luftverteidigung (Patriot, Stinger) sind gefragt wie nie.","Pratt & Whitney baut Triebwerke, u.a. für den F-35 und den A320neo.","Collins liefert Avionik und Kabinentechnik."]},
+{i:"amat",d:"us",g:"top",r:39,n:"Applied Materials",t:"AMAT · Nasdaq",h:"Santa Clara",c:"US",s:"semi",m:263.2,
+w:"Grösster Hersteller von Chip-Fertigungsanlagen – Maschinen zum Abscheiden, Ätzen und Prüfen von Wafern.",
+f:["Jede Chipfabrik (TSMC, Samsung, Intel) ist Kunde.","Profitiert von KI-Chips, HBM-Speicher und 2-nm-Technik.","Exportbeschränkungen nach China sind ein Risiko."],
+k:["equip"],a:"Chip-Fertigungsmaschinen (Abscheidung, Ätzen, Inspektion)"},
+{i:"caterpillar",d:"us",g:"top",r:40,n:"Caterpillar",t:"CAT · NYSE",h:"Irving TX",c:"US",s:"ind",m:261.9,
+w:"Weltgrösster Baumaschinenhersteller – Bagger, Bergbau-Trucks, Motoren und Turbinen.",
+f:["Die gelben Maschinen stehen auf Baustellen und in Minen weltweit.","Die Energiesparte (Gasmotoren, Turbinen) boomt dank Strombedarf von Rechenzentren.","Gilt als Konjunkturbarometer."],
+k:["power"],a:"Generatoren und Gasturbinen für die Stromversorgung von Rechenzentren"},
+{i:"ti",d:"us",g:"top",r:41,n:"Texas Instruments",t:"TXN · Nasdaq",h:"Dallas",c:"US",s:"semi",m:259.9,
+w:"Grösster Analogchip-Hersteller – Strom- und Signalchips für Autos, Industrie und Geräte.",
+f:["Zehntausende einfache, langlebige Chips statt weniger Hightech-Prozessoren.","Baut eigene 300-mm-Fabriken in Texas und Utah.","Jack Kilby von TI erfand 1958 den integrierten Schaltkreis."]},
+{i:"thermo",d:"us",g:"top",r:42,n:"Thermo Fisher",t:"TMO · NYSE",h:"Waltham MA",c:"US",s:"health",m:254.9,
+w:"Weltmarktführer für Laborgeräte, Reagenzien und Pharma-Dienstleistungen – der «Ausrüster der Wissenschaft».",
+f:["Kunden: Pharma, Biotech, Spitäler, Universitäten.","Auch Auftragsforschung (PPD) und -produktion.","Wächst stark durch Übernahmen."]},
+{i:"netflix",d:"us",g:"top",r:43,n:"Netflix",t:"NFLX · Nasdaq",h:"Los Gatos",c:"US",s:"telco",m:252.9,
+w:"Grösster Streamingdienst der Welt – eigene Serien und Filme, inzwischen auch Live-Sport.",
+f:["Über 300 Mio. zahlende Haushalte (Stand 2025).","Werbe-Abo und Ende des Passwort-Teilens trieben das Wachstum.","Investiert jährlich rund USD 18 Mrd. in Inhalte."]},
+{i:"amgen",d:"us",g:"top",r:44,n:"Amgen",t:"AMGN · Nasdaq",h:"Thousand Oaks CA",c:"US",s:"health",m:252.3,
+w:"Biotech-Pionier – Mittel gegen Osteoporose, Cholesterin, Krebs und Entzündungen; Abnehm-Hoffnung MariTide.",
+f:["Bekannte Mittel: Prolia, Repatha, Enbrel, Tezspire.","Kaufte 2023 Horizon Therapeutics (seltene Krankheiten).","Gegründet 1980."]},
+{i:"lam",d:"us",g:"top",r:45,n:"Lam Research",t:"LRCX · Nasdaq",h:"Fremont CA",c:"US",s:"semi",m:247.4,
+w:"Chip-Ausrüster – Spezialist für Ätz- und Abscheideanlagen, besonders wichtig für Speicherchips.",
+f:["Profitiert vom Speicherboom durch KI (HBM, NAND).","Kunden: Samsung, SK Hynix, Micron, TSMC.","Gehört mit AMAT, KLA, ASML und Tokyo Electron zu den «Big 5» der Chip-Ausrüster."],
+k:["equip"],a:"Ätz- und Abscheidemaschinen, v.a. für Speicherchips"},
+{i:"wells",d:"us",g:"top",r:46,n:"Wells Fargo",t:"WFC · NYSE",h:"San Francisco",c:"US",s:"fin",m:244.3,
+w:"Viertgrösste US-Bank – stark im Hypotheken- und Privatkundengeschäft.",
+f:["Der Fake-Konten-Skandal (2016) führte zu einer Bilanz-Obergrenze durch die Fed.","Die Obergrenze fiel 2025 – seither wächst die Bank wieder.","Symbol: die Postkutsche (gegründet 1852)."]},
+{i:"crowdstrike",d:"us",g:"top",r:47,n:"CrowdStrike",t:"CRWD · Nasdaq",h:"Austin",c:"US",s:"tech",m:242.4,
+w:"Cybersecurity aus der Cloud – schützt Laptops, Server und Cloud-Konten mit der Falcon-Plattform.",
+f:["Wertet Bedrohungsdaten von Millionen Geräten mit KI aus.","Juli 2024: ein fehlerhaftes Update legte weltweit Windows-PCs lahm.","Abo-Modell mit hohen Wachstumsraten."],
+k:["app"],a:"KI-gestützte Cybersecurity"},
+{i:"goldman",d:"us",g:"top",r:48,n:"Goldman Sachs",t:"GS · NYSE",h:"New York",c:"US",s:"fin",m:239.6,
+w:"Elite-Investmentbank – Fusionen und Übernahmen, Börsengänge, Trading und Vermögensverwaltung.",
+f:["Begleitete Mega-IPOs wie den von Anthropic 2026.","Zog sich aus dem Privatkundengeschäft (Marcus, Apple Card) zurück.","Gegründet 1869 in New York."]},
+{i:"ibm",d:"us",g:"top",r:49,n:"IBM",t:"IBM · NYSE",h:"Armonk NY",c:"US",s:"tech",m:231.8,
+w:"IT-Urgestein – heute Hybrid-Cloud-Software (Red Hat), Beratung, Mainframes und Quantencomputer.",
+f:["Kaufte 2019 Red Hat (Linux) für USD 34 Mrd.","KI-Plattform watsonx für Unternehmen.","Führend in der Quantencomputer-Forschung."],
+k:["app"],a:"KI- und Hybrid-Cloud-Software für Konzerne"},
+{i:"arista",d:"us",g:"top",r:50,n:"Arista Networks",al:["Arista"],t:"ANET · NYSE",h:"Santa Clara",c:"US",s:"tech",m:230.1,
+w:"Spezialist für Hochgeschwindigkeits-Switches in Cloud- und KI-Rechenzentren.",
+f:["Grosskunden: Microsoft und Meta.","Ethernet statt InfiniBand für KI-Cluster – davon profitiert Arista.","Mitgründer Andy Bechtolsheim war der erste Google-Investor."],
+k:["network"],a:"Netzwerk-Switches, die tausende GPUs verbinden"}
+];
+
+const USB=[
+{i:"disney",d:"us",g:"top",r:51,n:"Walt Disney",al:["Disney"],t:"DIS · NYSE",h:"Burbank",c:"US",s:"telco",m:219.6,
+w:"Unterhaltungskonzern – Filme (Marvel, Pixar, Star Wars), Freizeitparks, Kreuzfahrten, ESPN und Disney+.",
+f:["Parks und Kreuzfahrten sind der grösste Gewinnbringer.","Streaming (Disney+, Hulu) ist inzwischen profitabel.","1923 von Walt und Roy Disney gegründet."]},
+{i:"gilead",d:"us",g:"top",r:52,n:"Gilead",t:"GILD · Nasdaq",h:"Foster City CA",c:"US",s:"health",m:217.1,
+w:"Biotech-Spezialist für HIV-Medikamente – dazu Hepatitis, Krebs und die HIV-Schutzspritze Yeztugo.",
+f:["Das HIV-Mittel Biktarvy ist einer der Top-Seller weltweit.","Yeztugo (Lenacapavir, Zulassung 2025): HIV-Schutz mit zwei Spritzen pro Jahr.","Bekannt für Remdesivir (Covid) und Sovaldi (Hepatitis C)."]},
+{i:"amex",d:"us",g:"top",r:53,n:"American Express",al:["Amex"],t:"AXP · NYSE",h:"New York",c:"US",s:"fin",m:211.8,
+w:"Premium-Kreditkartenfirma – Netzwerk und Bank zugleich (vergibt selbst Kredit).",
+f:["Verdient an Jahresgebühren (Platinum) und Händlergebühren.","Kundschaft eher wohlhabend und viel auf Geschäftsreisen.","Berkshire Hathaway hält rund 20%."]},
+{i:"dell",d:"us",g:"top",r:54,n:"Dell Technologies",al:["Dell"],t:"DELL · NYSE",h:"Round Rock TX",c:"US",s:"tech",m:208.8,
+w:"PC- und Serverhersteller – heute einer der grössten Lieferanten von KI-Servern mit Nvidia-Chips.",
+f:["KI-Server-Aufträge (u.a. für xAI und CoreWeave) in zweistelliger Milliardenhöhe.","Michael Dell startete 1984 im Studentenzimmer.","Daneben PCs (Dell, Alienware) und Speichersysteme."],
+k:["server"],a:"Baut KI-Server-Racks rund um Nvidia-GPUs"},
+{i:"gevernova",d:"us",g:"top",r:55,n:"GE Vernova",t:"GEV · NYSE",h:"Cambridge MA",c:"US",s:"ind",m:205.5,
+w:"Energietechnik aus dem GE-Konzern – Gasturbinen, Windkraft und Stromnetz-Technik.",
+f:["Gasturbinen sind auf Jahre ausverkauft – Rechenzentren brauchen Strom.","Seit April 2024 eigenständig an der Börse.","Die Elektrifizierungs-Sparte baut Netze und Transformatoren."],
+k:["power"],a:"Gasturbinen und Netztechnik – Strom für KI-Rechenzentren",
+e:"GE Vernova = Kraftwerke für den KI-Stromhunger"},
+{i:"mcdonalds",d:"us",g:"top",r:56,n:"McDonald's",t:"MCD · NYSE",h:"Chicago",c:"US",s:"cons",m:196.5,
+w:"Grösste Fast-Food-Kette der Welt – über 40'000 Restaurants, meist von Franchisenehmern betrieben.",
+f:["Verdient an Mieten und Franchisegebühren – eigentlich ein Immobilienkonzern.","Der «Big-Mac-Index» des Economist vergleicht die Kaufkraft weltweit.","Ray Kroc machte die Kette ab 1955 gross."]},
+{i:"verizon",d:"us",g:"top",r:57,n:"Verizon",t:"VZ · NYSE",h:"New York",c:"US",s:"telco",m:195.8,
+w:"Grösster US-Mobilfunkanbieter nach Umsatz – plus Glasfaser-Internet (Fios).",
+f:["Übernahme des Glasfaseranbieters Frontier (2024 angekündigt).","Hohe Dividende, aber auch hohe Schulden.","Konkurrenten: AT&T und T-Mobile US."]},
+{i:"amphenol",d:"us",g:"top",r:58,n:"Amphenol",t:"APH · NYSE",h:"Wallingford CT",c:"US",s:"tech",m:195.8,
+w:"Hersteller von Steckverbindern, Kabeln und Sensoren – verbindet Chips, Server und Racks in KI-Rechenzentren.",
+f:["Hochgeschwindigkeits-Kabel und -Stecker stecken in Nvidia-Serversystemen.","Auch für Autos, Rüstung und Industrie.","Wächst durch viele kleine Zukäufe."],
+k:["network"],a:"Stecker und Kupferkabel zwischen GPUs und Servern"},
+{i:"citi",d:"us",g:"top",r:59,n:"Citigroup",al:["Citi"],t:"C · NYSE",h:"New York",c:"US",s:"fin",m:193.9,
+w:"Die internationalste US-Bank – Zahlungsverkehr für Konzerne, Investment Banking und Kreditkarten.",
+f:["In fast 100 Ländern präsent.","Grosser Umbau: Rückzug aus vielen Privatkundenmärkten (u.a. Banamex in Mexiko).","Wurde 2008 vom US-Staat gerettet."]},
+{i:"pepsico",d:"us",g:"top",r:60,n:"PepsiCo",al:["Pepsi"],t:"PEP · Nasdaq",h:"Purchase NY",c:"US",s:"cons",m:193.8,
+w:"Getränke- und Snackkonzern – Pepsi, Gatorade, Lay's, Doritos, Quaker.",
+f:["Die Snacks (Frito-Lay) bringen mehr Gewinn als die Getränke.","Druck durch Abnehmspritzen und gesündere Ernährung.","Der aktivistische Investor Elliott stieg 2025 ein."]},
+{i:"kla",d:"us",g:"top",r:61,n:"KLA",t:"KLAC · Nasdaq",h:"Milpitas CA",c:"US",s:"semi",m:190.2,
+w:"Chip-Ausrüster für Inspektion und Messtechnik – findet Fehler auf Wafern in Nanometergrösse.",
+f:["Marktführer der Prozesskontrolle mit über 50% Marktanteil.","Je komplexer die Chips (KI, 2 nm), desto wichtiger die Prüfung.","Sehr hohe Margen."],
+k:["equip"],a:"Inspektions- und Messmaschinen für die Chipfertigung"},
+{i:"abbott",d:"us",g:"top",r:62,n:"Abbott Laboratories",al:["Abbott"],t:"ABT · NYSE",h:"Abbott Park IL",c:"US",s:"health",m:184.0,
+w:"Medtech- und Gesundheitskonzern – Zuckersensoren (FreeStyle Libre), Herzgeräte, Diagnostik, Babynahrung.",
+f:["FreeStyle Libre (Zuckermessung per Sensor) ist der Wachstumsmotor.","Kauft Exact Sciences (Krebs-Früherkennung), Deal 2025 angekündigt.","Spaltete 2013 AbbVie ab."]},
+{i:"qualcomm",d:"us",g:"top",r:63,n:"Qualcomm",t:"QCOM · Nasdaq",h:"San Diego",c:"US",s:"semi",m:182.7,
+w:"Smartphone-Chip-Spezialist (Snapdragon) und Lizenzgeber für Mobilfunk-Patente.",
+f:["Verdient doppelt: Chipverkauf und Lizenzgebühren auf 4G/5G.","Expandiert in Autos, PCs und KI-Rechenzentrums-Chips (AI200/AI250).","Apple ersetzt Qualcomm-Modems schrittweise durch eigene."],
+k:["chip"],a:"KI-Chips für Smartphones/PCs (Edge) + neue Rechenzentrums-Beschleuniger"},
+{i:"welltower",d:"us",g:"top",r:64,n:"Welltower",t:"WELL · NYSE",h:"Toledo OH",c:"US",s:"re",m:180.0,
+w:"Grösster Gesundheits-Immobilienkonzern (REIT) – Seniorenresidenzen und Arztzentren.",
+f:["Profitiert von der Alterung der Babyboomer.","Als REIT muss Welltower den Grossteil des Gewinns ausschütten.","Portfolio in den USA, Kanada und Grossbritannien."]},
+{i:"blackrock",d:"us",g:"top",r:65,n:"BlackRock",t:"BLK · NYSE",h:"New York",c:"US",s:"fin",m:179.7,
+w:"Grösster Vermögensverwalter der Welt – über USD 13 Bio. verwaltet, Marktführer bei ETFs (iShares).",
+f:["iShares-ETFs stecken in fast jedem Portfolio.","Ausbau in Private Markets: Käufe von GIP (Infrastruktur), HPS (Private Credit) und Preqin (Daten).","1988 von Larry Fink mitgegründet."],
+e:"BlackRock = iShares, der grösste Geldverwalter"},
+{i:"tmobile",d:"us",g:"top",r:66,n:"T-Mobile US",t:"TMUS · Nasdaq",h:"Bellevue WA",c:"US",s:"telco",m:179.1,
+w:"Einer der drei grossen US-Mobilfunker – mehrheitlich im Besitz der Deutschen Telekom.",
+f:["Wurde durch die Fusion mit Sprint (2020) zum Wachstumsführer.","Die Deutsche Telekom kontrolliert über 50%.","Bekannt als «Un-carrier» mit aggressiven Tarifen."]},
+{i:"nextera",d:"us",g:"top",r:67,n:"NextEra Energy",al:["NextEra"],t:"NEE · NYSE",h:"Juno Beach FL",c:"US",s:"re",m:178.3,
+w:"Grösster Stromkonzern der USA und weltgrösster Produzent von Wind- und Solarstrom.",
+f:["Florida Power & Light ist der regulierte Versorger.","Baut Wind, Solar und Batteriespeicher – zunehmend für Rechenzentren (u.a. mit Google).","Gilt als Versorger mit Wachstumsprofil."],
+k:["power"],a:"Stromproduktion (Wind, Solar, AKW) für Rechenzentren"},
+{i:"unionpacific",d:"us",g:"top",r:68,n:"Union Pacific",t:"UNP · NYSE",h:"Omaha",c:"US",s:"ind",m:177.7,
+w:"Grösste Güterbahn im Westen der USA – plant die Megafusion mit Norfolk Southern.",
+f:["Transportiert Getreide, Chemie, Kohle, Autos und Container.","Die Fusion (2025 angekündigt, rund USD 85 Mrd.) würde die erste Bahn von Küste zu Küste schaffen.","Baute ab 1862 die erste transkontinentale Eisenbahn mit."]},
+{i:"deere",d:"us",g:"top",r:69,n:"Deere & Company",al:["John Deere","Deere"],t:"DE · NYSE",h:"Moline IL",c:"US",s:"ind",m:177.7,
+w:"Grösster Landmaschinenhersteller der Welt (John Deere) – Traktoren, Mähdrescher, Baumaschinen.",
+f:["Grüne Traktoren mit dem springenden Hirsch.","Setzt auf autonome Traktoren und Präzisionslandwirtschaft (GPS, Kameras).","Hängt an den Einkommen der Farmer und den Agrarpreisen."]},
+{i:"adi",d:"us",g:"top",r:70,n:"Analog Devices",t:"ADI · Nasdaq",h:"Wilmington MA",c:"US",s:"semi",m:169.4,
+w:"Analog- und Mixed-Signal-Chips – Sensoren, Datenwandler und Stromchips für Industrie, Autos und Kommunikation.",
+f:["Nummer 2 bei Analogchips hinter Texas Instruments.","Kaufte Linear Technology (2017) und Maxim (2021).","Industriekunden bringen rund die Hälfte des Umsatzes."]},
+{i:"conoco",d:"us",g:"top",r:71,n:"ConocoPhillips",t:"COP · NYSE",h:"Houston",c:"US",s:"energy",m:163.7,
+w:"Grösster reiner Öl- und Gasförderer der USA – ohne eigene Raffinerien.",
+f:["Stark im Perm-Becken, in Alaska und bei Flüssiggas (LNG).","Kaufte 2024 Marathon Oil.","Entstand 2002 aus Conoco und Phillips Petroleum."]},
+{i:"pfizer",d:"us",g:"top",r:72,n:"Pfizer",t:"PFE · NYSE",h:"New York",c:"US",s:"health",m:163.0,
+w:"Pharmariese – bekannt für den Covid-Impfstoff (mit BioNTech), heute Fokus auf Krebs und Abnehmmittel.",
+f:["Der Umsatz brach nach Corona ein; Kostenprogramme und Zukäufe (Seagen 2023) folgten.","Übernahm 2025 nach einem Bieterkampf das Abnehm-Biotech Metsera.","Historische Kassenschlager: Viagra, Lipitor, Prevnar."]},
+{i:"schwab",d:"us",g:"top",r:73,n:"Charles Schwab",al:["Schwab"],t:"SCHW · NYSE",h:"Westlake TX",c:"US",s:"fin",m:161.9,
+w:"Grösster börsenkotierter Broker und Vermögensverwalter der USA – über USD 10 Bio. Kundenvermögen.",
+f:["Kaufte 2020 TD Ameritrade.","Verdient viel an den Zinsen auf Kundencash.","Verteilte 2026 Anthropic-IPO-Aktien an Privatanleger."]},
+{i:"danaher",d:"us",g:"top",r:74,n:"Danaher",t:"DHR · NYSE",h:"Washington DC",c:"US",s:"health",m:161.1,
+w:"Life-Science- und Diagnostik-Konglomerat – Labor- und Bioprozesstechnik (Cytiva, Beckman Coulter).",
+f:["Berühmt für das «Danaher Business System» (Lean-Management).","Spaltete Fortive, Envista und Veralto ab.","Kunden: Pharmahersteller und Spitallabors."]},
+{i:"salesforce",d:"us",g:"top",r:75,n:"Salesforce",t:"CRM · NYSE",h:"San Francisco",c:"US",s:"tech",m:159.3,
+w:"Weltmarktführer für CRM-Software (Kundenmanagement) – plus Slack, Tableau und KI-Agenten (Agentforce).",
+f:["Software-Aktien wurden 2026 hart abgestraft – aus Angst vor KI-Disruption.","Gründer und CEO: Marc Benioff.","Abo-Modell mit über USD 35 Mrd. Jahresumsatz."],
+k:["app"],a:"KI-Agenten für Vertrieb und Kundenservice (Agentforce)"},
+{i:"att",d:"us",g:"top",r:76,n:"AT&T",t:"T · NYSE",h:"Dallas",c:"US",s:"telco",m:155.6,
+w:"US-Telekomkonzern – Mobilfunk und Glasfaser; trennte sich von Medien (WarnerMedia, DirecTV).",
+f:["Kaufte 2025 Glasfaser- und Frequenz-Assets (u.a. von Lumen und EchoStar).","Fokus auf 5G plus Glasfaser im Bündel.","Ursprung: Alexander Graham Bells Telefongesellschaft."]},
+{i:"tjx",d:"us",g:"top",r:77,n:"TJX Companies",al:["TJX"],t:"TJX · NYSE",h:"Framingham MA",c:"US",s:"cons",m:152.6,
+w:"Off-Price-Händler – verkauft Markenware günstig (TJ Maxx, Marshalls, HomeGoods, TK Maxx in Europa).",
+f:["Kauft Überbestände und Restposten von Marken auf.","Das «Schatzsuche»-Gefühl lockt Kunden in die Läden.","Robust in Konjunkturflauten."]},
+{i:"blackstone",d:"us",g:"top",r:78,n:"Blackstone",t:"BX · NYSE",h:"New York",c:"US",s:"fin",m:150.2,
+w:"Grösster alternativer Vermögensverwalter der Welt – Private Equity, Immobilien, Private Credit, Infrastruktur.",
+f:["Verwaltet über USD 1 Bio. – erster «Trillion-Dollar»-Alternative-Manager.","Grösster privater Immobilienbesitzer der Welt.","Mitgründer und Chef: Stephen Schwarzman."],
+e:"Blackstone = Private Markets in XXL"},
+{i:"intuitive",d:"us",g:"top",r:79,n:"Intuitive Surgical",t:"ISRG · Nasdaq",h:"Sunnyvale",c:"US",s:"health",m:148.7,
+w:"Pionier der Roboterchirurgie – das da-Vinci-System operiert in Spitälern weltweit.",
+f:["Über 10'000 da-Vinci-Systeme installiert.","Verdient wiederkehrend an Instrumenten und Service pro Eingriff.","Neue Generation da Vinci 5 seit 2024."],
+k:["robot"],a:"Roboterchirurgie (da Vinci)"},
+{i:"lockheed",d:"us",g:"top",r:80,n:"Lockheed Martin",t:"LMT · NYSE",h:"Bethesda MD",c:"US",s:"ind",m:141.1,
+w:"Grösster Rüstungskonzern der Welt – F-35-Kampfjet, Raketen, Satelliten, Helikopter (Sikorsky).",
+f:["Die Schweizer Luftwaffe beschafft den F-35A – inklusive Streit um Mehrkosten.","Rund 70% des Umsatzes kommen vom US-Staat.","Entstand 1995 aus Lockheed und Martin Marietta."]},
+{i:"boeing",d:"us",g:"top",r:81,n:"Boeing",t:"BA · NYSE",h:"Arlington VA",c:"US",s:"ind",m:135.5,
+w:"Einer der zwei grossen Flugzeugbauer (neben Airbus) – plus Rüstung und Raumfahrt.",
+f:["Die 737-MAX-Krise (Abstürze 2018/19, Türpanne 2024) kostete Milliarden und Vertrauen.","Kaufte den Rumpf-Zulieferer Spirit AeroSystems zurück.","Langer Auftragsbestand bei 737 und 787."]},
+{i:"applovin",d:"us",g:"top",r:82,n:"AppLovin",t:"APP · Nasdaq",h:"Palo Alto",c:"US",s:"tech",m:135.5,
+w:"Werbetechnologie für Apps und Games – die KI-Engine «Axon» platziert Anzeigen mit hoher Rendite.",
+f:["Verkaufte 2025 die eigenen Games, um reine Werbetech-Firma zu werden.","Eine der stärksten Aktien 2024/25, Aufnahme in den S&P 500.","Expandiert in E-Commerce-Werbung."],
+k:["app"],a:"KI-gesteuerte Werbeplattform"},
+{i:"ibkr",d:"us",g:"top",r:83,n:"Interactive Brokers",t:"IBKR · Nasdaq",h:"Greenwich CT",c:"US",s:"fin",m:134.7,
+w:"Online-Broker für aktive Anleger weltweit – sehr günstig, Zugang zu über 150 Börsen.",
+f:["Hochautomatisiert: wenig Personal, hohe Marge.","Gründer Thomas Peterffy hält weiterhin die Mehrheit.","Auch bei Schweizer Selbstanlegern beliebt."]},
+{i:"uber",d:"us",g:"top",r:84,n:"Uber",t:"UBER · NYSE",h:"San Francisco",c:"US",s:"tech",m:134.4,
+w:"Fahrdienst- und Lieferplattform (Uber Eats) – arbeitet mit Robotaxi-Firmen wie Waymo zusammen.",
+f:["Erst 2023 erstmals profitabel.","Setzt auf Partnerschaften mit Robotaxi-Anbietern statt eigener Autos.","In über 70 Ländern aktiv."],
+k:["robot"],a:"Plattform für Robotaxis (Partner u.a. Waymo)"},
+{i:"spglobal",d:"us",g:"top",r:85,n:"S&P Global",t:"SPGI · NYSE",h:"New York",c:"US",s:"fin",m:133.9,
+w:"Ratingagentur (Standard & Poor's) und Datenanbieter – berechnet mit der CME auch den S&P 500.",
+f:["Duopol bei Kreditratings mit Moody's.","Datenplattformen: Capital IQ, Platts (Rohstoffpreise).","Spaltet die Sparte Mobility (Carfax) ab."]},
+{i:"progressive",d:"us",g:"top",r:86,n:"Progressive",t:"PGR · NYSE",h:"Mayfield OH",c:"US",s:"fin",m:133.8,
+w:"Einer der grössten Autoversicherer der USA – Pionier der Telematik-Tarife.",
+f:["Direktvertrieb online statt über Agenten.","«Snapshot»: die Prämie hängt vom Fahrverhalten ab.","Hart umkämpft mit GEICO (Berkshire)."]},
+{i:"lowes",d:"us",g:"top",r:87,n:"Lowe's",t:"LOW · NYSE",h:"Mooresville NC",c:"US",s:"cons",m:132.8,
+w:"Zweitgrösste US-Baumarktkette – der ewige Rivale von Home Depot.",
+f:["Rund 1700 Filialen.","Kaufte 2025 den Profi-Baustoffhändler FBM.","Stärker auf Heimwerker ausgerichtet als Home Depot."]},
+{i:"vertex",d:"us",g:"top",r:88,n:"Vertex Pharmaceuticals",al:["Vertex"],t:"VRTX · Nasdaq",h:"Boston",c:"US",s:"health",m:131.3,
+w:"Biotech mit Quasi-Monopol bei Mukoviszidose – plus Gentherapie und neue Schmerzmittel.",
+f:["Trikafta/Alyftrek behandeln die Ursache der Mukoviszidose.","Casgevy: erste zugelassene CRISPR-Gentherapie – zusammen mit CRISPR Therapeutics aus Zug.","Journavx: Schmerzmittel ohne Opioide (2025)."]},
+{i:"marvell",d:"us",g:"top",r:89,n:"Marvell",t:"MRVL · Nasdaq",h:"Santa Clara",c:"US",s:"semi",m:130.4,
+w:"Chips für die Datenübertragung – optische Verbindungen und Custom-KI-Chips für Amazon, Microsoft & Co.",
+f:["Elektro-optische Chips (DSPs) verbinden GPUs über Glasfaser.","Entwickelt massgeschneiderte KI-Beschleuniger für Hyperscaler.","Konkurrent von Broadcom im Custom-Chip-Geschäft."],
+k:["network","chip"],a:"Optische Verbindungen + Custom-KI-Chips (ASIC)"},
+{i:"altria",d:"us",g:"top",r:90,n:"Altria",t:"MO · NYSE",h:"Richmond VA",c:"US",s:"cons",m:127.1,
+w:"Marlboro-Konzern für den US-Markt – Zigaretten, Nikotinbeutel (on!) und E-Zigaretten.",
+f:["Hohe Dividendenrendite, schrumpfender Zigarettenabsatz.","2008 von Philip Morris International getrennt (PMI = Ausland).","Beteiligung an AB InBev."]},
+{i:"bms",d:"us",g:"top",r:91,n:"Bristol-Myers Squibb",al:["Bristol Myers"],t:"BMY · NYSE",h:"Princeton NJ",c:"US",s:"health",m:127.0,
+w:"Pharmakonzern – Krebs-Immuntherapie Opdivo, Blutverdünner Eliquis, Schizophrenie-Mittel Cobenfy.",
+f:["Patentabläufe bei Eliquis und Opdivo stehen bevor – die Suche nach neuen Blockbustern läuft.","Kaufte 2019 Celgene für USD 74 Mrd.","Der Karuna-Kauf brachte Cobenfy (2024)."]},
+{i:"starbucks",d:"us",g:"top",r:92,n:"Starbucks",t:"SBUX · Nasdaq",h:"Seattle",c:"US",s:"cons",m:124.6,
+w:"Grösste Kaffeehauskette der Welt – über 40'000 Filialen.",
+f:["Turnaround «Back to Starbucks» unter CEO Brian Niccol (seit 2024).","Verkaufte 2025 die Mehrheit am China-Geschäft an Boyu Capital.","1971 in Seattle gegründet (Pike Place Market)."]},
+{i:"adp",d:"us",g:"top",r:93,n:"ADP",al:["Automatic Data Processing"],t:"ADP · Nasdaq",h:"Roseland NJ",c:"US",s:"tech",m:124.4,
+w:"Lohnbuchhaltung und HR-Software – zahlt rund jedem sechsten US-Arbeitnehmer den Lohn aus.",
+f:["Der monatliche ADP-Arbeitsmarktbericht bewegt die Märkte.","Wiederkehrende Gebühren plus Zinsen auf Kundengelder.","Erhöht die Dividende seit über 50 Jahren."]},
+{i:"stryker",d:"us",g:"top",r:94,n:"Stryker",t:"SYK · NYSE",h:"Kalamazoo MI",c:"US",s:"health",m:124.4,
+w:"Medtech-Riese – künstliche Hüft- und Kniegelenke, OP-Roboter (Mako) und Spitalausrüstung.",
+f:["Mako-Roboter für Gelenkersatz-Operationen.","Kaufte 2025 Inari Medical (Gefässmedizin).","1941 vom Chirurgen Homer Stryker gegründet."]},
+{i:"southerncopper",d:"us",g:"top",r:95,n:"Southern Copper",t:"SCCO · NYSE",h:"Phoenix",c:"US",s:"energy",m:124.4,
+w:"Einer der grössten Kupferproduzenten – Minen in Peru und Mexiko, kontrolliert von Grupo México.",
+f:["Hat die grössten Kupferreserven der Branche.","Kupfer ist ein KI- und Energiewende-Metall (Netze, Rechenzentren).","Grupo México hält rund 89%."]},
+{i:"mckesson",d:"us",g:"top",r:96,n:"McKesson",t:"MCK · NYSE",h:"Irving TX",c:"US",s:"health",m:124.3,
+w:"Grösster Pharma-Grosshändler der USA – beliefert Apotheken und Spitäler mit Medikamenten.",
+f:["Umsatz über USD 350 Mrd. bei hauchdünner Marge.","Oligopol mit Cencora und Cardinal Health.","Gegründet 1833."]},
+{i:"prologis",d:"us",g:"top",r:97,n:"Prologis",t:"PLD · NYSE",h:"San Francisco",c:"US",s:"re",m:123.2,
+w:"Grösster Besitzer von Logistik-Immobilien der Welt – Lagerhallen für Amazon & Co.",
+f:["Rund 120 Mio. m² Lagerfläche in 20 Ländern.","Profitiert vom Online-Handel und baut zunehmend Rechenzentren.","Als REIT organisiert."]},
+{i:"wdc",d:"us",g:"top",r:98,n:"Western Digital",t:"WDC · Nasdaq",h:"San Jose",c:"US",s:"tech",m:120.4,
+w:"Festplatten-Hersteller – speichert die Datenberge der Cloud- und KI-Rechenzentren.",
+f:["Spaltete 2025 das Flash-Geschäft als Sandisk ab.","Festplatten mit hoher Kapazität sind wegen KI-Daten knapp.","Duopol mit Seagate."],
+k:["memory"],a:"Massenspeicher (Festplatten) für KI-Datenberge"},
+{i:"cloudflare",d:"us",g:"top",r:99,n:"Cloudflare",t:"NET · NYSE",h:"San Francisco",c:"US",s:"tech",m:118.9,
+w:"Netzwerk zwischen Nutzern und Websites – Schutz vor Angriffen, schnellere Seiten, KI-Inferenz am Netzwerkrand.",
+f:["Rund 20% aller Websites laufen über Cloudflare.","Workers AI: KI-Modelle direkt im globalen Netzwerk.","Ein grosser Ausfall im November 2025 legte viele Websites lahm."],
+k:["cloud","app"],a:"KI-Inferenz am Netzwerkrand (Edge) und Schutz vor KI-Crawlern"},
+{i:"parker",d:"us",g:"top",r:100,n:"Parker-Hannifin",al:["Parker"],t:"PH · NYSE",h:"Cleveland",c:"US",s:"ind",m:117.4,
+w:"Weltmarktführer für Antriebs- und Steuerungstechnik (Hydraulik, Pneumatik) – plus Luftfahrtkomponenten.",
+f:["Unsichtbar, aber überall: Ventile, Pumpen, Dichtungen in Maschinen und Flugzeugen.","Kaufte 2022 Meggitt für das Luftfahrtgeschäft.","Erhöht die Dividende seit über 65 Jahren."]},
+{i:"openai",d:"us",g:"priv",n:"OpenAI",t:"nicht kotiert",h:"San Francisco",c:"US",s:"tech",m:852,vn:"Finanzierungsrunde März 2026 (USD 122 Mrd.)",
+w:"Erfinder von ChatGPT – das wertvollste nicht börsenkotierte Unternehmen der Welt.",
+f:["ChatGPT hat rund 900 Mio. wöchentliche Nutzer; dazu GPT-Modelle, Sora (Video) und Codex.","Bewertung USD 852 Mrd. nach der Rekordrunde im März 2026; vertraulicher IPO-Antrag seit Juni 2026.","Vom Non-Profit zur gewinnorientierten Struktur; CEO Sam Altman, Grossinvestoren Microsoft und SoftBank."],
+k:["model"],a:"Frontier-KI-Modelle (GPT) + Consumer-App ChatGPT",
+e:"OpenAI = ChatGPT, wartet noch auf den IPO"},
+{i:"databricks",d:"us",g:"priv",n:"Databricks",t:"nicht kotiert",h:"San Francisco",c:"US",s:"tech",m:190,vn:"Finanzierungsrunde August 2026",
+w:"Daten- und KI-Plattform für Firmen – speichert, verarbeitet und analysiert Unternehmensdaten («Lakehouse»).",
+f:["Bewertung USD 190 Mrd. (Aug. 2026), Umsatz-Run-Rate über USD 7 Mrd. bei +80%.","Entstand aus dem Apache-Spark-Projekt der UC Berkeley; CEO Ali Ghodsi.","Hauptkonkurrent: das börsenkotierte, kleinere Snowflake."],
+k:["app"],a:"Datenplattform, auf der Firmen eigene KI-Anwendungen bauen"},
+{i:"stripe",d:"us",g:"priv",n:"Stripe",t:"nicht kotiert",h:"San Francisco / Dublin",c:"US",s:"fin",m:159,vn:"Aktienrückkauf/Tender Februar 2026",
+w:"Zahlungsinfrastruktur fürs Internet – wickelt Online-Zahlungen für Millionen Firmen ab.",
+f:["2025 liefen USD 1.9 Bio. Zahlungsvolumen über Stripe (+34%).","Gegründet von den irischen Brüdern Patrick und John Collison.","Baut Zahlungen für KI-Agenten (mit OpenAI) und Stablecoins (Bridge)."],
+e:"Stripe = die Kasse des Internets"},
+{i:"waymo",d:"us",g:"priv",n:"Waymo",t:"nicht kotiert (Alphabet-Mehrheit)",h:"Mountain View",c:"US",s:"auto",m:126,vn:"Finanzierungsrunde Februar 2026",
+w:"Robotaxi-Marktführer – fährt ohne Fahrer in mehreren US-Städten; mehrheitlich im Besitz von Alphabet.",
+f:["Über 400'000 bezahlte Fahrten pro Woche (Anfang 2026).","Runde über USD 16 Mrd. im Februar 2026 – Expansion u.a. nach London und Tokio.","Entstand 2009 als Googles Projekt für selbstfahrende Autos."],
+k:["robot"],a:"Autonomes Fahren (Robotaxi)"},
+{i:"anduril",d:"us",g:"priv",n:"Anduril",t:"nicht kotiert",h:"Costa Mesa",c:"US",s:"ind",m:61,vn:"Series H, Mai 2026",
+w:"Rüstungs-Startup für autonome Systeme – Drohnen, Abfangsysteme und die KI-Software Lattice.",
+f:["2017 von Palmer Luckey (Erfinder von Oculus) gegründet.","Umsatz 2025 rund USD 2.2 Mrd. (verdoppelt).","Baut die Grossfabrik «Arsenal-1» in Ohio."],
+k:["robot"],a:"Autonome Drohnen und KI-Kampfsoftware"},
+{i:"ssi",d:"us",g:"priv",n:"Safe Superintelligence",al:["SSI"],t:"nicht kotiert",h:"Palo Alto / Tel Aviv",c:"US",s:"tech",m:32,vn:"letzte Bewertung (seit 2025)",
+w:"KI-Labor von OpenAI-Mitgründer Ilya Sutskever – kennt nur ein Ziel: sichere Superintelligenz.",
+f:["Bisher kein Produkt und kein Umsatz – trotzdem rund USD 32 Mrd. wert.","Nvidia stieg 2026 strategisch ein.","Standorte: Palo Alto und Tel Aviv."],
+k:["model"],a:"Grundlagenforschung an Superintelligenz"},
+{i:"sandisk",d:"us",g:"bonus",n:"Sandisk",t:"SNDK · Nasdaq",h:"Milpitas CA",c:"US",s:"semi",m:102.3,
+w:"Flash-Speicher (NAND) und SSDs – 2025 von Western Digital abgespalten.",
+f:["KI-Rechenzentren brauchen schnelle SSDs – Preisboom bei Flash.","Fertigt zusammen mit Kioxia in Japan.","Die Aktie vervielfachte sich nach der Abspaltung."],
+k:["memory"],a:"NAND-Flash und SSDs für KI-Daten"},
+{i:"cadence",d:"us",g:"bonus",n:"Cadence Design Systems",al:["Cadence"],t:"CDNS · Nasdaq",h:"San Jose",c:"US",s:"tech",m:84.2,
+w:"Software, mit der Chips entworfen werden (EDA) – ohne Cadence und Synopsys kein Nvidia-Chip.",
+f:["Duopol mit Synopsys bei Chipdesign-Software.","Baut auch Hardware zur Chip-Simulation (Palladium) für Nvidia & Co.","Verdient an jedem neuen KI-Chip-Design mit."],
+k:["eda"],a:"EDA-Software für das Chipdesign"},
+{i:"synopsys",d:"us",g:"bonus",n:"Synopsys",t:"SNPS · Nasdaq",h:"Sunnyvale",c:"US",s:"tech",m:81.9,
+w:"Grösster Anbieter von Chipdesign-Software (EDA) und fertigen Chip-Bausteinen (IP).",
+f:["Kaufte 2025 den Simulationsspezialisten Ansys für rund USD 35 Mrd.","Nvidia investierte 2025 USD 2 Mrd.","Mit Cadence ein Duopol – Engpass-Software der Chipindustrie."],
+k:["eda"],a:"EDA-Software + Chip-Bausteine (IP)"},
+{i:"constellation",d:"us",g:"bonus",n:"Constellation Energy",al:["Constellation"],t:"CEG · Nasdaq",h:"Baltimore",c:"US",s:"re",m:84.3,
+w:"Grösster Betreiber von Atomkraftwerken in den USA – verkauft CO₂-freien Strom an Tech-Riesen.",
+f:["Fährt für Microsoft einen Reaktor in Three Mile Island wieder hoch.","Kaufte den Gaskraftwerksbetreiber Calpine (Deal 2025).","2022 von Exelon abgespalten."],
+k:["power"],a:"Atomstrom für KI-Rechenzentren (Microsoft, Meta)"}
+];
+
+const ROW=[
+{i:"tsmc",d:"w",g:"top",r:1,n:"TSMC",al:["Taiwan Semiconductor"],t:"2330 · Taiwan / TSM · NYSE",h:"Hsinchu",c:"TW",s:"semi",m:1832,
+w:"Grösster Auftragsfertiger für Chips – produziert für Apple, Nvidia, AMD, Broadcom und fast alle anderen.",
+f:["Rund 90% der modernsten Chips (3 nm, 2 nm) kommen aus TSMC-Fabriken.","Ohne TSMC keine Nvidia-GPU – darum spricht man vom «Silizium-Schild» Taiwans.","Baut Fabriken in Arizona, Japan und Dresden."],
+k:["foundry"],a:"Foundry – fertigt die KI-Chips für Nvidia & Co.",
+e:"TSMC = die Fabrik der KI-Welt"},
+{i:"aramco",d:"w",g:"top",r:2,n:"Saudi Aramco",al:["Aramco"],t:"2222 · Tadawul",h:"Dhahran",c:"SA",s:"energy",m:1718,
+w:"Staatlicher Ölkonzern Saudi-Arabiens – grösster Ölproduzent und eines der profitabelsten Unternehmen der Welt.",
+f:["Fördert rund ein Zehntel des Weltöls.","Der Staat hält über 80%, der Staatsfonds PIF weitere Anteile.","IPO 2019: damals der grösste Börsengang aller Zeiten (USD 25.6 Mrd.)."],
+e:"Aramco = Öl-Weltmacht an der Börse"},
+{i:"samsung",d:"w",g:"top",r:3,n:"Samsung Electronics",al:["Samsung"],t:"005930 · KRX",h:"Suwon",c:"KR",s:"semi",m:940,
+w:"Südkoreas Technologieriese – Speicherchips, Smartphones (Galaxy), Fernseher und Chip-Auftragsfertigung.",
+f:["Grösster Speicherchiphersteller (DRAM, NAND) – liefert auch HBM für KI-Chips.","Im Mai 2026 erstmals über USD 1 Bio. Börsenwert.","Herzstück des Samsung-Konglomerats der Familie Lee."],
+k:["memory","foundry"],a:"HBM/DRAM-Speicher + Foundry + Smartphones",
+e:"Samsung = Speicher, Galaxy und TVs"},
+{i:"skhynix",d:"w",g:"top",r:4,n:"SK Hynix",al:["Hynix"],t:"000660 · KRX",h:"Icheon",c:"KR",s:"semi",m:656.8,
+w:"Weltmarktführer bei High Bandwidth Memory (HBM) – dem Speicher, der direkt neben Nvidias KI-GPUs sitzt.",
+f:["Hauptlieferant von HBM für Nvidia – Koreas grosser KI-Gewinner.","Gehört zur SK Group, einem der grössten Konglomerate Koreas.","Überholte 2025 Samsung beim DRAM-Umsatz."],
+k:["memory"],a:"HBM-Speicher Nr. 1 (Hauptlieferant von Nvidia)",
+e:"SK Hynix = HBM-König"},
+{i:"asml",d:"w",g:"top",r:5,n:"ASML",t:"ASML · Amsterdam/Nasdaq",h:"Veldhoven",c:"NL",s:"semi",m:511,
+w:"Einziger Hersteller von EUV-Lithografiemaschinen – ohne ASML keine modernen Chips.",
+f:["Eine EUV-Maschine kostet um die USD 200 Mio., die neue High-NA-Version deutlich mehr.","Monopol bei EUV; Lieferungen nach China sind beschränkt.","Grossaktionär des französischen KI-Labors Mistral (seit 2025)."],
+k:["equip"],a:"Lithografie-Monopol (EUV) – «belichtet» die Schaltkreise auf den Wafer",
+e:"ASML = das Nadelöhr der Chipwelt"},
+{i:"ccb",d:"w",g:"top",r:6,n:"China Construction Bank",al:["CCB"],t:"601939 · Shanghai / 0939 · HK",h:"Peking",c:"CN",s:"fin",m:485.7,
+w:"Zweitgrösste Bank der Welt nach Bilanzsumme – staatlich kontrolliert, stark bei Hypotheken und Infrastrukturkrediten.",
+f:["Eine der «Big Four» der chinesischen Staatsbanken.","Finanziert Infrastruktur und Wohnungsbau.","Mehrheitseigner ist der Staatsfonds Central Huijin."]},
+{i:"cxmt",d:"w",g:"top",r:7,n:"CXMT",al:["ChangXin Memory","ChangXin"],t:"688825 · Shanghai STAR",h:"Hefei",c:"CN",s:"semi",m:424.6,x:"IPO Juli 2026",
+w:"Chinas grösster DRAM-Speicherhersteller – Börsengang im Juli 2026, am ersten Tag die wertvollste Aktie an Chinas Festlandbörsen.",
+f:["Der Kurs stieg am ersten Handelstag um rund 470%.","Weltweit Nr. 4 bei DRAM; bei HBM noch im Rückstand.","Staatlich unterstützt, aber ohne Zugang zu EUV-Maschinen (Sanktionen)."],
+k:["memory"],a:"DRAM-Speicher – Chinas Antwort auf Samsung, SK Hynix und Micron"},
+{i:"tencent",d:"w",g:"top",r:8,n:"Tencent",t:"0700 · HKEX",h:"Shenzhen",c:"CN",s:"tech",m:409.1,
+w:"Chinas Internet-Riese – WeChat (Super-App), weltgrösster Gaming-Konzern, Cloud und Bezahldienste.",
+f:["WeChat/Weixin: über 1.3 Mrd. Nutzer – Chatten, Bezahlen, Mini-Apps.","Besitzt oder hält Anteile an Riot Games, Supercell und Epic Games (Fortnite).","Eigene KI-Modelle (Hunyuan) und KI-Assistent Yuanbao."],
+k:["model","cloud"],a:"KI-Modelle (Hunyuan) und Cloud in China",
+e:"Tencent = WeChat + Games"},
+{i:"abc",d:"w",g:"top",r:9,n:"Agricultural Bank of China",al:["Agricultural Bank"],t:"601288 · Shanghai",h:"Peking",c:"CN",s:"fin",m:405.3,
+w:"Staatliche Grossbank mit Fokus auf ländliche Regionen und Landwirtschaft – eine der «Big Four».",
+f:["Eines der grössten Filialnetze Chinas.","IPO 2010: damals der grösste Börsengang der Welt (rund USD 22 Mrd.).","Mehrheitlich im Besitz des chinesischen Staates."]},
+{i:"boc",d:"w",g:"top",r:10,n:"Bank of China",t:"601988 · Shanghai",h:"Peking",c:"CN",s:"fin",m:353.7,
+w:"Chinas internationalste Staatsbank – Devisen, Handelsfinanzierung und Auslandsgeschäft.",
+f:["Eine der «Big Four» und die älteste Bank Chinas (1912).","Gibt in Hongkong eigene Banknoten aus.","Stark in Hongkong und Macau."]},
+{i:"icbc",d:"w",g:"top",r:11,n:"ICBC",al:["Industrial and Commercial Bank"],t:"1398 · HKEX / 601398 · Shanghai",h:"Peking",c:"CN",s:"fin",m:350.0,
+w:"Grösste Bank der Welt nach Bilanzsumme (rund USD 7 Bio.) – staatlich kontrolliert.",
+f:["Industrial and Commercial Bank of China: Firmen- und Privatkunden.","Riesig, aber tief bewertet (Kurs-Buchwert-Verhältnis unter 1).","Teil der «Big Four»."],
+e:"ICBC = grösste Bilanz der Welt"},
+{i:"astrazeneca",d:"w",g:"top",r:12,n:"AstraZeneca",t:"AZN · London/NYSE",h:"Cambridge",c:"GB",s:"health",m:284.9,
+w:"Britisch-schwedischer Pharmakonzern – Krebs (Tagrisso, Enhertu), Herz und Niere (Farxiga), seltene Krankheiten.",
+f:["Gehört mit HSBC zu den zwei wertvollsten Firmen an der Londoner Börse.","Entwickelte mit der Universität Oxford einen Covid-Impfstoff.","Seit 2026 auch direkt an der NYSE kotiert."]},
+{i:"hsbc",d:"w",g:"top",r:13,n:"HSBC",t:"HSBA · London / 0005 · HK",h:"London",c:"GB",s:"fin",m:284.8,
+w:"Grösste Bank Europas – Wurzeln in Hongkong und Shanghai, verdient den Grossteil in Asien.",
+f:["Name: Hongkong and Shanghai Banking Corporation (gegründet 1865).","Wichtiger Wealth Manager in Asien – Konkurrent der UBS.","Übernimmt die restlichen Anteile an der Hang Seng Bank (2025 angekündigt)."]},
+{i:"moutai",d:"w",g:"top",r:14,n:"Kweichow Moutai",al:["Moutai"],t:"600519 · Shanghai",h:"Guizhou",c:"CN",s:"cons",m:275.9,
+w:"Chinas Luxus-Schnaps (Baijiu) – Moutai ist Statussymbol bei Banketten und Geschenken.",
+f:["Nettomarge von rund 50% dank Kultstatus.","Lange die wertvollste Aktie Chinas.","Staatlich kontrolliert (Provinz Guizhou)."]},
+{i:"shell",d:"w",g:"top",r:15,n:"Shell",t:"SHEL · London",h:"London",c:"GB",s:"energy",m:268.9,
+w:"Grösster europäischer Öl- und Gaskonzern – weltweit führend im Flüssiggashandel (LNG).",
+f:["Verlegte 2022 den Hauptsitz von Den Haag nach London.","Grösster LNG-Händler der Welt.","Tankstellennetz in über 70 Ländern."]},
+{i:"rbc",d:"w",g:"top",r:16,n:"Royal Bank of Canada",al:["RBC"],t:"RY · Toronto/NYSE",h:"Toronto",c:"CA",s:"fin",m:262.1,
+w:"Grösste Bank Kanadas – Privatkunden, Wealth Management und Kapitalmarktgeschäft.",
+f:["Kaufte 2024 HSBC Kanada.","Grosser Vermögensverwalter, auch in den USA (RBC Wealth Management).","Kanadas Banken gelten als sehr stabiles Oligopol."]},
+{i:"loreal",d:"w",g:"top",r:17,n:"L'Oréal",t:"OR · Paris",h:"Clichy",c:"FR",s:"cons",m:259.1,
+w:"Grösster Kosmetikkonzern der Welt – von Garnier und Maybelline bis Lancôme und Kérastase.",
+f:["Rund 40 globale Marken, vom Luxus bis zur Drogerie.","Die Familie Bettencourt-Meyers hält rund ein Drittel, Nestlé rund 20%.","Kaufte 2025 die Beauty-Sparte von Kering (u.a. Creed)."]},
+{i:"toyota",d:"w",g:"top",r:18,n:"Toyota",t:"7203 · Tokio / TM · NYSE",h:"Toyota City",c:"JP",s:"auto",m:252.3,
+w:"Grösster Autohersteller der Welt nach Stückzahl (über 10 Mio. Autos pro Jahr) – Pionier des Hybrids.",
+f:["Marken: Toyota, Lexus, Daihatsu, Hino.","Setzt auf Hybrid statt nur Elektro – das zahlte sich aus.","Erfinder des «Toyota-Produktionssystems» (Lean, Just-in-Time)."],
+e:"Toyota = Stückzahl-Weltmeister"},
+{i:"sap",d:"w",g:"top",r:19,n:"SAP",t:"SAP · Xetra/NYSE",h:"Walldorf",c:"DE",s:"tech",m:246.6,
+w:"Europas grösster Softwarekonzern – ERP-Software, mit der Konzerne Finanzen, Lager und Personal steuern.",
+f:["Kunden sind die meisten Grosskonzerne der Welt.","Umbau zur Cloud («RISE with SAP») und KI-Assistent Joule.","1972 von fünf ehemaligen IBM-Mitarbeitern gegründet."],
+k:["app"],a:"KI-Agenten in Unternehmenssoftware (Joule)"},
+{i:"linde",d:"w",g:"top",r:20,n:"Linde",t:"LIN · NYSE",h:"Woking",c:"GB",s:"ind",m:244.5,x:"Sitz UK, Börse New York",
+w:"Weltgrösster Industriegase-Konzern – Sauerstoff, Stickstoff, Wasserstoff, Helium für Industrie und Spitäler.",
+f:["Entstand 2018 aus Linde (Deutschland) und Praxair (USA).","Langfristige Lieferverträge sorgen für sehr stabile Gewinne.","Liefert auch Spezialgase an Chipfabriken."]},
+{i:"mufg",d:"w",g:"top",r:21,n:"Mitsubishi UFJ",al:["MUFG","Mitsubishi UFJ Financial"],t:"8306 · Tokio",h:"Tokio",c:"JP",s:"fin",m:225.4,
+w:"Grösste Bank Japans – Mitsubishi UFJ Financial Group, hält auch über 20% an Morgan Stanley.",
+f:["Profitiert vom Ende der japanischen Negativzinsen.","Beteiligung an Morgan Stanley seit der Finanzkrise 2008.","Teil des Mitsubishi-Firmennetzwerks."]},
+{i:"petrochina",d:"w",g:"top",r:22,n:"PetroChina",t:"0857 · HK / 601857 · Shanghai",h:"Peking",c:"CN",s:"energy",m:225.0,
+w:"Chinas grösster Öl- und Gasproduzent – der Börsenarm des Staatskonzerns CNPC.",
+f:["Förderung, Raffinerien, Pipelines und Tankstellen in China.","War 2007 kurzzeitig die erste Firma mit USD 1 Bio. Börsenwert.","Staatlich kontrolliert."]},
+{i:"alibaba",d:"w",g:"top",r:23,n:"Alibaba",t:"BABA · NYSE / 9988 · HK",h:"Hangzhou",c:"CN",s:"tech",m:223.1,
+w:"Chinas E-Commerce-Gigant (Taobao, Tmall) – plus grösster Cloudanbieter Chinas und die Qwen-KI-Modelle.",
+f:["Qwen gehört zu den meistgenutzten Open-Source-KI-Modellen der Welt.","Steckt über RMB 380 Mrd. in KI-Infrastruktur (Dreijahresplan ab 2025).","Gründer Jack Ma; Alibaba hält rund ein Drittel an Ant Group."],
+k:["cloud","model"],a:"Cloud (Alibaba Cloud) + KI-Modelle (Qwen)",
+e:"Alibaba = Chinas Amazon + Qwen"},
+{i:"chinamobile",d:"w",g:"top",r:24,n:"China Mobile",t:"0941 · HK",h:"Peking",c:"CN",s:"telco",m:214.5,
+w:"Grösster Mobilfunkanbieter der Welt – rund 1 Mrd. Kunden.",
+f:["Staatlich kontrolliert.","Baut massiv 5G-Netze und Rechenzentren in China.","Sehr hohe Dividendenausschüttung."]},
+{i:"siemens",d:"w",g:"top",r:25,n:"Siemens",t:"SIE · Xetra",h:"München",c:"DE",s:"ind",m:212.6,
+w:"Deutscher Technologiekonzern – Fabrikautomation, Gebäudetechnik, Bahntechnik und Industrie-Software.",
+f:["Digital Industries: Steuerungen (Simatic) und Software, 2025 ergänzt durch Altair.","Reduziert die Beteiligung an Siemens Healthineers.","Siemens Energy ist eine separat kotierte Ex-Tochter."]},
+{i:"lvmh",d:"w",g:"top",r:26,n:"LVMH",al:["Louis Vuitton"],t:"MC · Paris",h:"Paris",c:"FR",s:"cons",m:212.2,
+w:"Grösster Luxuskonzern der Welt – Louis Vuitton, Dior, Moët & Chandon, Hennessy, Tiffany, Sephora.",
+f:["Rund 75 Häuser in Mode, Schmuck, Uhren (TAG Heuer, Hublot, Zenith), Wein und Spirituosen.","Kontrolliert von Bernard Arnault und Familie.","Die Luxusflaute 2024–26 hat den Börsenwert stark gedrückt."],
+e:"LVMH = Louis Vuitton Moët Hennessy"},
+{i:"reliance",d:"w",g:"top",r:27,n:"Reliance Industries",al:["Reliance"],t:"RELIANCE · NSE",h:"Mumbai",c:"IN",s:"energy",m:202.8,
+w:"Indiens grösster Konzern – Raffinerien, Telekom (Jio) und Detailhandel; geführt von Mukesh Ambani.",
+f:["Betreibt in Jamnagar die grösste Raffinerie der Welt.","Die Telekomtochter Jio Platforms ging 2026 separat an die Börse.","Mukesh Ambani gehört zu den reichsten Menschen Asiens."]},
+{i:"inditex",d:"w",g:"top",r:28,n:"Inditex",t:"ITX · Madrid",h:"Arteixo",c:"ES",s:"cons",m:197.1,
+w:"Grösster Modehändler der Welt – Zara, Massimo Dutti, Pull&Bear, Bershka, Stradivarius.",
+f:["Fast-Fashion-Pionier: neue Kollektionen in wenigen Wochen.","Gründer Amancio Ortega hält rund 59% und gehört zu den reichsten Europäern.","Produziert viel in der Nähe: Spanien, Portugal, Marokko, Türkei."],
+e:"Inditex = Zara"},
+{i:"mediatek",d:"w",g:"top",r:29,n:"MediaTek",t:"2454 · Taiwan",h:"Hsinchu",c:"TW",s:"semi",m:193.9,
+w:"Taiwanischer Chipdesigner – Smartphone-Prozessoren (Dimensity) und massgeschneiderte KI-Chips für Google.",
+f:["Grösster Smartphone-Chip-Anbieter nach Stückzahl.","Entwickelt mit Google TPU-Varianten (ASIC-Geschäft).","Hat keine eigenen Fabriken – lässt bei TSMC fertigen."],
+k:["chip"],a:"Chipdesign: Smartphone-Chips + Custom-KI-ASICs (TPU-Partner)"},
+{i:"td",d:"w",g:"top",r:30,n:"Toronto-Dominion Bank",al:["TD Bank","TD"],t:"TD · Toronto/NYSE",h:"Toronto",c:"CA",s:"fin",m:190.9,
+w:"Zweitgrösste Bank Kanadas – mit grossem US-Filialnetz an der Ostküste.",
+f:["US-Geldwäsche-Skandal: 2024 Rekordbusse und Wachstumsdeckel in den USA.","Verkaufte 2025 ihre Beteiligung an Charles Schwab.","Stark im kanadischen Privatkundengeschäft."]},
+{i:"allianz",d:"w",g:"top",r:31,n:"Allianz",t:"ALV · Xetra",h:"München",c:"DE",s:"fin",m:190.1,
+w:"Grösster Versicherer Europas – plus die Vermögensverwalter PIMCO und Allianz Global Investors.",
+f:["Sach-, Lebens- und Krankenversicherung in rund 70 Ländern.","PIMCO ist einer der grössten Anleihen-Manager der Welt.","Hohe, verlässliche Dividende."]},
+{i:"ihc",d:"w",g:"top",r:32,n:"International Holding Company",al:["IHC"],t:"IHC · Abu Dhabi",h:"Abu Dhabi",c:"AE",s:"fin",m:189.3,
+w:"Abu Dhabis Mega-Holding – Beteiligungen von Immobilien über Gesundheit bis KI; Präsident ist Scheich Tahnoon.",
+f:["Einer der wertvollsten Konzerne im Nahen Osten.","Gehört zum Machtzentrum um Tahnoon bin Zayed (auch an der Spitze von ADIA, G42 und MGX).","Sehr kleiner Streubesitz, extrem hohe Bewertung."]},
+{i:"cba",d:"w",g:"top",r:33,n:"Commonwealth Bank",al:["CBA"],t:"CBA · ASX",h:"Sydney",c:"AU",s:"fin",m:188.3,
+w:"Grösste Bank Australiens – eine der teuersten Bankaktien der Welt (sehr hohe Bewertung).",
+f:["Dominiert Hypotheken und Privatkonten in Australien.","Starke Banking-App.","Australiens Pensionskassen (Superannuation) halten viel CBA."]},
+{i:"total",d:"w",g:"top",r:34,n:"TotalEnergies",al:["Total"],t:"TTE · Paris/NYSE",h:"Courbevoie",c:"FR",s:"energy",m:188.0,
+w:"Französischer Öl- und Gaskonzern – grosser LNG-Player, investiert stark in Strom und Erneuerbare.",
+f:["Einer der grössten LNG-Anbieter der Welt.","Tankstellen in Europa und Afrika.","Seit 2025 auch mit Aktien an der NYSE."]},
+{i:"bhp",d:"w",g:"top",r:35,n:"BHP",t:"BHP · ASX/NYSE",h:"Melbourne",c:"AU",s:"energy",m:187.2,
+w:"Grösster Bergbaukonzern der Welt – Eisenerz, Kupfer und Kali (Dünger).",
+f:["Eisenerz aus Westaustralien geht vor allem nach China.","Kupfer als Zukunftsmetall (Mine Escondida in Chile).","Wollte 2024 vergeblich Anglo American kaufen."]},
+{i:"arm",d:"w",g:"top",r:36,n:"Arm Holdings",al:["Arm"],t:"ARM · Nasdaq",h:"Cambridge",c:"GB",s:"semi",m:183.3,
+w:"Entwirft die Chip-Architektur in fast allen Smartphones – und lizenziert sie an Apple, Qualcomm, Nvidia & Co.",
+f:["Verdient an Lizenzen und an Gebühren pro verkauftem Chip.","Arm-CPUs stecken auch in Nvidias Grace und in Cloud-Chips wie AWS Graviton.","SoftBank besitzt rund 90%; Börsengang 2023 an der Nasdaq."],
+k:["eda","chip"],a:"CPU-Architektur und Chip-Baupläne (IP)",
+e:"Arm = der Bauplan, nicht der Chip"},
+{i:"novo",d:"w",g:"top",r:37,n:"Novo Nordisk",al:["Novo"],t:"NOVO B · Kopenhagen",h:"Bagsværd",c:"DK",s:"health",m:181.3,
+w:"Dänischer Diabetes- und Abnehmmittel-Pionier (Ozempic, Wegovy) – 2024 noch wertvollste Firma Europas.",
+f:["Verlor 2025/26 massiv an Wert: Konkurrenz durch Eli Lilly, Preisdruck, Nachahmer.","Kontrolliert von der Novo Nordisk Foundation (Stiftung).","Bringt Wegovy als Pille auf den Markt."]},
+{i:"shopify",d:"w",g:"top",r:38,n:"Shopify",t:"SHOP · Nasdaq/TSX",h:"Ottawa",c:"CA",s:"tech",m:176.1,
+w:"Kanadische E-Commerce-Plattform – Millionen Händler bauen damit ihren Online-Shop.",
+f:["Zeitweise wertvollstes Unternehmen Kanadas.","Verdient an Abos und an der Zahlungsabwicklung (Shopify Payments).","Setzt stark auf KI-Shopping und Einkauf durch KI-Agenten."],
+k:["app"],a:"E-Commerce für KI-Shopping-Agenten"},
+{i:"santander",d:"w",g:"top",r:39,n:"Santander",t:"SAN · Madrid",h:"Madrid",c:"ES",s:"fin",m:170.1,
+w:"Grösste Bank Spaniens und der Eurozone – stark in Lateinamerika, Grossbritannien und den USA.",
+f:["Kaufte 2025 die britische TSB.","Die Familie Botín führt die Bank seit Generationen.","Grosser Konsumkredit-Anbieter in Europa."]},
+{i:"iberdrola",d:"w",g:"top",r:40,n:"Iberdrola",t:"IBE · Madrid",h:"Bilbao",c:"ES",s:"re",m:169.9,
+w:"Grösster Stromkonzern Europas nach Börsenwert – führend bei Windkraft und Stromnetzen.",
+f:["Netze in Spanien, Grossbritannien (ScottishPower), den USA (Avangrid) und Brasilien.","Investiert Milliarden in Stromnetze – Nachfrage durch E-Autos und Rechenzentren.","Hauptsitz in Bilbao."],
+k:["power"],a:"Stromnetze und erneuerbarer Strom, auch für Rechenzentren"},
+{i:"cmb",d:"w",g:"top",r:41,n:"China Merchants Bank",al:["Merchants Bank"],t:"3968 · HK",h:"Shenzhen",c:"CN",s:"fin",m:166.5,
+w:"Chinas beste Retail- und Wealth-Management-Bank – beliebt bei der wohlhabenden Mittelschicht.",
+f:["Marktführer bei Kreditkarten und Private Banking in China.","Nicht Teil der «Big Four», aber profitabler.","Sitz in Shenzhen."]},
+{i:"airbus",d:"w",g:"top",r:42,n:"Airbus",t:"AIR · Paris",h:"Leiden / Toulouse",c:"NL",s:"ind",m:166.3,
+w:"Grösster Flugzeugbauer der Welt vor Boeing – A320neo, A350; dazu Helikopter, Rüstung, Raumfahrt.",
+f:["Auftragsbestand für über 8000 Flugzeuge – rund zehn Jahre Produktion.","1970 als europäisches Konsortium gegründet.","Endmontage u.a. in Toulouse, Hamburg, Tianjin und Mobile (USA)."]},
+{i:"sony",d:"w",g:"top",r:43,n:"Sony",t:"6758 · Tokio / SONY · NYSE",h:"Tokio",c:"JP",s:"telco",m:162.1,
+w:"Japanischer Unterhaltungs- und Technikkonzern – PlayStation, Musik, Filme und Bildsensoren.",
+f:["Grösster Hersteller von Kamera-Bildsensoren (z.B. für iPhones).","PlayStation und Sony Music sind die grössten Gewinnbringer.","Spaltete 2025 die Finanzsparte ab."]},
+{i:"shenhua",d:"w",g:"top",r:44,n:"China Shenhua Energy",al:["Shenhua"],t:"601088 · Shanghai",h:"Peking",c:"CN",s:"energy",m:161.6,
+w:"Grösster Kohleproduzent Chinas – mit eigenen Kraftwerken, Bahnen und Häfen.",
+f:["Kohle liefert noch immer über die Hälfte von Chinas Strom.","Tochter des Staatskonzerns China Energy Investment.","Hohe Dividenden."]},
+{i:"fastretailing",d:"w",g:"top",r:45,n:"Fast Retailing",al:["Uniqlo"],t:"9983 · Tokio",h:"Tokio",c:"JP",s:"cons",m:158.7,
+w:"Mutterkonzern von Uniqlo – Asiens grösster Modehändler mit Basics wie HeatTech und leichten Daunenjacken.",
+f:["Gründer Tadashi Yanai ist einer der reichsten Japaner.","Auch GU und Theory gehören dazu.","Schwergewicht im Nikkei 225."],
+e:"Fast Retailing = Uniqlo"},
+{i:"chinalife",d:"w",g:"top",r:46,n:"China Life Insurance",al:["China Life"],t:"601628 · Shanghai",h:"Peking",c:"CN",s:"fin",m:157.8,
+w:"Grösster Lebensversicherer Chinas – staatlich kontrolliert.",
+f:["Hunderte Millionen Policen.","Einer der grössten institutionellen Anleger Chinas.","Kotiert in Shanghai und Hongkong."]},
+{i:"catl",d:"w",g:"top",r:47,n:"CATL",al:["Contemporary Amperex"],t:"300750 · Shenzhen / 3750 · HK",h:"Ningde",c:"CN",s:"ind",m:153.8,
+w:"Grösster Batteriehersteller der Welt – liefert Akkus für Tesla, BMW, VW & Co.; rund 38% Marktanteil.",
+f:["Auch Batteriespeicher für Stromnetze und Rechenzentren.","Zweitkotierung in Hongkong 2025 – grösster IPO jenes Jahres (USD 4.6 Mrd.).","Baut Werke in Ungarn, Deutschland und Spanien."],
+e:"CATL = die Batterie fast jedes E-Autos"},
+{i:"pingan",d:"w",g:"top",r:48,n:"Ping An Insurance",al:["Ping An"],t:"601318 · Shanghai / 2318 · HK",h:"Shenzhen",c:"CN",s:"fin",m:152.6,
+w:"Chinas grösster nicht-staatlicher Finanzkonzern – Versicherung, Bank, Vermögensverwaltung und Gesundheitsplattform.",
+f:["Privat geführt, aber mit staatsnahen Aktionären.","Investiert stark in Technologie (Fintech, Healthtech).","Sitz in Shenzhen."]},
+{i:"abinbev",d:"w",g:"top",r:49,n:"AB InBev",al:["Anheuser-Busch"],t:"ABI · Brüssel / BUD · NYSE",h:"Leuven",c:"BE",s:"cons",m:152.5,
+w:"Grösster Bierbrauer der Welt – Budweiser, Corona, Stella Artois, Beck's, Michelob Ultra.",
+f:["Braut rund ein Viertel des Biers der Welt.","Entstand durch Megafusionen (Interbrew, AmBev, Anheuser-Busch, SABMiller).","Die brasilianischen 3G-Partner prägen die harte Kostenkultur."]},
+{i:"hitachi",d:"w",g:"top",r:50,n:"Hitachi",t:"6501 · Tokio",h:"Tokio",c:"JP",s:"ind",m:149.4,
+w:"Japanischer Infrastruktur- und IT-Konzern – Stromnetze (Hitachi Energy), Bahnen und Digitallösungen.",
+f:["Hitachi Energy (Sitz Zürich, ex ABB-Stromnetze) ist führend bei Transformatoren und Hochspannung.","Umbau vom Mischkonzern zum fokussierten Infrastruktur-Tech-Konzern.","Profitiert vom Netzausbau für Rechenzentren."],
+k:["power"],a:"Transformatoren und Netztechnik (Hitachi Energy) für Rechenzentren"},
+{i:"bytedance",d:"w",g:"priv",n:"ByteDance",t:"nicht kotiert",h:"Peking",c:"CN",s:"tech",m:400,vn:"Rückkauf-Angebot November 2026 (rund USD 400 Mrd.)",
+w:"Mutterkonzern von TikTok und Douyin – neben Meta der grösste Social-Media-Konzern der Welt.",
+f:["Umsatz 2025 rund USD 186 Mrd. – in der Liga von Meta.","Betreibt Chinas führenden KI-Chatbot Doubao.","Gründer Zhang Yiming; TikTok USA läuft seit 2026 über ein Joint Venture mit US-Investoren."],
+k:["model"],a:"KI-Modelle (Doubao) und Empfehlungsalgorithmen",
+e:"ByteDance = TikTok + Douyin + Doubao"},
+{i:"revolut",d:"w",g:"priv",n:"Revolut",t:"nicht kotiert",h:"London",c:"GB",s:"fin",m:115,vn:"Aktienverkauf Juli 2026",
+w:"Europas wertvollstes Fintech – Banking-App mit über 60 Mio. Kunden: Konto, Karten, Devisen, Aktien, Krypto.",
+f:["Bewertung USD 115 Mrd. (Juli 2026) – mehr als Barclays oder Société Générale.","Seit 2026 volle UK-Banklizenz; 2025: USD 6 Mrd. Umsatz, USD 2.3 Mrd. Vorsteuergewinn.","Gründer Nik Storonsky; Ziel ist ein IPO mit bis zu USD 200 Mrd. Bewertung."],
+e:"Revolut = vom Reisekärtli zur Grossbank"},
+{i:"ant",d:"w",g:"priv",n:"Ant Group",al:["Alipay"],t:"nicht kotiert",h:"Hangzhou",c:"CN",s:"fin",m:79,vn:"letzter Aktienrückkauf 2023 (heute eher höher geschätzt)",
+w:"Betreiberin von Alipay – Chinas grösste Bezahl- und Finanzplattform, Schwester von Alibaba.",
+f:["Alipay hat über 1 Mrd. Nutzer; dazu Kredite, Fonds und Versicherungen.","Der Rekord-IPO von 2020 wurde von Peking in letzter Minute gestoppt.","Die Auslandstochter Ant International prüft einen eigenen Börsengang."]},
+{i:"canva",d:"w",g:"priv",n:"Canva",t:"nicht kotiert",h:"Sydney",c:"AU",s:"tech",m:35,vn:"Bewertung der Investoren Aug. 2026 (letzter Preis 2025: USD 42 Mrd.)",
+w:"Australische Design-Plattform – Präsentationen, Social-Media-Grafiken und Videos per Drag & Drop.",
+f:["Rund 265 Mio. monatliche Nutzer, Umsatz-Run-Rate rund USD 4 Mrd.","Gegründet von Melanie Perkins (CEO) und Cliff Obrecht.","IPO-Kandidat; Investoren senkten die Bewertung 2026 von USD 42 auf rund 35 Mrd."]},
+{i:"mistral",d:"w",g:"priv",n:"Mistral AI",al:["Mistral"],t:"nicht kotiert",h:"Paris",c:"FR",s:"tech",m:24,vn:"Series D, September 2026 (EUR 21 Mrd.)",
+w:"Europas führendes KI-Labor – Open-Weight-Modelle und der Assistent «Le Chat»; Fokus auf «souveräne KI».",
+f:["Über EUR 21 Mrd. (rund USD 24 Mrd.) wert nach der EUR-3-Mrd.-Runde unter Führung von Samsung (Sept. 2026).","ASML ist Grossaktionär; auch Nvidia und Microsoft sind investiert.","2023 von Ex-Forschern von Google DeepMind und Meta gegründet; CEO Arthur Mensch."],
+k:["model"],a:"KI-Modelle «made in Europe»"},
+{i:"schneider",d:"w",g:"bonus",n:"Schneider Electric",al:["Schneider"],t:"SU · Paris",h:"Rueil-Malmaison",c:"FR",s:"ind",m:144.2,
+w:"Französischer Energiemanagement-Konzern – Stromverteilung, Kühlung und Automatisierung, gross im Rechenzentrumsgeschäft.",
+f:["Rechenzentren sind das am schnellsten wachsende Segment (Kauf von Motivair für Flüssigkühlung).","Kunden: Hyperscaler, Industrie, Gebäude.","Konkurrent von ABB, Eaton und Vertiv."],
+k:["power"],a:"Strom und Flüssigkühlung für KI-Rechenzentren"},
+{i:"foxconn",d:"w",g:"bonus",n:"Foxconn",al:["Hon Hai"],t:"2317 · Taiwan",h:"Neu-Taipeh",c:"TW",s:"tech",m:97.1,
+w:"Weltgrösster Elektronik-Auftragsfertiger (Hon Hai) – baut iPhones und immer mehr KI-Server-Racks für Nvidia.",
+f:["Server für Cloud und KI bringen inzwischen mehr Umsatz als Konsumelektronik.","Die Tochter Foxconn Industrial Internet ist allein rund USD 130 Mrd. wert.","Gründer: Terry Gou."],
+k:["server"],a:"Baut Nvidias KI-Serverracks (GB200/GB300) in Serie"},
+{i:"tel",d:"w",g:"bonus",n:"Tokyo Electron",t:"8035 · Tokio",h:"Tokio",c:"JP",s:"semi",m:124.4,
+w:"Japans grösster Chip-Ausrüster – Beschichtungs-, Ätz- und Reinigungsanlagen für Wafer.",
+f:["Fast Monopol bei «Coater/Developer» – den Lackieranlagen direkt neben ASMLs Belichtern.","Gehört zu den «Big 5» der Chip-Ausrüster.","Kunden: TSMC, Samsung, Intel, SK Hynix."],
+k:["equip"],a:"Wafer-Prozessanlagen (Beschichten, Ätzen)"},
+{i:"advantest",d:"w",g:"bonus",n:"Advantest",t:"6857 · Tokio",h:"Tokio",c:"JP",s:"semi",m:126.9,
+w:"Weltmarktführer für Chip-Testgeräte – prüft Nvidia-GPUs und HBM-Stapel vor der Auslieferung.",
+f:["Hält über die Hälfte des Markts für Tester komplexer Chips.","KI-Chips brauchen viel längere Testzeiten – das treibt das Geschäft.","Konkurrent: Teradyne (USA)."],
+k:["equip"],a:"Testsysteme für KI-Chips und HBM"},
+{i:"softbank",d:"w",g:"bonus",n:"SoftBank Group",al:["SoftBank"],t:"9984 · Tokio",h:"Tokio",c:"JP",s:"fin",m:115.7,
+w:"Masayoshi Sons Tech-Investmentholding – einer der grössten Geldgeber von OpenAI und Besitzerin von Arm.",
+f:["Steckte über USD 30 Mrd. in OpenAI; Partner im Rechenzentrumsprojekt «Stargate».","Hält rund 90% an Arm.","Verkaufte 2025 alle Nvidia-Aktien, um die KI-Wetten zu finanzieren."],
+k:["invest"],a:"Finanziert KI-Labore und Rechenzentren (OpenAI, Stargate)"},
+{i:"cambricon",d:"w",g:"bonus",n:"Cambricon",t:"688256 · Shanghai STAR",h:"Peking",c:"CN",s:"semi",m:101.0,
+w:"Chinesischer KI-Chip-Entwickler – gilt seit den US-Exportverboten als «Chinas Nvidia».",
+f:["Liefert KI-Beschleuniger an chinesische Cloudanbieter.","Der Umsatz explodierte 2025, als Nvidia-Chips in China blockiert waren.","Fertigt bei SMIC – ohne Zugang zu TSMCs Spitzentechnik."],
+k:["chip"],a:"KI-Beschleuniger (ASIC) für Chinas Rechenzentren"}
+];
+
+</script>
+<script>
+{
+const ALL=[...CH,...USA,...USB,...ROW];
+const BY={};ALL.forEach(c=>{BY[c.i]=c});
+const DECKS={ch:"Schweiz",us:"USA",w:"Welt",all:"Alle"};
+const SEC={tech:"Tech & Software",semi:"Halbleiter",fin:"Finanzen",health:"Pharma & Gesundheit",cons:"Konsum & Luxus",ind:"Industrie & Transport",energy:"Energie & Rohstoffe",telco:"Telekom & Medien",re:"Immobilien & Versorger",auto:"Auto & Mobilität"};
+const CN={CH:"Schweiz",US:"USA",TW:"Taiwan",SA:"Saudi-Arabien",KR:"Südkorea",NL:"Niederlande",CN:"China",GB:"Grossbritannien",CA:"Kanada",FR:"Frankreich",JP:"Japan",DE:"Deutschland",IN:"Indien",ES:"Spanien",AE:"VAE",AU:"Australien",DK:"Dänemark",BE:"Belgien"};
+const ST={eda:["Chipdesign","Software und Baupläne, mit denen Chips entworfen werden."],equip:["Chip-Maschinen","Belichten, ätzen, beschichten, prüfen: die Werkzeuge der Chipfabriken."],foundry:["Chipfabrik (Foundry)","Fertigt die Chips im Auftrag der Designer."],chip:["KI-Chips (GPU, ASIC)","Die Rechenwerke, die KI-Modelle trainieren und laufen lassen."],memory:["Speicher (HBM, DRAM, Flash)","Hält die Daten blitzschnell neben den Rechenchips bereit."],network:["Netzwerk & Kabel","Verbindet zehntausende GPUs zu einem einzigen Supercomputer."],server:["Server-Bau","Baut Chips, Speicher und Kühlung zu fertigen Server-Racks zusammen."],power:["Strom & Kühlung","Ein grosses KI-Rechenzentrum braucht so viel Strom wie eine Stadt."],cloud:["Cloud & Rechenzentren","Betreiben die Rechenzentren und vermieten Rechenleistung."],model:["KI-Modelle (Labs)","Trainieren die grossen Modelle wie Claude, GPT, Gemini, Grok."],app:["KI-Software & Anwendungen","Bringen KI in Firmenprozesse und Produkte."],robot:["Autonomie & Robotik","KI, die sich in der echten Welt bewegt."],invest:["Geldgeber","Finanzieren KI-Labore und Rechenzentren."]};
+const STO=Object.keys(ST);
+const FX=0.84,UBSV=BY.ubs.m;
+const view=document.getElementById("view");
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const trim=s=>s.includes(".")?s.replace(/0+$/,"").replace(/\.$/,""):s;
+function num(x){if(x>=1000)return trim((x/1000).toFixed(2))+" Bio.";if(x>=10)return Math.round(x)+" Mrd.";return trim(x.toFixed(1))+" Mrd."}
+const usd=x=>"$"+num(x);
+const chf=x=>"CHF "+num(x*FX);
+const ratio=r=>r<10?trim(r.toFixed(1)):String(Math.round(r));
+const place=c=>c.h+", "+CN[c.c];
+const deckOrder={ch:0,us:1,w:2},grpOrder={top:0,priv:1,bonus:2};
+function badge(c){if(c.g==="top")return `<span class="badge">#${c.r} ${DECKS[c.d]}</span>`;if(c.g==="priv")return `<span class="badge priv">Privat · ${DECKS[c.d]}</span>`;return `<span class="badge bonus">KI-Bonus · ${DECKS[c.d]}</span>`}
+const KEY="boersen-atlas-v1";
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){saved={}}
+const S={deck:DECKS[saved.deck]?saved.deck:"ch",mode:saved.mode||"cards",sec:"all",grp:"all",ai:false,open:false,shuf:false,known:saved.known||{},best:saved.best||0,q:[],pos:0,flip:false,streak:0,duel:null,wq:null,ws:{r:0,t:0},qz:null,qs:{r:0,t:0},lq:"",ls:"rank",modal:null};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({deck:S.deck,mode:S.mode,known:S.known,best:S.best}))}catch(e){}}
+const MODES=[["cards","Karten"],["who","Wer bin ich?"],["duel","Grösser?"],["quiz","Quiz"],["list","Liste"],["chain","KI-Kette"]];
+if(!MODES.some(m=>m[0]===S.mode))S.mode="cards";
+function sortStd(a,b){return (deckOrder[a.d]-deckOrder[b.d])||(grpOrder[a.g]-grpOrder[b.g])||((a.r||0)-(b.r||0))||((b.m||0)-(a.m||0))}
+function pool(){return ALL.filter(c=>(S.deck==="all"||c.d===S.deck)&&(S.sec==="all"||c.s===S.sec)&&(S.grp==="all"||c.g===S.grp)&&(!S.ai||c.k)&&(!S.open||S.known[c.i]!==1)).sort(sortStd)}
+function rebuild(){const p=pool().map(c=>c.i);S.q=S.shuf?shuffle(p):p;S.pos=0;S.flip=false;S.duel=null;S.wq=null;S.qz=null}
+function redact(t,c){let s=t;[c.n,...(c.al||[])].sort((a,b)=>b.length-a.length).forEach(n=>{s=s.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),"▇▇▇")});return s}
+function scaleHTML(c){const p=v=>Math.max(0,Math.min(100,Math.log10(v)/4*100));return `<div class="scale" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><i></i></div><div class="mk" style="left:${p(c.m)}%"><span>${c.i==="ubs"?"UBS":"hier"}</span><b></b></div>${c.i==="ubs"?"":`<div class="ref" style="left:${p(UBSV)}%"><span>UBS</span></div>`}<div class="sl"><span style="left:0">1 Mrd</span><span style="left:25%">10 Mrd</span><span style="left:50%">100 Mrd</span><span style="left:75%">1 Bio</span><span style="left:100%">10 Bio</span></div></div>`}
+function cmpHTML(c){if(!c.m||c.i==="ubs")return c.i==="ubs"?`<p class="cmp">UBS dient auf allen Karten als Vergleichsgrösse.</p>`:"";const r=c.m/UBSV;return `<p class="cmp">${r>=1?`≈ ${ratio(r)}× so viel wert wie UBS`:`≈ 1/${ratio(1/r)} des Werts von UBS`}</p>`}
+function valHTML(c){
+  if(!c.m)return `<p class="size">${esc(c.rv)}</p><p class="cmp">Nicht kotiert und ohne bekannte Bewertung – Grösse über den Umsatz.</p>`;
+  const lab=c.g==="priv"?"Bewertung · "+esc(c.vn):"Börsenwert";
+  return `<div class="val"><span class="big">${usd(c.m)}</span>${c.d==="ch"&&c.g!=="priv"?`<span class="chf">≈ ${chf(c.m)}</span>`:""}<span class="lab">${lab}</span></div>${scaleHTML(c)}${cmpHTML(c)}`}
+function aiHTML(c){if(!c.k)return "";return `<div class="ai"><div class="h">KI-Rolle ${c.k.map(k=>`<span class="chip k">${ST[k][0]}</span>`).join("")}</div><p>${esc(c.a)}</p></div>`}
+function backHTML(c){return `<div class="ftop">${badge(c)}<span>${esc(place(c))}</span></div><h3 class="bname">${esc(c.n)}</h3><div class="tick">${esc(c.t)}${c.x?" · "+esc(c.x):""}</div>${valHTML(c)}<p class="what">${esc(c.w)}</p><ul class="facts">${c.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${aiHTML(c)}${c.e?`<p class="mem"><b>Merke:</b> ${esc(c.e)}</p>`:""}`}
+function frontHTML(c){return `<div class="ftop">${badge(c)}<span>${esc(place(c))}</span></div><div><h2 class="fname">${esc(c.n)}</h2><div class="tick">${esc(c.t)}</div></div><div class="fbot"><span class="chip">${SEC[c.s]}</span>${c.k?`<span class="chip k">KI</span>`:""}${c.x&&c.x.startsWith("IPO")?`<span class="chip x">${esc(c.x)}</span>`:""}<span class="tap">Tippen zum Umdrehen</span></div>`}
+function emptyHTML(t,s){return `<div class="stage"><div class="empty"><h2>${t}</h2><p>${s}</p><button class="b ghost" data-act="clear">Filter zurücksetzen</button></div></div>`}
+function head(){
+  const all=ALL.filter(c=>S.deck==="all"||c.d===S.deck);const k=all.filter(c=>S.known[c.i]===1).length;
+  document.getElementById("prog").innerHTML=`Gewusst <b>${k}</b> von ${all.length} Karten<div class="meter"><i style="width:${all.length?k/all.length*100:0}%"></i></div>`;
+  document.getElementById("decks").innerHTML=["ch","us","w","all"].map(d=>`<button data-deck="${d}" aria-pressed="${S.deck===d}">${DECKS[d]}<small>${ALL.filter(c=>d==="all"||c.d===d).length}</small></button>`).join("");
+  document.getElementById("modes").innerHTML=MODES.map(([m,t])=>`<button role="tab" data-mode="${m}" aria-selected="${S.mode===m}">${t}</button>`).join("");
+  document.getElementById("fdet").style.display=S.mode==="chain"?"none":"";
+  document.getElementById("fai").setAttribute("aria-pressed",S.ai);document.getElementById("fopen").setAttribute("aria-pressed",S.open);document.getElementById("fshuf").setAttribute("aria-pressed",S.shuf);
+  document.getElementById("fshuf").style.display=S.mode==="cards"?"":"none";
+}
+function renderCards(){
+  while(S.pos<S.q.length&&(!BY[S.q[S.pos]]||(S.open&&S.known[S.q[S.pos]]===1)))S.pos++;
+  if(!S.q.length){view.innerHTML=emptyHTML("Keine Karten","Für diese Filter gibt es keine Firmen.");return}
+  if(S.pos>=S.q.length){const uq=[...new Set(S.q)];const n=uq.filter(i=>S.known[i]===1).length;view.innerHTML=`<div class="stage"><div class="empty"><h2>Runde geschafft</h2><p>${n} von ${uq.length} Karten als gewusst markiert.</p><div class="acts"><button class="b ghost" data-act="restart">Von vorn</button><span></span><button class="b know" data-act="openonly">Nur Lücken üben</button></div></div></div>`;return}
+  const c=BY[S.q[S.pos]];const uq=[...new Set(S.q)];const kn=uq.filter(i=>S.known[i]===1).length;
+  view.innerHTML=`<div class="stage"><div class="count"><span>Karte <b>${S.pos+1}</b> von ${S.q.length}</span><span>${kn} von ${uq.length} gewusst</span></div>
+  <div class="card" id="card" tabindex="0" role="button" aria-label="Karte ${esc(c.n)} umdrehen">${faceHTML(c,false)}</div>
+  <div class="acts"><button class="b again" data-act="again">Nochmal</button><button class="b ghost flipb" data-act="flip">Umdrehen</button><button class="b know" data-act="know">Gewusst</button></div>
+  <p class="hint">Tippen dreht die Karte · Wischen: links = nochmal, rechts = gewusst · Tasten: Leertaste, ← →</p></div>`;
+  bindSwipe(document.getElementById("card"));
+}
+function faceHTML(c,anim){return `<div class="face ${S.flip?"back":"front"}${anim?" enter":""}">${S.flip?backHTML(c):frontHTML(c)}</div>`}
+function doFlip(){const el=document.getElementById("card");const c=BY[S.q[S.pos]];if(!el||!c)return;S.flip=!S.flip;el.innerHTML=faceHTML(c,true)}
+function mark(ok){const id=S.q[S.pos];if(!id)return;S.known[id]=ok?1:0;if(!ok){const at=Math.min(S.q.length,S.pos+5);S.q.splice(at,0,id)}S.pos++;S.flip=false;save();render()}
+function bindSwipe(el){let x0=null,y0=0,dx=0,moved=false;
+  el.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;dx=0;moved=false});
+  el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;const dy=e.clientY-y0;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){moved=true;el.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`}});
+  const end=()=>{if(x0===null)return;el.style.transform="";const was=moved,d=dx;x0=null;if(was&&Math.abs(d)>80){mark(d>0)}else if(!was){doFlip()}};
+  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",()=>{el.style.transform="";x0=null});
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();doFlip()}});
+}
+function pickOthers(c,pl,n,same){let cand=pl.filter(x=>x.i!==c.i);let pref=same?shuffle(cand.filter(same)):[];let rest=shuffle(cand.filter(x=>!pref.includes(x)));return pref.concat(rest).slice(0,n)}
+function renderWho(){
+  const pl=pool();if(pl.length<4){view.innerHTML=emptyHTML("Zu wenige Karten","Für «Wer bin ich?» braucht es mindestens 4 Firmen in der Auswahl.");return}
+  if(!S.wq){const c=pl[rnd(pl.length)];const ref=S.deck==="all"?ALL:ALL.filter(x=>x.d===c.d);const o=pickOthers(c,ref,3,x=>x.s===c.s);S.wq={id:c.i,opts:shuffle([c,...o]).map(x=>x.i),pick:null}}
+  const c=BY[S.wq.id],w=S.wq;
+  view.innerHTML=`<div class="stage"><div class="count"><span>Richtig: <b>${S.ws.r}</b> von ${S.ws.t}</span><span>Serie ${S.streak}</span></div>
+  <article class="qcard"><p class="qtype">Wer bin ich? · ${esc(SEC[c.s])} · ${esc(CN[c.c])}</p><p class="what">${esc(redact(c.w,c))}</p><ul class="facts">${c.f.map(x=>`<li>${esc(redact(x,c))}</li>`).join("")}</ul><p class="cmp">${c.m?(c.g==="priv"?"Bewertung ":"Börsenwert ")+usd(c.m):esc(c.rv)}</p></article>
+  <div class="opts">${w.opts.map((id,ix)=>`<button class="opt${w.pick?(id===c.i?" ok":(id===w.pick?" no":"")):""}" data-who="${id}" ${w.pick?"disabled":""}><small>${ix+1}</small> ${esc(BY[id].n)}</button>`).join("")}</div>
+  <div class="fb">${w.pick?`<p class="${w.pick===c.i?"good":"bad"}">${w.pick===c.i?"Richtig!":"Leider nein – gesucht war "+esc(c.n)+"."}</p><button class="b ghost" data-open="${c.i}">Karte ansehen</button><button class="b know" data-act="next">Weiter</button>`:""}</div></div>`;
+}
+function renderDuel(){
+  const pl=pool().filter(c=>c.m);if(pl.length<2){view.innerHTML=emptyHTML("Zu wenige Firmen","Für «Grösser?» braucht es mindestens 2 Firmen mit Börsenwert oder Bewertung.");return}
+  if(!S.duel){const a=pl[rnd(pl.length)];let cand=pl.filter(x=>x.i!==a.i&&Math.max(x.m,a.m)/Math.min(x.m,a.m)>=1.2&&Math.max(x.m,a.m)/Math.min(x.m,a.m)<=40);if(!cand.length)cand=pl.filter(x=>x.i!==a.i&&x.m!==a.m);if(!cand.length)cand=pl.filter(x=>x.i!==a.i);const b=cand[rnd(cand.length)];S.duel={ids:shuffle([a.i,b.i]),pick:null}}
+  const [a,b]=S.duel.ids.map(i=>BY[i]),d=S.duel,mx=Math.max(a.m,b.m),win=a.m>=b.m?a:b;
+  const tile=(c,ix)=>`<button class="duo${d.pick&&c===win?" win":""}" data-duel="${c.i}" ${d.pick?"disabled":""}><span class="m">${badge(c)}</span><span class="n">${esc(c.n)}</span><span class="m">${esc(place(c))} · ${esc(SEC[c.s])}</span><span class="v">${d.pick?usd(c.m):"?"}</span>${d.pick?`<span class="rb"><i style="width:${Math.max(1.5,c.m/mx*100)}%"></i></span>`:""}</button>${ix===0?`<span class="vs">oder</span>`:""}`;
+  const lo=win===a?b:a;
+  view.innerHTML=`<div class="stage"><div class="count"><span>Serie <b>${S.streak}</b></span><span>Rekord ${S.best}</span></div><h2 class="qh">Wer ist mehr wert?</h2><div class="duel">${tile(a,0)}${tile(b,1)}</div>
+  <div class="fb">${d.pick?`<p class="${d.pick===win.i?"good":"bad"}">${d.pick===win.i?"Richtig":"Falsch"} – ${esc(win.n)} ist ${ratio(win.m/lo.m)}× so viel wert wie ${esc(lo.n)}.</p><button class="b know" data-act="next">Weiter</button>`:`<p class="cmp" style="margin:0">Börsenwert bzw. letzte Bewertung (private Firmen) in USD.</p>`}</div></div>`;
+}
+function mkQuiz(){
+  const pl=pool();if(!pl.length)return null;const c=pl[rnd(pl.length)];
+  const ref=(S.deck==="all"?ALL:ALL.filter(x=>x.d===c.d));
+  const types=["what","what","where"];if(c.m)types.push("size","size");if(c.k)types.push("ai","ai");
+  const t=types[rnd(types.length)];let q,opts;
+  if(t==="what"){q="Was macht diese Firma?";opts=shuffle([c,...pickOthers(c,ref,3,x=>x.s!==c.s)]).map(x=>({l:redact(x.w,x),ok:x===c}))}
+  else if(t==="ai"){q="Wo sitzt diese Firma in der KI-Kette?";const w=shuffle(STO.filter(k=>!c.k.includes(k))).slice(0,3);opts=shuffle([{l:ST[c.k[0]][0],ok:true},...w.map(k=>({l:ST[k][0],ok:false}))])}
+  else if(t==="size"){q=c.g==="priv"?"Wie hoch ist die letzte Bewertung ungefähr?":"Wie viel ist diese Firma an der Börse ungefähr wert?";const f=shuffle([.1,.2,.33,3,5,10]);const set=new Set([usd(c.m)]);const o=[{l:usd(c.m),ok:true}];for(const k of f){const v=c.m*k;const s=usd(v);if(v>=1&&v<=9000&&!set.has(s)){set.add(s);o.push({l:s,ok:false})}if(o.length===4)break}opts=shuffle(o)}
+  else{if(c.d==="w"){q="Aus welchem Land kommt diese Firma?";const cs=shuffle([...new Set(ROW.map(x=>x.c))].filter(x=>x!==c.c)).slice(0,3);opts=shuffle([{l:CN[c.c],ok:true},...cs.map(x=>({l:CN[x],ok:false}))])}else{q="Wo ist der Hauptsitz?";const hs=shuffle([...new Set(ref.map(x=>x.h))].filter(h=>h!==c.h)).slice(0,3);opts=shuffle([{l:c.h,ok:true},...hs.map(h=>({l:h,ok:false}))])}}
+  return {id:c.i,t,q,opts,pick:null};
+}
+function renderQuiz(){
+  if(!S.qz)S.qz=mkQuiz();if(!S.qz){view.innerHTML=emptyHTML("Keine Fragen","Für diese Filter gibt es keine Firmen.");return}
+  const z=S.qz,c=BY[z.id],long=z.t==="what";
+  view.innerHTML=`<div class="stage"><div class="count"><span>Richtig: <b>${S.qs.r}</b> von ${S.qs.t}</span><span>${DECKS[c.d]} · ${esc(SEC[c.s])}</span></div>
+  <article class="qcard"><p class="qtype">${esc(z.q)}</p><h2 class="fname">${esc(c.n)}</h2><div class="tick">${esc(c.t)}</div></article>
+  <div class="opts${long?" col":""}">${z.opts.map((o,ix)=>`<button class="opt${z.pick!==null?(o.ok?" ok":(ix===z.pick?" no":"")):""}" data-q="${ix}" ${z.pick!==null?"disabled":""}>${esc(o.l)}</button>`).join("")}</div>
+  <div class="fb">${z.pick!==null?`<p class="${z.opts[z.pick].ok?"good":"bad"}">${z.opts[z.pick].ok?"Richtig!":"Nicht ganz."} ${esc(c.w)}</p><button class="b ghost" data-open="${c.i}">Karte</button><button class="b know" data-act="next">Weiter</button>`:""}</div></div>`;
+}
+function renderList(){
+  let pl=pool();const q=S.lq.trim().toLowerCase();
+  if(q)pl=pl.filter(c=>[c.n,...(c.al||[]),c.h,c.t,SEC[c.s],c.w].join(" ").toLowerCase().includes(q));
+  if(S.ls==="val")pl.sort((a,b)=>(b.m||0)-(a.m||0));if(S.ls==="name")pl.sort((a,b)=>a.n.localeCompare(b.n,"de"));
+  view.innerHTML=`<div class="listbar"><input id="lq" type="search" placeholder="Firma, Stadt oder Stichwort suchen" value="${esc(S.lq)}" aria-label="Suchen"><select id="ls" aria-label="Sortieren"><option value="rank">Nach Rang</option><option value="val">Nach Wert</option><option value="name">Nach Name</option></select></div>
+  ${pl.length?`<div class="list">${pl.map(c=>`<button class="row" data-open="${c.i}"><span class="rk">${c.g==="top"?"#"+c.r:(c.g==="priv"?"privat":"Bonus")}</span><span class="nm">${esc(c.n)}<small>${esc(place(c))} · ${esc(SEC[c.s])}${c.k?" · KI":""}</small></span><span class="vv">${c.m?usd(c.m):"–"}</span><span class="ok${S.known[c.i]===0?" re":""}">${S.known[c.i]===1?"✓":(S.known[c.i]===0?"↺":"")}</span></button>`).join("")}</div>`:`<div class="empty"><h2>Nichts gefunden</h2><p>Andere Schreibweise oder Filter probieren.</p></div>`}
+  <div class="reset"><button class="b ghost" data-act="resetask">Lernstand zurücksetzen</button></div>`;
+  const s=document.getElementById("ls");s.value=S.ls;
+}
+function renderChain(){
+  view.innerHTML=`<p class="lead">So hängt die KI-Welt zusammen – vom Chip-Bauplan bis zur App. Gezeigt sind alle Regionen, jeweils nach Wert sortiert. Tippe auf eine Firma für ihre Karte.</p><ol class="route">${STO.map(k=>{const cs=ALL.filter(c=>c.k&&c.k.includes(k)).sort((a,b)=>(b.m||0)-(a.m||0));return `<li class="stn"><h3>${ST[k][0]}<small>${cs.length} Firmen</small></h3><p>${ST[k][1]}</p><div class="cps">${cs.map(c=>`<button class="cp" data-open="${c.i}">${esc(c.n)}<small>${c.m?usd(c.m):""}</small></button>`).join("")}</div></li>`}).join("")}</ol>`;
+}
+function render(){head();({cards:renderCards,who:renderWho,duel:renderDuel,quiz:renderQuiz,list:renderList,chain:renderChain})[S.mode]()}
+function openModal(id){const c=BY[id];if(!c)return;S.modal=id;document.getElementById("mbody").innerHTML=backHTML(c);const m=document.getElementById("modal");m.hidden=false;document.getElementById("mx").focus()}
+function closeModal(){document.getElementById("modal").hidden=true;S.modal=null}
+document.getElementById("mx").addEventListener("click",closeModal);
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.getElementById("mknow").addEventListener("click",()=>{S.known[S.modal]=1;save();closeModal();render()});
+document.getElementById("magain").addEventListener("click",()=>{S.known[S.modal]=0;save();closeModal();render()});
+document.getElementById("fsec").innerHTML=`<option value="all">Alle Branchen</option>`+Object.entries(SEC).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+document.getElementById("fsec").addEventListener("change",e=>{S.sec=e.target.value;rebuild();render()});
+document.getElementById("fgrp").addEventListener("change",e=>{S.grp=e.target.value;rebuild();render()});
+document.getElementById("fai").addEventListener("click",()=>{S.ai=!S.ai;rebuild();render()});
+document.getElementById("fopen").addEventListener("click",()=>{S.open=!S.open;rebuild();render()});
+document.getElementById("fshuf").addEventListener("click",()=>{S.shuf=!S.shuf;rebuild();render()});
+document.getElementById("decks").addEventListener("click",e=>{const b=e.target.closest("[data-deck]");if(!b)return;S.deck=b.dataset.deck;save();rebuild();render()});
+document.getElementById("modes").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;S.mode=b.dataset.mode;S.streak=0;save();rebuild();render()});
+view.addEventListener("input",e=>{if(e.target.id==="lq"){S.lq=e.target.value;const pos=e.target.selectionStart;renderList();const i=document.getElementById("lq");i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}});
+view.addEventListener("change",e=>{if(e.target.id==="ls"){S.ls=e.target.value;renderList()}});
+view.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.open){openModal(t.dataset.open);return}
+  const a=t.dataset.act;
+  if(a==="again")return mark(false);
+  if(a==="know")return mark(true);
+  if(a==="flip"){doFlip();return}
+  if(a==="restart"){rebuild();return render()}
+  if(a==="openonly"){S.open=true;rebuild();return render()}
+  if(a==="clear"){S.sec="all";S.grp="all";S.ai=false;S.open=false;document.getElementById("fsec").value="all";document.getElementById("fgrp").value="all";rebuild();return render()}
+  if(a==="next"){S.wq=null;S.duel=null;S.qz=null;return render()}
+  if(a==="resetask"){t.outerHTML=`<span>Wirklich alles löschen? </span><button class="b again" data-act="reset">Ja, zurücksetzen</button>`;return}
+  if(a==="reset"){S.known={};S.best=0;save();rebuild();return render()}
+  if(t.dataset.who&&S.wq&&!S.wq.pick){S.wq.pick=t.dataset.who;const ok=t.dataset.who===S.wq.id;S.ws.t++;if(ok){S.ws.r++;S.streak++}else S.streak=0;S.known[S.wq.id]=ok?1:0;save();return render()}
+  if(t.dataset.duel&&S.duel&&!S.duel.pick){S.duel.pick=t.dataset.duel;const [x,y]=S.duel.ids.map(i=>BY[i]);const win=x.m>=y.m?x:y;if(t.dataset.duel===win.i){S.streak++;if(S.streak>S.best)S.best=S.streak}else S.streak=0;save();return render()}
+  if(t.dataset.q!==undefined&&S.qz&&S.qz.pick===null){S.qz.pick=+t.dataset.q;const ok=S.qz.opts[S.qz.pick].ok;S.qs.t++;if(ok)S.qs.r++;return render()}
+});
+document.addEventListener("keydown",e=>{
+  if(!document.getElementById("modal").hidden){if(e.key==="Escape")closeModal();return}
+  const tag=(e.target.tagName||"").toLowerCase();if(tag==="input"||tag==="select")return;
+  if(S.mode==="cards"){if(e.key===" "&&tag!=="button"){e.preventDefault();doFlip()}if(e.key==="ArrowRight")mark(true);if(e.key==="ArrowLeft")mark(false);return}
+  if(/^[1-4]$/.test(e.key)){const bs=view.querySelectorAll(".opt:not(:disabled),.duo:not(:disabled)");const b=bs[+e.key-1];if(b)b.click()}
+  if(e.key==="Enter"&&tag!=="button"){const n=view.querySelector('[data-act="next"]');if(n)n.click()}
+});
+try{if(window.matchMedia("(min-width:601px)").matches)document.getElementById("fdet").open=true}catch(e){}
+rebuild();render();
+}
+</script>
+</body>
+</html>
