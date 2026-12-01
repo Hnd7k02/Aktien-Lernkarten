@@ -142,6 +142,8 @@ test.describe('Runde (Lernlogik)', () => {
 test.describe('Wischen (Karten-Stapel)', () => {
   /** Drags the top card by dx with the mouse; `hold` waits before letting go (no flick). */
   async function drag(page: Page, dx: number, hold = 0): Promise<void> {
+    // The island must be hydrated before the card reacts to the pointer.
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
     const box = (await page.locator('.stack-top').boundingBox())!;
     const x = box.x + box.width / 2;
     const y = box.y + Math.min(box.height / 2, 220);
