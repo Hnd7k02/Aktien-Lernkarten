@@ -31,7 +31,8 @@ Astro 7 (static) · TypeScript strict · Preact-Islands · Vitest · Playwright 
 - `npm run data:update -- <export.csv> [weitere.csv] [--as-of=JJJJ-MM-TT] [--usd-chf=0.84] [--dry-run] [--verbose] [--accept-jumps]` liest CSV-Exporte von companiesmarketcap.com, aktualisiert `marketCapUsdBn`, Ränge, `asOf` und das Datum im README und meldet, was nicht passt (D-10). Kein Netz. Exit-Code 0 = geschrieben oder Probelauf ohne Sperre, 1 = gesperrt, 2 = falscher Aufruf. `--root=<ordner>` nur für Tests.
 - `npm run data:normalize -- [--dry-run]` gleicht die Typografie aller Textfelder in `data/` an (’ zwischen Ziffern, geschütztes Leerzeichen vor %) und zeigt alt → neu (D-15). `npm run check` scheitert, solange «\d%» oder «\d'\d» in einem Text steht.
 - `npm run data:ah -- [--dry-run]` rechnet die A+H-Firmen aus `data/ah-listings.json` (A-Aktien × A-Kurs + H-Aktien × H-Kurs, in USD zu CFETS-Mittelkursen), zeigt die Rechnung und ordnet neu (D-16). Der Stand der Datei muss `meta.asOf` entsprechen; `data:update` übernimmt diese Firmen nie aus der CSV.
-- CI: `.github/workflows/ci.yml` auf `ubuntu-24.04` bei jedem Push auf `main` und `claude/**`.
+- `npm run icons` zeichnet die App-Icons aus `src/pwa/*.svg` nach `public/icons/` (braucht Chromium; die PNGs sind eingecheckt).
+- CI: `.github/workflows/ci.yml` auf `ubuntu-24.04` bei jedem Push auf `main` und `claude/**`. Deploy: `.github/workflows/pages.yml` bei jedem Push auf `main` (Pages-Quelle «GitHub Actions», D-23).
 
 Kein Netz im Build: Astro-Telemetrie ist in `astro.config.mjs` aus (D-14). Astro 7 startet `astro preview` und `astro dev` sonst im Hintergrund; die Playwright-Config setzt darum `ASTRO_PREVIEW_BACKGROUND=0`. Ein verwaister Hintergrund-Server stoppt mit `npx astro preview stop`.
 
@@ -43,7 +44,9 @@ Sandbox-Hinweis: Node 24 liegt in `/opt/node24/bin`; vor den vorinstallierten No
 - `docs/MASTER_PROMPT.md` Auftrag · `docs/prototype/` Prototyp v1 (nur Logik-Referenz, Design nicht übernehmen) · `docs/feedback/` Screenshots zum Wiederholungs-Bug von v1.
 - `src/config.ts` alle änderbaren Entscheidungen an einem Ort (Anker pro Deck, Skalen, `data:update`).
 - `src/lib/format.ts` Zahlen und Daten de-CH · `src/lib/data/` Typen (`types.ts`), Zugriff (`index.ts`), Schema- und Konsistenzprüfung (`schema.ts`, `validate.ts`), Typografie der Texte (`text.ts`), A+H-Bewertung (`ah.ts`), CSV-Update (`csv.ts`, `update.ts`).
-- `src/styles/` Tokens und Basis-CSS · `src/layouts/` · `src/components/` · `src/pages/`.
+- `src/lib/learn/` Lernlogik (Runde, Boxen, Filter, Speicher) · `src/lib/modes/` Fragen der Quiz-Modi, Suche · `src/lib/motion.ts` Feder und Wisch-Regeln · `src/lib/treemap.ts` · `src/lib/pwa.ts` Offline-Liste.
+- `src/styles/` Tokens und Basis-CSS · `src/layouts/` · `src/components/` (`card/` Stapel, Flip, Grössenbalken, Ticker; `modes/` die fünf übrigen Modi) · `src/pages/`.
+- `src/pwa/` Service Worker (Vorlage, der Build füllt die Dateiliste ein) und Icon-Quellen · `public/` Manifest, Icons, Favicon · `docs/screenshots/` Bilder fürs README.
 - `scripts/data-update.ts`, `scripts/normalize-text.ts` und `scripts/ah-update.ts`: Kommandozeilen für `npm run data:update`, `data:normalize` und `data:ah`.
 - `tests/unit` Vitest · `tests/e2e` Playwright + axe · `tests/fixtures` Test-CSV.
 

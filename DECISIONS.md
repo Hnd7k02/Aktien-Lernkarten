@@ -164,3 +164,17 @@ Format: `D-xx · Datum · Herkunft`, dann Frage, Entscheid und Grund. Herkunft i
 - **Was gespeichert wird:** Punkte («Richtig 3 von 5», Serie) gelten pro Besuch; gespeichert wird nur der Rekord. Der Modus wird nicht gespeichert, die App startet immer mit den Karten.
   Zahlen in `DUEL` und `QUIZ` (`src/config.ts`).
   **Grund:** Auftrag («Modi»), Logik aus v1 mit zwei Korrekturen (Schwärzen, Grössen-Antworten). Eine Auswahl für alle Modi ist leichter zu verstehen als Ausnahmen pro Modus.
+
+## D-23 · 2026-12-01 · Auftrag, Details Claude
+
+**Frage:** Wie wird die App installierbar und offline nutzbar, und wie kommt sie auf GitHub Pages (Phase 5)?
+**Entscheid:**
+
+- **Manifest:** `public/manifest.webmanifest` mit relativen Pfaden, passend zu jedem Basis-Pfad: «Börsen-Atlas», `display: standalone`, Farbe der Fläche (#f4f5f7), Icons 192, 512 und maskable 512. Für iOS zusätzlich `apple-touch-icon` (180 px), `apple-mobile-web-app-capable`, Titel und eine helle Statusleiste («default»). Die Safe Areas waren schon berücksichtigt (Kopf, Tab-Leiste, Bewertungsleiste, Sheets).
+- **Icons:** das Motiv des Favicons (drei Balken in Teal, Blau, Violett auf Tinte), randlos; die maskable Variante auf 80 %. Quellen in `src/pwa/*.svg`; `npm run icons` zeichnet die PNGs mit Playwright. Die PNGs sind eingecheckt, Build und CI zeichnen nichts.
+- **Service Worker von Hand** (`src/pwa/sw.js`), ohne Library. Der Build schreibt `dist/sw.js` (Integration in `astro.config.mjs`, Liste aus `src/lib/pwa.ts`): alle gebauten Dateien ausser Quellkarten, `.woff` und Schrift-Teilmengen für Kyrillisch, Griechisch und Vietnamesisch, heute 28 Dateien mit 549 KB. Die Version ergibt sich aus dem Inhalt aller Dateien und des Workers.
+- **Ablauf:** Bei der Installation wird alles gespeichert, bei der Aktivierung werden alte Versionen gelöscht. Seiten kommen zuerst aus dem Netz, nach 3 s oder offline aus dem Speicher. Dateien kommen aus dem Speicher (ihre Namen tragen einen Inhalts-Hash), sonst aus dem Netz und werden gespeichert. Das Nachschlagen ignoriert «Vary», weil Skripte und Schriften mit Origin-Header angefragt werden. Ohne das fand die Vorschau offline nichts. Registriert wird nur im Produktions-Build, nach dem Laden.
+- **Updates:** Ein neuer Deploy ändert `sw.js`; der neue Worker übernimmt sofort (`skipWaiting`, `clients.claim`), und die nächste Seite kommt frisch aus dem Netz.
+- **GitHub Pages:** `.github/workflows/pages.yml` bei jedem Push auf `main` und von Hand: `npm ci`, `npm run check`, `npm run build`, `actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5`. Die e2e-Tests laufen im selben Push in `ci.yml`. Einmalige Einstellung: Settings → Pages → Source «GitHub Actions»; die Umgebung `github-pages` veröffentlicht nur von `main`.
+- **Offline-Test:** in Chromium, weil Playwright Service Worker nur dort offline steuert. Er prüft Manifest und Icons, wartet, bis der Worker die Seite übernimmt, lädt ohne Netz neu und prüft Schriften, eine Bewertung und die Übersicht.
+  **Grund:** Auftrag (Phase 5: PWA mit Manifest, Icons, Service Worker und Safe Areas, GitHub Pages, keine schweren Libraries, keine Netzaufrufe im Build). Der Offline-Speicher bleibt klein, weil die Texte nur lateinische Zeichen brauchen.

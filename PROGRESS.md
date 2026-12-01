@@ -9,12 +9,20 @@ Arbeitsbranch: `claude/boersen-atlas-redesign-5411kd`. Auftrag: `docs/MASTER_PRO
 | 2     | Lernlogik: Runden, Leitner-Boxen, Undo, Filter, Speicher; Unit-Tests                                                                                           | Opus 5.5 · high  | erledigt      |
 | 3     | Karten-Stapel mit Wischen, Flip, Ticker-Zahlen, Marker-Animation                                                                                               | Fable 5.2 · high | erledigt      |
 | 4     | Übrige Modi, Übersicht mit Treemap, KI-Kette                                                                                                                   | Fable 5.2 · high | erledigt      |
-| 5     | PWA, GitHub-Pages-Workflow, README mit Screenshots, Lizenzen                                                                                                   | Opus 5.5 · high  | offen         |
+| 5     | PWA, GitHub-Pages-Workflow, README mit Screenshots, Lizenzen                                                                                                   | Opus 5.5 · high  | erledigt      |
 | 6     | Prüfung: `npm run check`, Playwright 390 (WebKit), 820 und 1440 inkl. axe und Wisch-Test, Daten-Konsistenz, Screenshots                                        | Opus 5.5 · xhigh | offen         |
 
 ## Nächster Schritt
 
-Phasen 2–5 am Stück, ohne Zwischenstopp und ohne Modellwechsel (D-17); diese Sitzung läuft durchgehend mit Opus 5.5. Als Nächstes Phase 5: PWA, GitHub-Pages-Workflow, README.
+Phasen 2–5 sind erledigt (am Stück, D-17; durchgehend mit Opus 5.5). Offen: Phase 6, die Schlussprüfung (Opus 5.5, xhigh). Vorher braucht es die Einstellung für GitHub Pages und einen Merge auf `main` (siehe «Repo-Einstellungen»).
+
+## Stand Phase 5 (01.12.2026)
+
+- Installierbar und offline (D-23): Manifest, Icons (Favicon-Motiv, maskable), Apple-Metadaten, handgeschriebener Service Worker, den der Build mit 28 Dateien (549 KB) füllt.
+- GitHub Pages: `.github/workflows/pages.yml` prüft, baut und veröffentlicht bei jedem Push auf `main`.
+- README mit sechs Screenshots (390 × 844, Faktor 2, ohne Personennamen), Bedienung, Installation aufs iPhone und Veröffentlichen.
+- Behoben: Offline fand der Worker Skripte und Schriften nicht («Vary: Origin»); nach dem Laden ersetzte die App die oberste Karte einmal unnötig.
+- Prüfungen: `npm run check` grün (159 Tests); Playwright in Chromium 390 und 1440 grün (26 Tests), mit Offline-Test.
 
 ## Stand Phase 4 (01.12.2026)
 
@@ -129,5 +137,5 @@ Keine.
 
 ## Repo-Einstellungen
 
-- **Jetzt:** nichts. Die CI läuft in öffentlichen Repos ohne Einstellung.
-- **Ab Phase 5:** Settings → Pages → «Build and deployment» → Source «GitHub Actions». GitHub legt dabei die Umgebung `github-pages` an, die standardmässig nur vom Standard-Branch `main` deployen darf; der Deploy kommt also nach dem Merge.
+- **Jetzt nötig:** Settings → Pages → «Build and deployment» → Source «GitHub Actions». GitHub legt dabei die Umgebung `github-pages` an, die nur vom Standard-Branch `main` deployen darf. Der erste Deploy kommt also mit dem Merge dieses Branches auf `main` (oder danach von Hand: Actions → Pages → «Run workflow»).
+- Die CI läuft in öffentlichen Repos ohne Einstellung.
