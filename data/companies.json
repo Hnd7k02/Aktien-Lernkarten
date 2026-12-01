@@ -4510,7 +4510,7 @@
     "marketCapUsdBn": null,
     "valuation": {
       "usdBn": 32,
-      "note": "letzte Bewertung (seit 2025)"
+      "note": "Finanzierungsrunde April 2025 (USD 2 Mrd., angeführt von Greenoaks)"
     },
     "revenueNote": null,
     "badge": null,
@@ -4518,7 +4518,7 @@
     "summary": "KI-Labor von OpenAI-Mitgründer Ilya Sutskever – kennt nur ein Ziel: sichere Superintelligenz.",
     "facts": [
       "Bisher kein Produkt und kein Umsatz – trotzdem rund USD 32 Mrd. wert.",
-      "Nvidia stieg 2026 strategisch ein.",
+      "Nvidia ist seit 2025 beteiligt; im Juli 2026 kam eine Langfrist-Partnerschaft für Rechenleistung dazu.",
       "Standorte: Palo Alto und Tel Aviv."
     ],
     "ai": {
@@ -4529,7 +4529,9 @@
     },
     "mnemonic": null,
     "sources": [
-      "ssi"
+      "ssi",
+      "ssi-round-2025",
+      "ssi-nvidia"
     ]
   },
   {
